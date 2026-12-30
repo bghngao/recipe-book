@@ -8,7 +8,7 @@ A bilingual static recipe blog built with Jekyll Markdown collections and ready 
 - Recipe pages are generated as static pages at `/recipes/<recipe-name>/`.
 - English/Japanese language toggle is stored in `localStorage`.
 - One shared search bar finds recipes by recipe name or by ingredient names and optional search aliases.
-- Recipe pages offer ½×, 1×, 2× and 3× quantities. The selection is remembered per recipe for 24 hours. Changing it preserves checklist progress after confirmation.
+- Type a multiplier or use − and + to adjust quantities in 0.5× steps starting at 0.5×. Press Enter or leave the field to apply a typed value. Quick presets offer ½×, 1×, 2× and 3×. The selection is remembered per recipe for 24 hours. Changing it preserves checklist progress after confirmation.
 
 ## Add a recipe
 

@@ -507,7 +507,7 @@ li {
   position: relative;
 }
 
-#recipe-scale input {
+#recipe-scale input[type="radio"] {
   position: absolute;
   opacity: 0;
   inset: 0;
@@ -534,6 +534,48 @@ li {
 }
 
 #recipe-scale :focus-visible + span {
+  outline: 3px solid var(--accent-pink);
+  outline-offset: 2px;
+}
+
+.scale-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.65rem 0 0.25rem;
+}
+
+.scale-stepper button,
+.scale-stepper input {
+  box-sizing: border-box;
+  min-height: 44px;
+  border: 2px solid var(--text-primary);
+  border-radius: 1rem;
+  color: var(--text-primary);
+  background: #fffef2;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+}
+
+.scale-stepper input {
+  width: 5.5rem;
+  font-size: max(1rem, 16px);
+}
+
+.scale-stepper button {
+  width: 44px;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.scale-stepper button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.scale-stepper :focus-visible {
   outline: 3px solid var(--accent-pink);
   outline-offset: 2px;
 }

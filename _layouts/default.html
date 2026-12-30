@@ -82,6 +82,14 @@
           <span>{% if factor == 0 %}½{% else %}{{ factor }}{% endif %}×</span>
         </label>
       {% endfor %}
+      <div class="scale-stepper">
+        <button type="button" id="scale-less" aria-label="Decrease by half a recipe">−</button>
+        <input type="number" id="scale-value" aria-label="Recipe multiplier" aria-describedby="scale-hint"
+               inputmode="decimal" min="0.5" step="0.5" value="1" required>
+        <b aria-hidden="true">×</b>
+        <button type="button" id="scale-more" aria-label="Increase by half a recipe">+</button>
+      </div>
+      <small id="scale-hint" role="status"></small>
     </fieldset>
     <label class="wake-lock-control" for="wake-lock-toggle">
       <input id="wake-lock-toggle" type="checkbox">

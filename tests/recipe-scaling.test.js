@@ -27,9 +27,18 @@ function page({ saved, blocked, checked, confirm = false } = {}) {
   const nodes = ["1/2", "100", "110", "1/2"].map(qty => ({ dataset: { qty } }));
   const unit = { dataset: { singular: "pack", plural: "packs" } };
   nodes[0].nextElementSibling = unit;
+  const presets = ["0.5", "1", "2", "3"].map(value => ({ value }));
+  const element = () => ({
+    addEventListener(event, handler) { this[event] = handler; }
+  });
+  const input = element();
+  const less = element();
+  const more = element();
+  const fields = { legend, "#scale-value": input, "#scale-less": less, "#scale-more": more, "#scale-hint": {} };
   const controls = {
     hidden: true,
-    querySelector: selector => selector === "legend" ? legend : {},
+    querySelector: selector => fields[selector],
+    querySelectorAll: () => presets,
     addEventListener: (event, handler) => { listeners[event] = handler; }
   };
   const document = {
@@ -56,6 +65,8 @@ function page({ saved, blocked, checked, confirm = false } = {}) {
   listeners.DOMContentLoaded();
   assert.equal(controls.hidden, false);
   return {
+    input, less, more,
+    selected: () => presets.find(radio => radio.checked)?.value,
     change: value => listeners.change({ target: { value } }),
     texts: () => nodes.map(node => node.textContent),
     saved: () => saved,
@@ -81,7 +92,7 @@ test("both languages and range endpoints always scale from the original", () => 
 });
 
 test("expired or invalid scales, storage failures and cancelled changes are safe", () => {
-  for (const saved of [{ factor: 3, updatedAt: 1 }, { factor: 9, updatedAt: Date.now() }]) {
+  for (const saved of [{ factor: 3, updatedAt: 1 }, { factor: 1.25, updatedAt: Date.now() }]) {
     assert.deepEqual(page({ saved }).texts(), page().texts());
   }
   const blocked = page({ blocked: true });
@@ -102,4 +113,42 @@ test("confirmed changes use the scaled count for singular and plural units", () 
   assert.equal(recipe.unit(), "packs");
   recipe.change("0.5");
   assert.equal(recipe.unit(), "pack");
+});
+
+test("half steps preserve fractions and decimal precision beyond the presets", () => {
+  assert.equal(scaleQuantity("3", 1.5), "4½");
+  assert.equal(scaleQuantity("1/4", 2.5), "⅝");
+  assert.equal(scaleQuantity("¾", 3.5), "2⅝");
+  assert.equal(scaleQuantity("1/3", 2.5), "5/6");
+  assert.equal(scaleQuantity("3.75", 4.5), "16.875");
+  assert.equal(scaleQuantity("0.1", 1.5), "0.15");
+  for (const invalid of [0, 0.25, 1.2, Infinity, NaN, "2"]) {
+    assert.throws(() => scaleQuantity("1", invalid), /Invalid scale/);
+  }
+});
+
+test("typing, stepping, presets and storage share one multiplier", () => {
+  const recipe = page();
+  recipe.less.click();
+  assert.equal(recipe.input.value, "0.5");
+  assert.equal(recipe.less.disabled, true);
+  recipe.more.click();
+  recipe.more.click();
+  assert.equal(recipe.input.value, "1.5");
+  assert.equal(recipe.selected(), undefined);
+  assert.equal(recipe.texts()[0], "¾");
+  recipe.input.value = "4.5";
+  recipe.input.keydown({ key: "Enter", preventDefault() {} });
+  assert.equal(recipe.texts()[1], "450");
+  assert.equal(page({ saved: recipe.saved() }).input.value, "4.5");
+  for (const invalid of ["", "1.25", "-1", "0"]) {
+    recipe.change(invalid);
+    assert.equal(recipe.input.value, "4.5");
+    assert.equal(recipe.saved().factor, 4.5);
+  }
+  recipe.change("2");
+  assert.equal(recipe.input.value, "2");
+  assert.equal(recipe.selected(), "2");
+  recipe.translate();
+  assert.equal(recipe.input.ariaLabel, "レシピの倍率");
 });

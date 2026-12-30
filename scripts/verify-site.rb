@@ -70,6 +70,10 @@ pages.each do |path|
   if path != pages.first
     factors = nodes.select { |n| n.value == "input" && n.attr["name"] == "scale" }
     script = nodes.find { |n| n.value == "script" && n.attr["src"] == "/recipe-book/assets/js/recipe-scaling.js" }
+    multiplier = nodes.find { |n| n.value == "input" && n.attr["id"] == "scale-value" }
+    unless multiplier && multiplier.attr.values_at("type", "min", "step") == %w[number 0.5 0.5]
+      abort "Invalid recipe multiplier input in #{path}"
+    end
     unless script && factors.map { |n| n.attr["value"] } == %w[0.5 1 2 3]
       abort "Missing recipe scaling controls or script in #{path}"
     end
