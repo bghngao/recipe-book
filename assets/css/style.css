@@ -487,6 +487,107 @@ li {
   background: rgba(173, 216, 231, 0.5);
 }
 
+/* Recipe photos */
+.recipe-photos {
+  width: min(100%, 512px);
+  aspect-ratio: 4 / 3;
+  margin: 1rem auto;
+}
+
+.photo-stage {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--bg-page);
+}
+
+.photo-link:not([hidden]),
+.photo-link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+  touch-action: pan-y pinch-zoom;
+}
+
+.photo-nav:not([hidden]) {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: #101c32e6;
+  color: white;
+  border-radius: 2rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.recipe-photos button {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font: 1.8rem/1 sans-serif;
+  cursor: pointer;
+}
+
+.recipe-photos button:hover {
+  background: var(--text-primary);
+}
+
+.recipe-photos :focus-visible {
+  outline: 3px solid var(--accent-pink);
+  outline-offset: -4px;
+}
+
+.recipe-photos dialog:not([open]) {
+  display: none;
+}
+
+.recipe-photos dialog {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: #101624;
+}
+
+body:has(.recipe-photos dialog[open]) {
+  overflow: hidden;
+}
+
+.recipe-photos dialog .photo-stage {
+  background: transparent;
+}
+
+.recipe-photos dialog img {
+  object-fit: contain;
+  cursor: zoom-out;
+}
+
+.recipe-photos .photo-close {
+  position: absolute;
+  z-index: 1;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
+  background: #101c32e6;
+}
+
+.recipe-photos dialog .photo-nav {
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
 #recipe-scale {
   border: 0;
   padding: 0;

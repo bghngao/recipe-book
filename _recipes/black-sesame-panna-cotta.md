@@ -45,6 +45,7 @@ yield:
 
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">Rich Black Sesame Panna Cotta</h1>
+  {% include recipe-photos.html lang="en" %}
 
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
@@ -67,6 +68,7 @@ yield:
 
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">濃厚黒胡麻パンナコッタ</h1>
+  {% include recipe-photos.html lang="ja" %}
 
   <div class="container">
     <h2 class="title-ingredient">材料</h2>

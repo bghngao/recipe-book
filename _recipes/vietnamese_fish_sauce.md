@@ -51,6 +51,7 @@ yield:
 <!-- ===================== -->
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">🐟 Vietnamese Fish Sauce (Nước Chấm)</h1>
+  {% include recipe-photos.html lang="en" %}
 
   <!-- Yield -->
   <div class="container">
@@ -80,6 +81,7 @@ yield:
 <!-- ===================== -->
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">🐟 ベトナム風ヌクチャム</h1>
+  {% include recipe-photos.html lang="ja" %}
 
   <!-- 仕上がり量 -->
   <div class="container">

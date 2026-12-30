@@ -67,6 +67,7 @@ ingredients:
 <!-- ===================== -->
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">🍰 Pound Cake (Sara Lee Copycat)</h1>
+  {% include recipe-photos.html lang="en" %}
 
   <!-- Ingredients -->
   <div class="container">
@@ -102,6 +103,7 @@ ingredients:
 <!-- ===================== -->
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">🍰 パウンドケーキ（サラ・リー風）</h1>
+  {% include recipe-photos.html lang="ja" %}
 
   <!-- 材料 -->
   <div class="container">

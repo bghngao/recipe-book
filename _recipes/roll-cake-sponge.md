@@ -41,6 +41,7 @@ yield:
 <!-- ===================== -->
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">🍰 Roll Cake Sponge</h1>
+  {% include recipe-photos.html lang="en" %}
 
   <!-- Yield -->
   <div class="container">
@@ -73,6 +74,7 @@ yield:
 <!-- ===================== -->
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">🍰 ロールケーキ生地</h1>
+  {% include recipe-photos.html lang="ja" %}
 
   <!-- 仕上がり量 -->
   <div class="container">

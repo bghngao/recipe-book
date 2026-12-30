@@ -131,6 +131,9 @@
   {% if page.collection == "recipes" %}
   <script src="{{ '/assets/js/recipe-tools.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/recipe-scaling.js' | relative_url }}"></script>
+  {% if page.photos.size > 0 %}
+  <script src="{{ '/assets/js/recipe-photos.js' | relative_url }}"></script>
+  {% endif %}
   {% endif %}
 </body>
 </html>

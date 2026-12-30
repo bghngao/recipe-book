@@ -52,6 +52,7 @@ ingredients:
 <!-- ===================== -->
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">🍮 Pudding</h1>
+  {% include recipe-photos.html lang="en" %}
 
   <!-- Ingredients -->
   <div class="container">
@@ -95,6 +96,7 @@ ingredients:
 <!-- ===================== -->
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">🍮 プリン</h1>
+  {% include recipe-photos.html lang="ja" %}
 
   <!-- 材料 -->
   <div class="container">
