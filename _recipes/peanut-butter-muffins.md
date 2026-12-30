@@ -59,6 +59,7 @@ yield:
 
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">Peanut Butter Muffins</h1>
+  {% include recipe-photos.html lang="en" %}
 
   <div class="container">
     <p><strong>Yield:</strong> {% include quantity.html value=page.yield.count %}–{% include quantity.html value=page.yield.max_count %} muffins</p>
@@ -91,6 +92,7 @@ yield:
 
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">ピーナッツバターマフィン</h1>
+  {% include recipe-photos.html lang="ja" %}
 
   <div class="container">
     <p><strong>分量：</strong> {% include quantity.html value=page.yield.count %}〜{% include quantity.html value=page.yield.max_count %}個</p>

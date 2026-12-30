@@ -53,6 +53,47 @@ Jekyll generates the rows and search index from the same list. Use optional top-
 - Reuse a quantity in a step with `{% include quantity.html id="butter" field="quantity" %}g`. For a yield stored in front matter, use `{% include quantity.html value=page.yield.count %}`. Keep temperatures, pan sizes, times and proportions outside these tags.
 - Run `npm test`, `bundle exec jekyll build`, `bundle exec ruby tests/verify-site.rb` and `bundle exec ruby scripts/verify-site.rb` before publishing.
 
+## Add recipe photos
+
+The gallery is optional. Put your files in `assets/images/recipes/<recipe-url-name>/`.
+For example, use `assets/images/recipes/banana-bread/` for the banana bread recipe.
+Use the last part of the published URL, including hyphens. In the recipe front
+matter, add a top-level list in display order.
+
+```yaml
+photos:
+  - file: finished.webp
+    alt_en: Golden banana loaf topped with a sliced banana
+    alt_ja: スライスしたバナナをのせて焼いたバナナブレッド
+  - file: sliced.webp
+    alt_en: A slice showing the moist crumb
+    alt_ja: しっとりした生地が見えるバナナブレッドの断面
+```
+
+Use letters A–Z, digits, hyphens and underscores in filenames, starting with
+a letter or digit. WebP, JPEG, PNG and AVIF are supported. A compressed
+1200 × 900 WebP suits the 4:3 preview. Fullscreen shows the uncropped image.
+Keep the `recipe-photos.html` include below each translated title in new recipes.
+
+The first photo appears immediately. Additional photos load on selection.
+Tap a photo to enlarge, use the arrows or swipe to browse, and press Escape
+or the close button to return. A single photo needs no navigation. Omit
+`photos` or use `photos: []` to keep the section hidden.
+
+### Browser regression tests
+
+After installing the Ruby dependencies, run the following in a Python virtual
+environment. The tests create temporary recipe copies and images outside the
+published site. Playwright is only required for this test.
+
+```sh
+python -m pip install playwright==1.55.0
+python -m playwright install chromium --only-shell
+python tests/gallery.py
+```
+
+Set `CHROMIUM_PATH` to use a local Chromium executable instead of downloading one.
+
 ## Run locally
 
 Use Ruby 3.3 and Bundler (the version in `Gemfile.lock`):

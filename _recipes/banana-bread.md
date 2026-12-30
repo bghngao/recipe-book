@@ -72,6 +72,7 @@ yield:
 
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">Best Banana Bread</h1>
+  {% include recipe-photos.html lang="en" %}
 
   <div class="container">
     <p><strong>Yield:</strong> {% include quantity.html value=page.yield.count %} <span data-singular="loaf" data-plural="loaves">loaf</span>, plus extra batter</p>
@@ -98,6 +99,7 @@ yield:
 
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">バナナブレッド</h1>
+  {% include recipe-photos.html lang="ja" %}
 
   <div class="container">
     <p><strong>分量：</strong> パウンド型{% include quantity.html value=page.yield.count %}本分＋余り</p>

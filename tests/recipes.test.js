@@ -31,6 +31,7 @@ test("every recipe has complete bilingual content", () => {
     assert.equal(new Set(ids).size, rows.length, file);
     for (const lang of ["en", "ja"]) {
       const section = content.split(`data-lang="${lang}"`)[1].split('data-lang="')[0];
+      assert.equal(section.split(`include recipe-photos.html lang="${lang}"`).length, 2, file);
       assert.ok(section.includes(`include ingredients.html lang="${lang}"`), file);
       rows.forEach(row => assert.match(row, new RegExp(`^    name_${lang}: .+`, "m"), file));
     }
