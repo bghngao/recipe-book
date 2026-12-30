@@ -5,16 +5,29 @@ title_en: Pina Colada Base
 title_ja: ピニャコラーダベース
 genre: drink
 order: 2
-ingredients_en:
-  - "Pineapple juice"
-  - "Coconut cream"
-  - "Light rum"
-  - "Crushed ice"
-ingredients_ja:
-  - "パイナップルジュース"
-  - "ココナッツクリーム"
-  - "ライトラム"
-  - "クラッシュアイス"
+ingredients:
+  - id: pineapple-juice
+    name_en: Pineapple juice
+    name_ja: パイナップルジュース
+    quantity: 180
+    unit: mL
+  - id: coconut-cream
+    name_en: Coconut cream
+    name_ja: ココナッツクリーム
+    quantity: 90
+    unit: mL
+  - id: light-rum
+    name_en: Light rum
+    name_ja: ライトラム
+    quantity: 45
+    unit: mL
+  - id: crushed-ice
+    name_en: Crushed ice
+    name_ja: クラッシュアイス
+    quantity: 240
+    extra: 480
+    amount_en: '{qty}–{extra}mL'
+    amount_ja: '{qty}〜{extra}mL'
 ---
 
 <!-- ===================== -->
@@ -26,22 +39,7 @@ ingredients_ja:
   <!-- Ingredients -->
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Pineapple juice</div>
-      <div class="column-right-amount">180mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Coconut cream</div>
-      <div class="column-right-amount">90mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Light rum</div>
-      <div class="column-right-amount">45mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Crushed ice</div>
-      <div class="column-right-amount">240–480mL</div>
-    </div>
+    {% include ingredients.html lang="en" %}
   </div>
 
   <!-- Instructions -->
@@ -63,22 +61,7 @@ ingredients_ja:
   <!-- 材料 -->
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">パイナップルジュース</div>
-      <div class="column-right-amount">180mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ココナッツクリーム</div>
-      <div class="column-right-amount">90mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ライトラム</div>
-      <div class="column-right-amount">45mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">クラッシュアイス</div>
-      <div class="column-right-amount">240〜480mL</div>
-    </div>
+    {% include ingredients.html lang="ja" %}
   </div>
 
   <!-- 作り方 -->

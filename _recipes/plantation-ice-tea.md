@@ -5,14 +5,22 @@ title_en: Plantation Ice Tea
 title_ja: プランテーションアイスティー
 genre: drink
 order: 1
-ingredients_en:
-  - "Black tea"
-  - "Pineapple juice"
-  - "Simple syrup"
-ingredients_ja:
-  - "紅茶"
-  - "パイナップルジュース"
-  - "シンプルシロップ"
+ingredients:
+  - id: black-tea
+    name_en: Black tea
+    name_ja: 紅茶
+    quantity: 3.8
+    unit: L
+  - id: pineapple-juice
+    name_en: Pineapple juice
+    name_ja: パイナップルジュース
+    quantity: 180
+    unit: mL
+  - id: simple-syrup
+    name_en: Simple syrup
+    name_ja: シンプルシロップ
+    quantity: 60
+    unit: mL
 ---
 
 <!-- ===================== -->
@@ -24,18 +32,7 @@ ingredients_ja:
   <!-- Ingredients -->
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Black tea</div>
-      <div class="column-right-amount">3.8L</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Pineapple juice</div>
-      <div class="column-right-amount">180mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Simple syrup</div>
-      <div class="column-right-amount">60mL</div>
-    </div>
+    {% include ingredients.html lang="en" %}
   </div>
 
   <!-- Instructions -->
@@ -58,18 +55,7 @@ ingredients_ja:
   <!-- 材料 -->
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">紅茶</div>
-      <div class="column-right-amount">3.8L</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">パイナップルジュース</div>
-      <div class="column-right-amount">180mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">シンプルシロップ</div>
-      <div class="column-right-amount">60mL</div>
-    </div>
+    {% include ingredients.html lang="ja" %}
   </div>
 
   <!-- 作り方 -->

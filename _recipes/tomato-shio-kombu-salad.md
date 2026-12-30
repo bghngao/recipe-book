@@ -7,37 +7,38 @@ genre: starters
 genre_en: Starters
 genre_ja: 前菜
 order: 3
-ingredients_en:
-  - "Tomatoes"
-  - "Shio kombu (salted kelp)"
-  - "Sesame oil"
-ingredients_ja:
-  - "トマト"
-  - "塩昆布"
-  - "ごま油"
+ingredients:
+  - id: tomatoes
+    name_en: Tomatoes
+    name_ja: トマト
+    quantity: 2
+    amount_en: '{qty}'
+    amount_ja: '{qty}個'
+  - id: shio-kombu
+    name_en: Shio kombu (salted kelp)
+    name_ja: 塩昆布
+    quantity: 10
+    unit: g
+  - id: sesame-oil
+    name_en: Sesame oil
+    name_ja: ごま油
+    quantity: 1
+    amount_en: '{qty} tbsp'
+    amount_ja: 大さじ{qty}
+yield:
+  count: 2
 ---
 
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">🥗 Tomato and Shio Kombu Salad</h1>
   <div class="container">
-    <p><strong>Yield:</strong> Serves 2</p>
+    <p><strong>Yield:</strong> Serves {% include quantity.html value=page.yield.count %}</p>
   </div>
 
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Tomatoes</div>
-      <div class="column-right-amount">2</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Shio kombu (salted kelp)</div>
-      <div class="column-right-amount">10g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Sesame oil</div>
-      <div class="column-right-amount">1 tbsp</div>
-    </div>
+    {% include ingredients.html lang="en" %}
   </div>
 
   <div class="container">
@@ -49,24 +50,13 @@ ingredients_ja:
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">🥗 トマトと塩昆布のサラダ</h1>
   <div class="container">
-    <p><strong>分量：</strong>2人分</p>
+    <p><strong>分量：</strong>{% include quantity.html value=page.yield.count %}人分</p>
   </div>
 
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">トマト</div>
-      <div class="column-right-amount">2個</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">塩昆布</div>
-      <div class="column-right-amount">10g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ごま油</div>
-      <div class="column-right-amount">大さじ1</div>
-    </div>
+    {% include ingredients.html lang="ja" %}
   </div>
 
   <div class="container">

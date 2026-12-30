@@ -7,61 +7,59 @@ genre: main
 genre_en: Main Dish
 genre_ja: 主菜
 order: 8
-ingredients_en:
-  - "Shrimp"
-  - "Edamame"
-  - "Garlic"
-  - "Soy sauce"
-  - "Potato starch"
-  - "Chicken stock powder"
-  - "Water"
-ingredients_ja:
-  - "えび"
-  - "枝豆"
-  - "にんにく"
-  - "しょうゆ"
-  - "片栗粉"
-  - "鶏がらスープの素"
-  - "水"
+ingredients:
+  - id: shrimp
+    name_en: Shrimp
+    name_ja: えび
+    quantity: 100
+    unit: g
+  - id: edamame
+    name_en: Edamame
+    name_ja: 枝豆
+    quantity: 30
+    unit: g
+  - id: garlic
+    name_en: Garlic
+    name_ja: にんにく
+    amount_en: As needed
+    amount_ja: 適量
+  - id: soy-sauce
+    name_en: Soy sauce
+    name_ja: しょうゆ
+    quantity: 1
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: potato-starch
+    name_en: Potato starch
+    name_ja: 片栗粉
+    quantity: 1/2
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: chicken-stock-powder
+    name_en: Chicken stock powder
+    name_ja: 鶏がらスープの素
+    quantity: 1/2
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: water
+    name_en: Water
+    name_ja: 水
+    quantity: 50
+    unit: mL
+yield:
+  count: 1
 ---
 
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">🦐 Shrimp and Edamame Ankake</h1>
   <div class="container">
-    <p><strong>Yield:</strong> Serves 1</p>
+    <p><strong>Yield:</strong> Serves {% include quantity.html value=page.yield.count %}</p>
   </div>
 
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Shrimp</div>
-      <div class="column-right-amount">100g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Edamame</div>
-      <div class="column-right-amount">30g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Garlic</div>
-      <div class="column-right-amount">As needed</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Soy sauce</div>
-      <div class="column-right-amount">1 tsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Potato starch</div>
-      <div class="column-right-amount">1/2 tsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Chicken stock powder</div>
-      <div class="column-right-amount">1/2 tsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Water</div>
-      <div class="column-right-amount">50mL</div>
-    </div>
+    {% include ingredients.html lang="en" %}
   </div>
 
   <div class="container">
@@ -77,40 +75,13 @@ ingredients_ja:
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">🦐 えびと枝豆のあんかけ</h1>
   <div class="container">
-    <p><strong>分量：</strong>1人分</p>
+    <p><strong>分量：</strong>{% include quantity.html value=page.yield.count %}人分</p>
   </div>
 
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">えび</div>
-      <div class="column-right-amount">100g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">枝豆</div>
-      <div class="column-right-amount">30g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">にんにく</div>
-      <div class="column-right-amount">適量</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">しょうゆ</div>
-      <div class="column-right-amount">小さじ1</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">片栗粉</div>
-      <div class="column-right-amount">小さじ1/2</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">鶏がらスープの素</div>
-      <div class="column-right-amount">小さじ1/2</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">水</div>
-      <div class="column-right-amount">50mL</div>
-    </div>
+    {% include ingredients.html lang="ja" %}
   </div>
 
   <div class="container">

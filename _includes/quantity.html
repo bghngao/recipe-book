@@ -1,0 +1,6 @@
+{%- assign value = include.value -%}
+{%- if include.id -%}
+  {%- assign source = page.ingredients | where: "id", include.id | first -%}
+  {%- assign value = source[include.field] -%}
+{%- endif -%}
+<span data-qty="{{ value | escape }}">{{ value | escape }}</span>

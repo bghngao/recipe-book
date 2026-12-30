@@ -5,26 +5,66 @@ title_en: Greek Yogurt Cheesecake
 title_ja: ギリシャヨーグルトチーズケーキ
 genre: dessert
 order: 2
-ingredients_en:
-  - "Graham cracker crumbs"
-  - "Unsalted butter"
-  - "Granulated sugar"
-  - "Greek yogurt"
-  - "Cream cheese"
-  - "Egg"
-  - "Vanilla extract"
-  - "Lime juice"
-  - "Lemon juice"
-ingredients_ja:
-  - "グラハムクラッカーの粉"
-  - "無塩バター"
-  - "グラニュー糖"
-  - "ギリシャヨーグルト"
-  - "クリームチーズ"
-  - "卵"
-  - "バニラエッセンス"
-  - "ライム果汁"
-  - "レモン果汁"
+ingredients:
+  - id: graham-cracker-crumbs
+    name_en: Graham cracker crumbs
+    name_ja: グラハムクラッカーの粉
+    group: crust
+    quantity: 32
+    unit: g
+  - id: unsalted-butter
+    name_en: Unsalted butter, melted
+    name_ja: 無塩バター（溶かす）
+    group: crust
+    quantity: 18
+    unit: g
+  - id: granulated-sugar
+    name_en: Granulated sugar
+    name_ja: グラニュー糖
+    group: crust
+    quantity: 3
+    unit: g
+  - id: greek-yogurt
+    name_en: Greek yogurt
+    name_ja: ギリシャヨーグルト
+    group: filling
+    quantity: 200
+    unit: g
+  - id: cream-cheese
+    name_en: Cream cheese
+    name_ja: クリームチーズ
+    group: filling
+    quantity: 225
+    unit: g
+  - id: granulated-sugar-filling
+    name_en: Granulated sugar
+    name_ja: グラニュー糖
+    group: filling
+    quantity: 34
+    unit: g
+  - id: medium-large-egg
+    name_en: Medium-large egg
+    name_ja: 卵（中〜大）
+    group: filling
+    quantity: 1
+    amount_en: '{qty}'
+    amount_ja: '{qty}個'
+  - id: vanilla-extract
+    name_en: Vanilla extract
+    name_ja: バニラエッセンス
+    group: filling
+    quantity: 1.25
+    unit: mL
+  - id: lime-or-lemon-juice
+    name_en: Lime or lemon juice
+    name_ja: ライム果汁またはレモン果汁
+    group: filling
+    quantity: 2.5
+    unit: mL
+aliases_en:
+  - Lime juice
+yield:
+  count: 4
 ---
 
 <!-- ===================== -->
@@ -37,44 +77,10 @@ ingredients_ja:
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
     <h3>Crust</h3>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Graham cracker crumbs</div>
-      <div class="column-right-amount">32g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Unsalted butter, melted</div>
-      <div class="column-right-amount">18g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Granulated sugar</div>
-      <div class="column-right-amount">3g</div>
-    </div>
+    {% include ingredients.html lang="en" group="crust" %}
 
     <h3>Cheesecake Filling</h3>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Greek yogurt</div>
-      <div class="column-right-amount">200g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Cream cheese</div>
-      <div class="column-right-amount">225g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Granulated sugar</div>
-      <div class="column-right-amount">34g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Medium-large egg</div>
-      <div class="column-right-amount">1</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Vanilla extract</div>
-      <div class="column-right-amount">1.25mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Lime or lemon juice</div>
-      <div class="column-right-amount">2.5mL</div>
-    </div>
+    {% include ingredients.html lang="en" group="filling" %}
   </div>
 
   <!-- Instructions -->
@@ -109,47 +115,13 @@ ingredients_ja:
   <!-- 材料 -->
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
-    <p>4個分</p>
+    <p>{% include quantity.html value=page.yield.count %}個分</p>
 
     <h3>クラスト</h3>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">グラハムクラッカーの粉</div>
-      <div class="column-right-amount">32g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">無塩バター（溶かす）</div>
-      <div class="column-right-amount">18g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">グラニュー糖</div>
-      <div class="column-right-amount">3g</div>
-    </div>
+    {% include ingredients.html lang="ja" group="crust" %}
 
     <h3>チーズケーキフィリング</h3>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ギリシャヨーグルト</div>
-      <div class="column-right-amount">200g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">クリームチーズ</div>
-      <div class="column-right-amount">225g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">グラニュー糖</div>
-      <div class="column-right-amount">34g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">卵（中〜大）</div>
-      <div class="column-right-amount">1個</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">バニラエッセンス</div>
-      <div class="column-right-amount">1.25mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ライム果汁またはレモン果汁</div>
-      <div class="column-right-amount">2.5mL</div>
-    </div>
+    {% include ingredients.html lang="ja" group="filling" %}
   </div>
 
   <!-- 作り方 -->

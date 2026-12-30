@@ -8,40 +8,85 @@ genre: main
 genre_en: Main Dish
 genre_ja: 主菜
 order: 3
-ingredients_en:
-  - "Ground pork"
-  - "Ground chicken"
-  - "Dried woodear mushroom"
-  - "Dried shiitake mushroom"
-  - "Donggu mushroom"
-  - "Mung bean noodle"
-  - "Eggs"
-  - "Egg yolks"
-  - "Onion"
-  - "Garlic"
-  - "White pepper"
-  - "Fish sauce"
-  - "Soy sauce"
-  - "Salt"
-  - "Sugar"
-  - "Cooking oil"
-ingredients_ja:
-  - "豚ひき肉"
-  - "鶏ひき肉"
-  - "乾燥きくらげ"
-  - "干ししいたけ"
-  - "冬菇"
-  - "緑豆春雨"
-  - "卵"
-  - "卵黄"
-  - "玉ねぎ"
-  - "にんにく"
-  - "白こしょう"
-  - "ナンプラー"
-  - "醤油"
-  - "塩"
-  - "砂糖"
-  - "油"
+ingredients:
+  - id: ground-pork-or-chicken
+    name_en: Ground pork or chicken
+    name_ja: 豚ひき肉または鶏ひき肉
+    quantity: 200
+    unit: g
+  - id: dried-woodear-mushroom
+    name_en: Dried woodear mushroom
+    name_ja: 乾燥きくらげ
+    quantity: 5
+    unit: g
+  - id: dried-shiitake-mushroom
+    name_en: Dried shiitake mushroom (donggu mushroom)
+    name_ja: 干ししいたけ（冬菇）
+    quantity: 5
+    unit: g
+  - id: mung-bean-noodle
+    name_en: Mung bean noodle
+    name_ja: 緑豆春雨
+    quantity: 25
+    unit: g
+  - id: eggs
+    name_en: Eggs
+    name_ja: 卵
+    quantity: 3
+    amount_en: '{qty}'
+    amount_ja: '{qty}個'
+  - id: egg-yolks
+    name_en: Egg yolks, for brushing on top
+    name_ja: 卵黄（表面に塗る用）
+    quantity: 1
+    extra: 2
+    amount_en: '{qty}-{extra}'
+    amount_ja: '{qty}〜{extra}個分'
+  - id: small-onion
+    name_en: Small onion, diced
+    name_ja: 小玉ねぎ（みじん切り）
+    quantity: 1
+    amount_en: '{qty}'
+    amount_ja: '{qty}個'
+  - id: garlic
+    name_en: Garlic, minced
+    name_ja: にんにく（みじん切り）
+    quantity: 1
+    unit_en: clove
+    plural_en: cloves
+    amount_ja: '{qty}片'
+  - id: white-pepper
+    name_en: White pepper
+    name_ja: 白こしょう
+    quantity: 2.5
+    unit: mL
+  - id: fish-sauce
+    name_en: Fish sauce
+    name_ja: ナンプラー
+    quantity: 22.5
+    unit: mL
+  - id: soy-sauce
+    name_en: Soy sauce
+    name_ja: 醤油
+    quantity: 7.5
+    unit: mL
+  - id: salt
+    name_en: Salt
+    name_ja: 塩
+    quantity: 9
+    unit: g
+  - id: sugar
+    name_en: Sugar
+    name_ja: 砂糖
+    quantity: 6
+    unit: g
+  - id: cooking-oil
+    name_en: Cooking oil
+    name_ja: 油
+    amount_en: as needed
+    amount_ja: 適量
+aliases_en:
+  - Ground chicken
 ---
 
 <!-- ===================== -->
@@ -54,62 +99,7 @@ ingredients_ja:
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Ground pork or chicken</div>
-      <div class="column-right-amount">200g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Dried woodear mushroom</div>
-      <div class="column-right-amount">5g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Dried shiitake mushroom (donggu mushroom)</div>
-      <div class="column-right-amount">5g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Mung bean noodle</div>
-      <div class="column-right-amount">25g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Eggs</div>
-      <div class="column-right-amount">3</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Egg yolks, for brushing on top</div>
-      <div class="column-right-amount">1-2</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Small onion, diced</div>
-      <div class="column-right-amount">1</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Garlic, minced</div>
-      <div class="column-right-amount">1 clove</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">White pepper</div>
-      <div class="column-right-amount">2.5mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Fish sauce</div>
-      <div class="column-right-amount">22.5mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Soy sauce</div>
-      <div class="column-right-amount">7.5mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Salt</div>
-      <div class="column-right-amount">9g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Sugar</div>
-      <div class="column-right-amount">6g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Cooking oil</div>
-      <div class="column-right-amount">as needed</div>
-    </div>
+    {% include ingredients.html lang="en" %}
   </div>
 
   <!-- Instructions -->
@@ -140,62 +130,7 @@ ingredients_ja:
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">豚ひき肉または鶏ひき肉</div>
-      <div class="column-right-amount">200g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">乾燥きくらげ</div>
-      <div class="column-right-amount">5g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">干ししいたけ（冬菇）</div>
-      <div class="column-right-amount">5g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">緑豆春雨</div>
-      <div class="column-right-amount">25g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">卵</div>
-      <div class="column-right-amount">3個</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">卵黄（表面に塗る用）</div>
-      <div class="column-right-amount">1〜2個分</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">小玉ねぎ（みじん切り）</div>
-      <div class="column-right-amount">1個</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">にんにく（みじん切り）</div>
-      <div class="column-right-amount">1片</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">白こしょう</div>
-      <div class="column-right-amount">2.5mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ナンプラー</div>
-      <div class="column-right-amount">22.5mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">醤油</div>
-      <div class="column-right-amount">7.5mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">塩</div>
-      <div class="column-right-amount">9g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">砂糖</div>
-      <div class="column-right-amount">6g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">油</div>
-      <div class="column-right-amount">適量</div>
-    </div>
+    {% include ingredients.html lang="ja" %}
   </div>
 
   <!-- 作り方 -->

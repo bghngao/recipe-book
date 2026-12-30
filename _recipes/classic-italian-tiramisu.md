@@ -7,82 +7,76 @@ genre: dessert
 genre_en: Dessert
 genre_ja: デザート
 order: 11
-ingredients_en:
-  - "Mascarpone cheese, cold from the fridge"
-  - "Egg yolks"
-  - "Granulated sugar"
-  - "Vanilla"
-  - "Salt"
-  - "Heavy cream"
-  - "Ladyfingers"
-  - "Strong black coffee, room temperature"
-  - "Cocoa powder"
-ingredients_ja:
-  - "マスカルポーネチーズ（冷蔵庫から出した冷たいもの）"
-  - "卵黄"
-  - "グラニュー糖"
-  - "バニラ"
-  - "塩"
-  - "生クリーム"
-  - "レディフィンガー"
-  - "濃いブラックコーヒー（常温）"
-  - "ココアパウダー"
+ingredients:
+  - id: mascarpone-cheese
+    name_en: Mascarpone cheese, cold from the fridge
+    name_ja: マスカルポーネチーズ（冷蔵庫から出した冷たいもの）
+    quantity: 400
+    unit: ' g'
+  - id: egg-yolks
+    name_en: Egg yolks
+    name_ja: 卵黄
+    quantity: 4
+    amount_en: '{qty}'
+    amount_ja: '{qty}個'
+  - id: granulated-sugar
+    name_en: Granulated sugar
+    name_ja: グラニュー糖
+    quantity: 100
+    extra: 110
+    amount_en: '{qty}–{extra} g'
+    amount_ja: '{qty}〜{extra} g'
+  - id: vanilla
+    name_en: Vanilla
+    name_ja: バニラ
+    quantity: 1
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: salt
+    name_en: Salt
+    name_ja: 塩
+    quantity: ¼
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: heavy-cream
+    name_en: Heavy cream
+    name_ja: 生クリーム
+    quantity: 300
+    unit: ' g'
+  - id: ladyfingers
+    name_en: Ladyfingers
+    name_ja: レディフィンガー
+    quantity: 30
+    extra: 36
+    amount_en: '{qty}–{extra}'
+    amount_ja: '{qty}〜{extra}本'
+  - id: strong-black-coffee
+    name_en: Strong black coffee, room temperature
+    name_ja: 濃いブラックコーヒー（常温）
+    quantity: 200
+    unit: ' g'
+  - id: cocoa-powder
+    name_en: Cocoa powder
+    name_ja: ココアパウダー
+    quantity: 2
+    amount_en: '{qty} tbsp'
+    amount_ja: 大さじ{qty}
+yield:
+  count: 8
+  max_count: 10
 ---
 
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">Best Classic Italian Tiramisu</h1>
 
   <div class="container">
-    <p>8–10 servings</p>
+    <p>{% include quantity.html value=page.yield.count %}–{% include quantity.html value=page.yield.max_count %} servings</p>
   </div>
 
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Mascarpone cheese, cold from the fridge</div>
-      <div class="column-right-amount">400 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Egg yolks</div>
-      <div class="column-right-amount">4</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Granulated sugar</div>
-      <div class="column-right-amount">100–110 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Vanilla</div>
-      <div class="column-right-amount">1 tsp</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Salt</div>
-      <div class="column-right-amount">¼ tsp</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Heavy cream</div>
-      <div class="column-right-amount">300 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Ladyfingers</div>
-      <div class="column-right-amount">30–36</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Strong black coffee, room temperature</div>
-      <div class="column-right-amount">200 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Cocoa powder</div>
-      <div class="column-right-amount">2 tbsp</div>
-    </div>
+    {% include ingredients.html lang="en" %}
   </div>
 
   <div class="container">
@@ -107,56 +101,13 @@ ingredients_ja:
   <h1 class="title-recipe">本格イタリアンティラミス</h1>
 
   <div class="container">
-    <p>8〜10人分</p>
+    <p>{% include quantity.html value=page.yield.count %}〜{% include quantity.html value=page.yield.max_count %}人分</p>
   </div>
 
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">マスカルポーネチーズ（冷蔵庫から出した冷たいもの）</div>
-      <div class="column-right-amount">400 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">卵黄</div>
-      <div class="column-right-amount">4個</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">グラニュー糖</div>
-      <div class="column-right-amount">100〜110 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">バニラ</div>
-      <div class="column-right-amount">小さじ1</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">塩</div>
-      <div class="column-right-amount">小さじ¼</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">生クリーム</div>
-      <div class="column-right-amount">300 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">レディフィンガー</div>
-      <div class="column-right-amount">30〜36本</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">濃いブラックコーヒー（常温）</div>
-      <div class="column-right-amount">200 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ココアパウダー</div>
-      <div class="column-right-amount">大さじ2</div>
-    </div>
+    {% include ingredients.html lang="ja" %}
   </div>
 
   <div class="container">

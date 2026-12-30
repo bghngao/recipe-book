@@ -5,18 +5,35 @@ title_en: Roll Cake Sponge
 title_ja: ロールケーキ生地
 genre: dessert
 order: 5
-ingredients_en:
-  - "Eggs"
-  - "Sugar"
-  - "Cake flour"
-  - "Unsalted butter"
-  - "Milk"
-ingredients_ja:
-  - "卵"
-  - "砂糖"
-  - "薄力粉"
-  - "無塩バター"
-  - "牛乳"
+ingredients:
+  - id: eggs
+    name_en: Eggs
+    name_ja: 卵
+    quantity: 3
+    amount_en: '{qty}'
+    amount_ja: '{qty}個'
+  - id: sugar
+    name_en: Sugar
+    name_ja: 砂糖
+    quantity: 60
+    unit: g
+  - id: cake-flour
+    name_en: Cake flour
+    name_ja: 薄力粉
+    quantity: 60
+    unit: g
+  - id: unsalted-butter
+    name_en: Unsalted butter
+    name_ja: 無塩バター
+    quantity: 20
+    unit: g
+  - id: milk
+    name_en: Milk
+    name_ja: 牛乳
+    quantity: 1
+    unit: ' tbsp'
+yield:
+  count: 1
 ---
 
 <!-- ===================== -->
@@ -27,37 +44,14 @@ ingredients_ja:
 
   <!-- Yield -->
   <div class="container">
-    <p><strong>Yield:</strong> Makes 1 roll cake on a 27cm square baking tray</p>
+    <p><strong>Yield:</strong> Makes {% include quantity.html value=page.yield.count %} <span data-singular="roll cake" data-plural="roll cakes">roll cake</span> (27cm square tray per cake)</p>
   </div>
 
   <!-- Ingredients -->
 <div class="container">
   <h2 class="title-ingredient">Ingredients</h2>
 
-  <div class="ingredient-quantity">
-    <div class="column-left-ingredient">Eggs</div>
-    <div class="column-right-amount">3</div>
-  </div>
-
-  <div class="ingredient-quantity">
-    <div class="column-left-ingredient">Sugar</div>
-    <div class="column-right-amount">60g</div>
-  </div>
-
-  <div class="ingredient-quantity">
-    <div class="column-left-ingredient">Cake flour</div>
-    <div class="column-right-amount">60g</div>
-  </div>
-
-  <div class="ingredient-quantity">
-    <div class="column-left-ingredient">Unsalted butter</div>
-    <div class="column-right-amount">20g</div>
-  </div>
-
-  <div class="ingredient-quantity">
-    <div class="column-left-ingredient">Milk</div>
-    <div class="column-right-amount">1 tbsp</div>
-  </div>
+  {% include ingredients.html lang="en" %}
 </div>
 
   <!-- Instructions -->
@@ -82,37 +76,14 @@ ingredients_ja:
 
   <!-- 仕上がり量 -->
   <div class="container">
-    <p><strong>仕上がり量：</strong> 27cm角ロールケーキ天板1台分</p>
+    <p><strong>仕上がり量：</strong> 27cm角ロールケーキ天板{% include quantity.html value=page.yield.count %}台分</p>
   </div>
 
   <!-- 材料 -->
 <div class="container">
   <h2 class="title-ingredient">材料</h2>
 
-  <div class="ingredient-quantity">
-    <div class="column-left-ingredient">卵</div>
-    <div class="column-right-amount">3個</div>
-  </div>
-
-  <div class="ingredient-quantity">
-    <div class="column-left-ingredient">砂糖</div>
-    <div class="column-right-amount">60g</div>
-  </div>
-
-  <div class="ingredient-quantity">
-    <div class="column-left-ingredient">薄力粉</div>
-    <div class="column-right-amount">60g</div>
-  </div>
-
-  <div class="ingredient-quantity">
-    <div class="column-left-ingredient">無塩バター</div>
-    <div class="column-right-amount">20g</div>
-  </div>
-
-  <div class="ingredient-quantity">
-    <div class="column-left-ingredient">牛乳</div>
-    <div class="column-right-amount">1 tbsp</div>
-  </div>
+  {% include ingredients.html lang="ja" %}
 </div>
 
   <!-- 作り方 -->

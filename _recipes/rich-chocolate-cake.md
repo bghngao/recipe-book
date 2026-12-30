@@ -5,22 +5,46 @@ title_en: Rich Chocolate Cake (Nama Chocolate Style)
 title_ja: 生チョコ風 濃厚チョコケーキ
 genre: dessert
 order: 6
-ingredients_en:
-  - "Bittersweet chocolate"
-  - "Butter"
-  - "Sugar"
-  - "Heavy cream"
-  - "Wheat flour"
-  - "Eggs"
-  - "Powdered sugar (optional topping)"
-ingredients_ja:
-  - "板チョコ（ビター）"
-  - "バター"
-  - "砂糖"
-  - "生クリーム"
-  - "小麦粉"
-  - "卵"
-  - "粉砂糖（お好みで）"
+ingredients:
+  - id: bittersweet-chocolate
+    name_en: Bittersweet chocolate
+    name_ja: 板チョコ（ビター）
+    quantity: 200
+    unit: g
+  - id: butter
+    name_en: Butter
+    name_ja: バター
+    quantity: 60
+    unit: g
+  - id: sugar
+    name_en: Sugar
+    name_ja: 砂糖
+    quantity: 1
+    amount_en: '{qty} tbsp'
+    amount_ja: 大さじ{qty}
+  - id: heavy-cream
+    name_en: Heavy cream
+    name_ja: 生クリーム
+    quantity: 2
+    amount_en: '{qty} tbsp'
+    amount_ja: 大さじ{qty}
+  - id: wheat-flour
+    name_en: Wheat flour
+    name_ja: 小麦粉
+    quantity: 3
+    amount_en: '{qty} tbsp'
+    amount_ja: 大さじ{qty}
+  - id: eggs
+    name_en: Eggs
+    name_ja: 卵
+    quantity: 2
+    amount_en: '{qty}'
+    amount_ja: '{qty}個'
+  - id: powdered-sugar
+    name_en: Powdered sugar (optional topping)
+    name_ja: 粉砂糖（お好みで）
+    amount_en: As desired
+    amount_ja: 適量
 ---
 
 <div class="lang" data-lang="en">
@@ -28,34 +52,7 @@ ingredients_ja:
 
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Bittersweet chocolate</div>
-      <div class="column-right-amount">200g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Butter</div>
-      <div class="column-right-amount">60g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Sugar</div>
-      <div class="column-right-amount">1 tbsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Heavy cream</div>
-      <div class="column-right-amount">2 tbsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Wheat flour</div>
-      <div class="column-right-amount">3 tbsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Eggs</div>
-      <div class="column-right-amount">2</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Powdered sugar (optional topping)</div>
-      <div class="column-right-amount">As desired</div>
-    </div>
+    {% include ingredients.html lang="en" %}
   </div>
 
   <div class="container">
@@ -74,34 +71,7 @@ ingredients_ja:
 
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">板チョコ（ビター）</div>
-      <div class="column-right-amount">200g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">バター</div>
-      <div class="column-right-amount">60g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">砂糖</div>
-      <div class="column-right-amount">大さじ1</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">生クリーム</div>
-      <div class="column-right-amount">大さじ2</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">小麦粉</div>
-      <div class="column-right-amount">大さじ3</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">卵</div>
-      <div class="column-right-amount">2個</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">粉砂糖（お好みで）</div>
-      <div class="column-right-amount">適量</div>
-    </div>
+    {% include ingredients.html lang="ja" %}
   </div>
 
   <div class="container">

@@ -34,10 +34,13 @@ Dir.mktmpdir("verify-site-") do |destination|
     check_html.call(html, expected_error)
   end
 
-  sections = {
-    "en" => '<div class="lang" data-lang="en"><div><p>Butter and eggs</p></div></div>',
-    "ja" => '<div class="lang" data-lang="ja"><div><p>バターと卵</p></div></div>'
-  }
+  main = original.match(/<main class="page-container">([\s\S]*?)<\/main>/)[1]
+  sections = main.split(/(?=<div class="lang" data-lang="(?:en|ja)">)/).drop(1)
+                 .to_h { |part| [part[/data-lang="(en|ja)"/, 1], part] }
+  check_html.call(original.sub("/recipe-book/assets/js/recipe-scaling.js", ""), "Missing recipe scaling controls or script")
+  check_html.call(original.sub(/data-qty="[^"]+"/, 'data-qty="invalid"'), "Invalid rendered quantity")
+  check_html.call(original.sub(/data-ingredient="[^"]+"/, 'data-ingredient="wrong"'), "Mismatched ingredient rows")
+  check_html.call(original.sub('class="column-left-ingredient">', '\&wrong'), "Mismatched ingredient content")
   check.call(sections.values.join, nil)
   stylesheet_pattern = /<link rel="stylesheet" href="\/recipe-book\/assets\/css\/style\.css">/
   abort "Missing stylesheet regression fixture" unless original.match?(stylesheet_pattern)

@@ -5,14 +5,22 @@ title_en: Kalua Pig (Hawaiian Pulled Pork)
 title_ja: カルアポーク
 genre: main
 order: 1
-ingredients_en:
-  - "Pork butt"
-  - "Sea salt"
-  - "Liquid smoke"
-ingredients_ja:
-  - "豚肩ロース（ブロック）"
-  - "岩塩"
-  - "スモークリキッド"
+ingredients:
+  - id: pork-butt
+    name_en: Pork butt
+    name_ja: 豚肩ロース（ブロック）
+    quantity: 450
+    unit: g
+  - id: sea-salt
+    name_en: Sea salt
+    name_ja: 岩塩
+    quantity: 9.25
+    unit: g
+  - id: liquid-smoke
+    name_en: Liquid smoke
+    name_ja: スモークリキッド
+    quantity: 3.75
+    unit: mL
 ---
 
 <!-- ===================== -->
@@ -24,18 +32,7 @@ ingredients_ja:
   <!-- Ingredients -->
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Pork butt</div>
-      <div class="column-right-amount">450g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Sea salt</div>
-      <div class="column-right-amount">9.25g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Liquid smoke</div>
-      <div class="column-right-amount">3.75mL</div>
-    </div>
+    {% include ingredients.html lang="en" %}
   </div>
 
   <!-- Instructions -->
@@ -60,18 +57,7 @@ ingredients_ja:
   <!-- 材料 -->
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">豚肩ロース（ブロック）</div>
-      <div class="column-right-amount">450g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">岩塩</div>
-      <div class="column-right-amount">9.25g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">スモークリキッド</div>
-      <div class="column-right-amount">3.75mL</div>
-    </div>
+    {% include ingredients.html lang="ja" %}
   </div>
 
   <!-- 作り方 -->

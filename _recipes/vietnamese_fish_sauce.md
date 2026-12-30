@@ -5,20 +5,45 @@ title_en: Vietnamese Fish Sauce (Nước Chấm)
 title_ja: ベトナム風ヌクチャム
 genre: sauce
 order: 2
-ingredients_en:
-  - "Fish sauce"
-  - "Hot water"
-  - "Lime or lemon juice"
-  - "Granulated sugar"
-  - "Garlic, minced"
-  - "Bird's eye chili (Thai chili), minced, seeds removed"
-ingredients_ja:
-  - "ナンプラー（魚醤）"
-  - "お湯"
-  - "ライムまたはレモン汁"
-  - "グラニュー糖"
-  - "にんにく（みじん切り）"
-  - "鷹の爪（みじん切り・種を除く）"
+ingredients:
+  - id: fish-sauce
+    name_en: Fish sauce
+    name_ja: ナンプラー（魚醤）
+    quantity: 30
+    unit: mL
+  - id: hot-water
+    name_en: Hot water
+    name_ja: お湯
+    quantity: 120
+    unit: mL
+  - id: lime-or-lemon-juice
+    name_en: Lime or lemon juice
+    name_ja: ライムまたはレモン汁
+    quantity: 15
+    unit: mL
+  - id: granulated-sugar
+    name_en: Granulated sugar
+    name_ja: グラニュー糖
+    quantity: 1
+    amount_en: '{qty} tbsp'
+    amount_ja: 大さじ{qty}
+  - id: garlic
+    name_en: Garlic, minced
+    name_ja: にんにく（みじん切り）
+    quantity: 1
+    unit_en: clove
+    plural_en: cloves
+    amount_ja: '{qty}かけ'
+  - id: bird-s-eye-chili
+    name_en: Bird's eye chili (Thai chili), minced, seeds removed
+    name_ja: 鷹の爪（みじん切り・種を除く）
+    quantity: 1
+    amount_en: '{qty}'
+    amount_ja: '{qty}本'
+yield:
+  volume_ml: 180
+  servings: 2
+  max_servings: 4
 ---
 
 <!-- ===================== -->
@@ -29,36 +54,13 @@ ingredients_ja:
 
   <!-- Yield -->
   <div class="container">
-    <p><strong>Yield:</strong> Makes about 180mL &nbsp;|&nbsp; Serves 2–4 as a dipping sauce</p>
+    <p><strong>Yield:</strong> Makes about {% include quantity.html value=page.yield.volume_ml %}mL &nbsp;|&nbsp; Serves {% include quantity.html value=page.yield.servings %}–{% include quantity.html value=page.yield.max_servings %} as a dipping sauce</p>
   </div>
 
   <!-- Ingredients -->
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Fish sauce</div>
-      <div class="column-right-amount">30mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Hot water</div>
-      <div class="column-right-amount">120mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Lime or lemon juice</div>
-      <div class="column-right-amount">15mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Granulated sugar</div>
-      <div class="column-right-amount">1 tbsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Garlic, minced</div>
-      <div class="column-right-amount">1 clove</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Bird's eye chili (Thai chili), minced, seeds removed</div>
-      <div class="column-right-amount">1</div>
-    </div>
+    {% include ingredients.html lang="en" %}
   </div>
 
   <!-- Instructions -->
@@ -81,36 +83,13 @@ ingredients_ja:
 
   <!-- 仕上がり量 -->
   <div class="container">
-    <p><strong>仕上がり量：</strong> 約180mL &nbsp;|&nbsp; つけダレとして2〜4人分</p>
+    <p><strong>仕上がり量：</strong> 約{% include quantity.html value=page.yield.volume_ml %}mL &nbsp;|&nbsp; つけダレとして{% include quantity.html value=page.yield.servings %}〜{% include quantity.html value=page.yield.max_servings %}人分</p>
   </div>
 
   <!-- 材料 -->
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ナンプラー（魚醤）</div>
-      <div class="column-right-amount">30mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">お湯</div>
-      <div class="column-right-amount">120mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ライムまたはレモン汁</div>
-      <div class="column-right-amount">15mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">グラニュー糖</div>
-      <div class="column-right-amount">大さじ1</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">にんにく（みじん切り）</div>
-      <div class="column-right-amount">1かけ</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">鷹の爪（みじん切り・種を除く）</div>
-      <div class="column-right-amount">1本</div>
-    </div>
+    {% include ingredients.html lang="ja" %}
   </div>
 
   <!-- 作り方 -->

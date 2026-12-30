@@ -5,18 +5,46 @@ title_en: Pudding
 title_ja: プリン
 genre: dessert
 order: 4
-ingredients_en:
-  - "Granulated sugar"
-  - "Water"
-  - "Hot water"
-  - "Eggs"
-  - "Milk"
-ingredients_ja:
-  - "グラニュー糖"
-  - "水"
-  - "お湯"
-  - "卵"
-  - "牛乳"
+ingredients:
+  - id: granulated-sugar
+    name_en: Granulated sugar
+    name_ja: グラニュー糖
+    group: caramel
+    quantity: 50
+    unit: g
+  - id: water
+    name_en: Water
+    name_ja: 水
+    group: caramel
+    quantity: 15
+    unit: mL
+  - id: hot-water
+    name_en: Hot water
+    name_ja: お湯
+    group: caramel
+    quantity: 15
+    extra: 30
+    amount_en: '{qty}-{extra}mL'
+    amount_ja: '{qty}-{extra}mL'
+  - id: eggs
+    name_en: Eggs
+    name_ja: 卵
+    group: pudding
+    quantity: 2
+    amount_en: '{qty}'
+    amount_ja: '{qty}個'
+  - id: milk
+    name_en: Milk
+    name_ja: 牛乳
+    group: pudding
+    quantity: 250
+    unit: mL
+  - id: granulated-sugar-filling
+    name_en: Granulated sugar
+    name_ja: グラニュー糖
+    group: pudding
+    quantity: 60
+    unit: g
 ---
 
 <!-- ===================== -->
@@ -30,32 +58,10 @@ ingredients_ja:
     <h2 class="title-ingredient">Ingredients</h2>
 
     <h3>Caramel</h3>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Granulated sugar</div>
-      <div class="column-right-amount">50g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Water</div>
-      <div class="column-right-amount">15mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Hot water</div>
-      <div class="column-right-amount">15-30mL</div>
-    </div>
+    {% include ingredients.html lang="en" group="caramel" %}
 
     <h3>Pudding mixture</h3>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Eggs</div>
-      <div class="column-right-amount">2</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Milk</div>
-      <div class="column-right-amount">250mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Granulated sugar</div>
-      <div class="column-right-amount">60g</div>
-    </div>
+    {% include ingredients.html lang="en" group="pudding" %}
   </div>
 
   <!-- Instructions -->
@@ -95,32 +101,10 @@ ingredients_ja:
     <h2 class="title-ingredient">材料</h2>
 
     <h3>カラメル</h3>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">グラニュー糖</div>
-      <div class="column-right-amount">50g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">水</div>
-      <div class="column-right-amount">15mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">お湯</div>
-      <div class="column-right-amount">15-30mL</div>
-    </div>
+    {% include ingredients.html lang="ja" group="caramel" %}
 
     <h3>プリン液</h3>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">卵</div>
-      <div class="column-right-amount">2個</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">牛乳</div>
-      <div class="column-right-amount">250mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">グラニュー糖</div>
-      <div class="column-right-amount">60g</div>
-    </div>
+    {% include ingredients.html lang="ja" group="pudding" %}
   </div>
 
   <!-- 作り方 -->

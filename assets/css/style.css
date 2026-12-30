@@ -194,16 +194,20 @@ li {
   list-style: none;
 }
 
+/* Keep quantity spans in the same text flow as the rest of a step. */
 .recipe-step-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.25rem;
+  position: relative;
+  min-height: 2.25rem;
   margin: 0.15rem 0;
-  padding: 0;
+  padding: 0 0 0 2.5rem;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 
 .step-progress-checkbox {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
   appearance: none;
   display: grid;
   place-content: start center;
@@ -242,6 +246,11 @@ li {
     width: 100%;
     justify-content: center;
   }
+}
+
+.column-left-ingredient,
+.column-right-amount {
+  overflow-wrap: anywhere;
 }
 
 .column-left-ingredient {
@@ -476,4 +485,55 @@ li {
 .recipe-title-match-chip {
   width: fit-content;
   background: rgba(173, 216, 231, 0.5);
+}
+
+#recipe-scale {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+
+#recipe-scale legend {
+  margin: auto;
+  padding-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+#recipe-scale label {
+  display: inline-block;
+  position: relative;
+}
+
+#recipe-scale input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+#recipe-scale span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  width: clamp(44px, 16vw, 72px);
+  border: 2px solid var(--text-primary);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+#recipe-scale :checked + span {
+  background: var(--text-primary);
+  color: #fffef2;
+  text-decoration: underline;
+}
+
+#recipe-scale :focus-visible + span {
+  outline: 3px solid var(--accent-pink);
+  outline-offset: 2px;
 }

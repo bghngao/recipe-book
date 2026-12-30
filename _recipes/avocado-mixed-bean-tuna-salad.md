@@ -7,55 +7,55 @@ genre: starters
 genre_en: Starters
 genre_ja: 前菜
 order: 2
-ingredients_en:
-  - "Avocado"
-  - "Canned tuna"
-  - "Canned mixed beans"
-  - "Wasabi soy sauce"
-  - "Mayonnaise"
-  - "White pepper"
-ingredients_ja:
-  - "アボカド"
-  - "ツナ缶"
-  - "ミックスビーンズ缶"
-  - "わさびじょうゆ"
-  - "マヨネーズ"
-  - "ホワイトペッパー"
+ingredients:
+  - id: avocado
+    name_en: Avocado
+    name_ja: アボカド
+    quantity: 1
+    amount_en: '{qty}'
+    amount_ja: '{qty}個'
+  - id: canned-tuna
+    name_en: Canned tuna
+    name_ja: ツナ缶
+    quantity: 1
+    unit_en: can
+    plural_en: cans
+    amount_ja: '{qty}缶'
+  - id: canned-mixed-beans
+    name_en: Canned mixed beans
+    name_ja: ミックスビーンズ缶
+    quantity: 50
+    unit: g
+  - id: wasabi-soy-sauce
+    name_en: Wasabi soy sauce
+    name_ja: わさびじょうゆ
+    amount_en: A small amount
+    amount_ja: 少量
+  - id: mayonnaise
+    name_en: Mayonnaise
+    name_ja: マヨネーズ
+    quantity: 1
+    amount_en: '{qty} tbsp'
+    amount_ja: 大さじ{qty}
+  - id: white-pepper
+    name_en: White pepper
+    name_ja: ホワイトペッパー
+    amount_en: A little
+    amount_ja: 少々
+yield:
+  count: 2
 ---
 
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">🥗 Avocado, Mixed Bean and Tuna Salad</h1>
   <div class="container">
-    <p><strong>Yield:</strong> Serves 2</p>
+    <p><strong>Yield:</strong> Serves {% include quantity.html value=page.yield.count %}</p>
   </div>
 
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Avocado</div>
-      <div class="column-right-amount">1</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Canned tuna</div>
-      <div class="column-right-amount">1 can</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Canned mixed beans</div>
-      <div class="column-right-amount">50g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Wasabi soy sauce</div>
-      <div class="column-right-amount">A small amount</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Mayonnaise</div>
-      <div class="column-right-amount">1 tbsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">White pepper</div>
-      <div class="column-right-amount">A little</div>
-    </div>
+    {% include ingredients.html lang="en" %}
   </div>
 
   <div class="container">
@@ -67,36 +67,13 @@ ingredients_ja:
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">🥗 アボカドとミックスビーンズのツナ和えサラダ</h1>
   <div class="container">
-    <p><strong>分量：</strong>2人分</p>
+    <p><strong>分量：</strong>{% include quantity.html value=page.yield.count %}人分</p>
   </div>
 
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">アボカド</div>
-      <div class="column-right-amount">1個</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ツナ缶</div>
-      <div class="column-right-amount">1缶</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ミックスビーンズ缶</div>
-      <div class="column-right-amount">50g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">わさびじょうゆ</div>
-      <div class="column-right-amount">少量</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">マヨネーズ</div>
-      <div class="column-right-amount">大さじ1</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ホワイトペッパー</div>
-      <div class="column-right-amount">少々</div>
-    </div>
+    {% include ingredients.html lang="ja" %}
   </div>
 
   <div class="container">

@@ -23,8 +23,17 @@ test("every recipe has complete bilingual content", () => {
   recipeFiles.map(readRecipe).forEach(({ content, file }) => {
     assert.equal((content.match(/data-lang="en"/g) || []).length, 1, `${file} needs one English section`);
     assert.equal((content.match(/data-lang="ja"/g) || []).length, 1, `${file} needs one Japanese section`);
-    assert.match(content, /^ingredients_en:/m, `${file} needs English search ingredients`);
-    assert.match(content, /^ingredients_ja:/m, `${file} needs Japanese search ingredients`);
+    assert.doesNotMatch(content, /^ingredients_(en|ja):|class="ingredient-quantity"/m, file);
+    assert.match(content, /^ingredients:$/m, file);
+    const rows = content.split(/^  - id: /m).slice(1);
+    assert.ok(rows.length, file);
+    const ids = rows.map(row => row.split(/\r?\n/)[0]);
+    assert.equal(new Set(ids).size, rows.length, file);
+    for (const lang of ["en", "ja"]) {
+      const section = content.split(`data-lang="${lang}"`)[1].split('data-lang="')[0];
+      assert.ok(section.includes(`include ingredients.html lang="${lang}"`), file);
+      rows.forEach(row => assert.match(row, new RegExp(`^    name_${lang}: .+`, "m"), file));
+    }
   });
 });
 
