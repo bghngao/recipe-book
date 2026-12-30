@@ -73,29 +73,44 @@
   {% endif %}
 
   {% if page.collection == "recipes" %}
-  <section class="recipe-tools" aria-label="Recipe tools">
-    <fieldset id="recipe-scale" hidden>
-      <legend>Recipe quantity</legend>
-      {% for factor in (0..3) %}
-        <label>
-          <input type="radio" name="scale" value="{% if factor == 0 %}0.5{% else %}{{ factor }}{% endif %}"{% if factor == 1 %} checked{% endif %}>
-          <span>{% if factor == 0 %}½{% else %}{{ factor }}{% endif %}×</span>
+  <section class="recipe-tools" aria-label="Recipe tools" hidden>
+    <details>
+      <summary>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 7h4m5 0h9M3 17h9m5 0h4"/>
+          <circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/>
+        </svg>
+        <span id="tools-label">Recipe tools</span>
+        <svg class="wake-indicator" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" role="img" aria-label="Keep screen awake">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </svg>
+        <span id="tools-factor">1×</span>
+      </summary>
+      <div class="tools-panel">
+        <fieldset id="recipe-scale" hidden>
+          <legend>Recipe quantity</legend>
+          {% for factor in (0..3) %}
+            <label>
+              <input type="radio" name="scale" value="{% if factor == 0 %}0.5{% else %}{{ factor }}{% endif %}"{% if factor == 1 %} checked{% endif %}>
+              <span>{% if factor == 0 %}½{% else %}{{ factor }}{% endif %}×</span>
+            </label>
+          {% endfor %}
+          <div class="scale-stepper">
+            <button type="button" id="scale-less" aria-label="Decrease by half a recipe">−</button>
+            <input type="number" id="scale-value" aria-label="Recipe multiplier" aria-describedby="scale-hint"
+                   inputmode="decimal" min="0.5" step="0.5" value="1" required>
+            <b aria-hidden="true">×</b>
+            <button type="button" id="scale-more" aria-label="Increase by half a recipe">+</button>
+          </div>
+          <small id="scale-hint" role="status"></small>
+        </fieldset>
+        <label class="wake-lock-control" for="wake-lock-toggle">
+          <input id="wake-lock-toggle" type="checkbox">
+          <span class="wake-lock-label">Keep screen awake</span>
         </label>
-      {% endfor %}
-      <div class="scale-stepper">
-        <button type="button" id="scale-less" aria-label="Decrease by half a recipe">−</button>
-        <input type="number" id="scale-value" aria-label="Recipe multiplier" aria-describedby="scale-hint"
-               inputmode="decimal" min="0.5" step="0.5" value="1" required>
-        <b aria-hidden="true">×</b>
-        <button type="button" id="scale-more" aria-label="Increase by half a recipe">+</button>
+        <button id="reset-progress-btn" type="button">Reset checklist</button>
       </div>
-      <small id="scale-hint" role="status"></small>
-    </fieldset>
-    <label class="wake-lock-control" for="wake-lock-toggle">
-      <input id="wake-lock-toggle" type="checkbox">
-      <span class="wake-lock-label">Keep screen awake</span>
-    </label>
-    <button id="reset-progress-btn" type="button">Reset checklist</button>
+    </details>
     <span id="recipe-tools-status" class="visually-hidden" role="status" aria-live="polite"></span>
   </section>
   {% endif %}

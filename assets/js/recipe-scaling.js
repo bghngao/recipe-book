@@ -76,6 +76,8 @@
         }
       });
       input.value = String(factor);
+      const badge = document.getElementById("tools-factor");
+      if (badge) badge.textContent = (factor === 0.5 ? "½" : factor) + "×";
       less.disabled = factor === 0.5;
       presets.forEach(radio => { radio.checked = Number(radio.value) === factor; });
     }

@@ -63,9 +63,44 @@ html[lang="ja"] .lang[data-lang="ja"] {
 /* =========================================================
    Typography
    ========================================================= */
+.breadcrumb-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 512px;
+  margin: 0.4rem auto 0;
+  font-size: 0.875rem;
+}
+
+.breadcrumb-link {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-underline-offset: 3px;
+  min-height: 36px;
+  white-space: nowrap;
+}
+
+.breadcrumb-current {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.breadcrumb-separator {
+  color: #706c52;
+}
+
+body:has(.breadcrumb-nav) .page-container {
+  padding-top: 0;
+}
+
 .title-recipe {
+  margin-top: 0.5rem;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
   text-align: center;
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 7.5vw, 2rem);
   font-weight: bold;
   color: var(--accent-pink);
   margin-bottom: 1rem;
@@ -126,31 +161,85 @@ li {
    ========================================================= */
 .recipe-tools {
   width: min(512px, 100%);
-  margin: 1rem auto 0;
+  margin: 1rem auto;
+  scroll-margin-top: 9rem;
+}
+
+.recipe-tools details {
+  background: #fffef2;
+  border: 1px solid var(--accent-border);
+  border-radius: 14px;
+}
+
+.recipe-tools summary {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 48px;
+  padding: 0 1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: inherit;
+  cursor: pointer;
+  list-style: none;
+}
+
+.recipe-tools summary::-webkit-details-marker {
+  display: none;
+}
+
+.recipe-tools summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.recipe-tools details[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+#tools-label {
+  margin-inline-end: auto;
+}
+
+#tools-factor {
+  background: var(--text-primary);
+  color: #fffef2;
+  border-radius: 100px;
+  padding: 0.15rem 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.recipe-tools:not(:has(#wake-lock-toggle:checked)) .wake-indicator {
+  display: none;
+}
+
+.tools-panel {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: 0.75rem;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 1rem;
+  border-top: 1px solid #ddd9c5;
+  padding: 0.875rem 0 0.5rem;
 }
 
 .wake-lock-control,
 #reset-progress-btn {
-  min-height: 44px;
-  box-sizing: border-box;
-  border: 2px solid var(--text-primary);
-  border-radius: 999px;
-  background: #fffef2;
-  color: var(--text-primary);
-  font: inherit;
-  font-weight: 600;
-}
-
-.wake-lock-control {
   display: flex;
   align-items: center;
+  min-height: 44px;
   gap: 0.5rem;
-  padding: 0.5rem 0.875rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.95rem;
   cursor: pointer;
 }
 
@@ -165,10 +254,11 @@ li {
 }
 
 #reset-progress-btn {
-  padding: 0.5rem 1rem;
-  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
+.recipe-tools summary:focus-visible,
 .wake-lock-control:focus-within,
 #reset-progress-btn:focus-visible {
   outline: 3px solid var(--accent-pink);
@@ -233,19 +323,6 @@ li {
 .recipe-step-item.recipe-progress-complete {
   opacity: 0.7;
   text-decoration: line-through;
-}
-
-@media (max-width: 520px) {
-  .recipe-tools {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .wake-lock-control,
-  #reset-progress-btn {
-    width: 100%;
-    justify-content: center;
-  }
 }
 
 .column-left-ingredient,
@@ -590,7 +667,8 @@ body:has(.recipe-photos dialog[open]) {
 
 #recipe-scale {
   border: 0;
-  padding: 0;
+  border-bottom: 1px solid #ddd9c5;
+  padding: 0 0 0.875rem;
   margin: 0;
   width: 100%;
   min-width: 0;
@@ -622,7 +700,7 @@ body:has(.recipe-photos dialog[open]) {
   display: grid;
   place-items: center;
   min-height: 44px;
-  width: clamp(44px, 16vw, 72px);
+  width: clamp(44px, 15vw, 72px);
   border: 2px solid var(--text-primary);
   border-radius: 999px;
   font-weight: 600;
