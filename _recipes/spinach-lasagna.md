@@ -7,103 +7,89 @@ genre: main
 genre_en: Main Dish
 genre_ja: 主菜
 order: 10
-ingredients_en:
-  - "Lasagna noodles"
-  - "Olive oil"
-  - "Onion (large)"
-  - "Garlic"
-  - "Pasta sauce"
-  - "Italian seasoning"
-  - "Egg"
-  - "Salt"
-  - "Frozen spinach"
-  - "Ricotta cheese"
-  - "Mozzarella"
-  - "Parmesan"
-ingredients_ja:
-  - "ラザニアシート"
-  - "オリーブオイル"
-  - "玉ねぎ（大）"
-  - "にんにく"
-  - "パスタソース"
-  - "イタリアンシーズニング"
-  - "卵"
-  - "塩"
-  - "冷凍ほうれん草"
-  - "リコッタチーズ"
-  - "モッツァレラチーズ"
-  - "パルメザンチーズ"
+ingredients:
+  - id: lasagna-noodles
+    name_en: Lasagna noodles
+    name_ja: ラザニアシート
+    quantity: 9
+    amount_en: '{qty} sheets'
+    amount_ja: '{qty}枚'
+  - id: olive-oil
+    name_en: Olive oil
+    name_ja: オリーブオイル
+    quantity: 1
+    amount_en: '{qty} tbsp'
+    amount_ja: 大さじ{qty}
+  - id: onion
+    name_en: Onion (large)
+    name_ja: 玉ねぎ（大）
+    quantity: 1
+    amount_en: '{qty}'
+    amount_ja: '{qty}個'
+  - id: garlic
+    name_en: Garlic
+    name_ja: にんにく
+    quantity: 3
+    amount_en: '{qty} cloves'
+    amount_ja: '{qty}かけ'
+  - id: pasta-sauce
+    name_en: Pasta sauce
+    name_ja: パスタソース
+    quantity: 900
+    unit: ' g'
+  - id: italian-seasoning
+    name_en: Italian seasoning
+    name_ja: イタリアンシーズニング
+    quantity: 2
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: egg
+    name_en: Egg
+    name_ja: 卵
+    quantity: 1
+    amount_en: '{qty}'
+    amount_ja: '{qty}個'
+  - id: salt
+    name_en: Salt
+    name_ja: 塩
+    quantity: ½
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: frozen-spinach
+    name_en: Frozen spinach
+    name_ja: 冷凍ほうれん草
+    quantity: 285
+    unit: ' g'
+  - id: ricotta-cheese
+    name_en: Ricotta cheese
+    name_ja: リコッタチーズ
+    quantity: 470
+    unit: ' g'
+  - id: mozzarella
+    name_en: Mozzarella
+    name_ja: モッツァレラチーズ
+    quantity: 900
+    unit: ' g'
+  - id: parmesan
+    name_en: Parmesan
+    name_ja: パルメザンチーズ
+    quantity: 45
+    unit: ' g'
+yield:
+  count: 8
 ---
 
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">Spinach Lasagna</h1>
 
   <div class="container">
-    <p><strong>Yield:</strong> Serves 8</p>
+    <p><strong>Yield:</strong> Serves {% include quantity.html value=page.yield.count %}</p>
   </div>
 
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Lasagna noodles</div>
-      <div class="column-right-amount">9 sheets</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Olive oil</div>
-      <div class="column-right-amount">1 tbsp</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Onion (large)</div>
-      <div class="column-right-amount">1</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Garlic</div>
-      <div class="column-right-amount">3 cloves</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Pasta sauce</div>
-      <div class="column-right-amount">900 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Italian seasoning</div>
-      <div class="column-right-amount">2 tsp</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Egg</div>
-      <div class="column-right-amount">1</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Salt</div>
-      <div class="column-right-amount">½ tsp</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Frozen spinach</div>
-      <div class="column-right-amount">285 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Ricotta cheese</div>
-      <div class="column-right-amount">470 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Mozzarella</div>
-      <div class="column-right-amount">900 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Parmesan</div>
-      <div class="column-right-amount">45 g</div>
-    </div>
+    {% include ingredients.html lang="en" %}
   </div>
 
   <div class="container">
@@ -124,71 +110,13 @@ ingredients_ja:
   <h1 class="title-recipe">ほうれん草のラザニア</h1>
 
   <div class="container">
-    <p><strong>分量：</strong>8人分</p>
+    <p><strong>分量：</strong>{% include quantity.html value=page.yield.count %}人分</p>
   </div>
 
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ラザニアシート</div>
-      <div class="column-right-amount">9枚</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">オリーブオイル</div>
-      <div class="column-right-amount">大さじ1</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">玉ねぎ（大）</div>
-      <div class="column-right-amount">1個</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">にんにく</div>
-      <div class="column-right-amount">3かけ</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">パスタソース</div>
-      <div class="column-right-amount">900 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">イタリアンシーズニング</div>
-      <div class="column-right-amount">小さじ2</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">卵</div>
-      <div class="column-right-amount">1個</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">塩</div>
-      <div class="column-right-amount">小さじ½</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">冷凍ほうれん草</div>
-      <div class="column-right-amount">285 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">リコッタチーズ</div>
-      <div class="column-right-amount">470 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">モッツァレラチーズ</div>
-      <div class="column-right-amount">900 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">パルメザンチーズ</div>
-      <div class="column-right-amount">45 g</div>
-    </div>
+    {% include ingredients.html lang="ja" %}
   </div>
 
   <div class="container">

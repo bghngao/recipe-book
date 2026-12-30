@@ -5,22 +5,47 @@ title_en: Negishio Tare
 title_ja: ねぎ塩だれ
 genre: sauce
 order: 3
-ingredients_en:
-  - "Green onion or leek"
-  - "Lemon juice"
-  - "Grated garlic"
-  - "Chicken bouillon powder"
-  - "Salt"
-  - "Black pepper"
-  - "Sesame oil"
-ingredients_ja:
-  - "長ねぎまたはリーキ"
-  - "レモン汁"
-  - "すりおろしにんにく"
-  - "鶏がらスープの素"
-  - "塩"
-  - "黒こしょう"
-  - "ごま油"
+ingredients:
+  - id: green-onion-or-leek
+    name_en: Green onion or leek
+    name_ja: 長ねぎまたはリーキ
+    quantity: 30
+    unit: g
+  - id: lemon-juice
+    name_en: Lemon juice
+    name_ja: レモン汁
+    quantity: 2
+    amount_en: '{qty} tbsp'
+    amount_ja: 大さじ{qty}
+  - id: grated-garlic
+    name_en: Grated garlic
+    name_ja: すりおろしにんにく
+    quantity: 1/2
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: chicken-bouillon-powder
+    name_en: Chicken bouillon powder
+    name_ja: 鶏がらスープの素
+    quantity: 1
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: salt
+    name_en: Salt
+    name_ja: 塩
+    quantity: 1/2
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: black-pepper
+    name_en: Black pepper
+    name_ja: 黒こしょう
+    amount_en: To taste
+    amount_ja: 適量
+  - id: sesame-oil
+    name_en: Sesame oil
+    name_ja: ごま油
+    quantity: 1
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
 ---
 
 <!-- ===================== -->
@@ -33,34 +58,7 @@ ingredients_ja:
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Green onion or leek</div>
-      <div class="column-right-amount">30g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Lemon juice</div>
-      <div class="column-right-amount">2 tbsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Grated garlic</div>
-      <div class="column-right-amount">1/2 tsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Chicken bouillon powder</div>
-      <div class="column-right-amount">1 tsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Salt</div>
-      <div class="column-right-amount">1/2 tsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Black pepper</div>
-      <div class="column-right-amount">To taste</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Sesame oil</div>
-      <div class="column-right-amount">1 tsp</div>
-    </div>
+    {% include ingredients.html lang="en" %}
   </div>
 
   <!-- Instructions -->
@@ -83,34 +81,7 @@ ingredients_ja:
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">長ねぎまたはリーキ</div>
-      <div class="column-right-amount">30g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">レモン汁</div>
-      <div class="column-right-amount">大さじ2</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">すりおろしにんにく</div>
-      <div class="column-right-amount">小さじ1/2</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">鶏がらスープの素</div>
-      <div class="column-right-amount">小さじ1</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">塩</div>
-      <div class="column-right-amount">小さじ1/2</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">黒こしょう</div>
-      <div class="column-right-amount">適量</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ごま油</div>
-      <div class="column-right-amount">小さじ1</div>
-    </div>
+    {% include ingredients.html lang="ja" %}
   </div>
 
   <!-- 作り方 -->

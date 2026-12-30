@@ -7,61 +7,64 @@ genre: soup
 genre_en: Soup
 genre_ja: スープ
 order: 1
-ingredients_en:
-  - "Silken tofu"
-  - "Scallion"
-  - "Seasoned nori"
-  - "Chicken stock powder"
-  - "Soy sauce"
-  - "Sesame oil"
-  - "Water"
-ingredients_ja:
-  - "絹豆腐"
-  - "小ねぎ"
-  - "味のり"
-  - "鶏がらスープの素"
-  - "しょうゆ"
-  - "ごま油"
-  - "水"
+ingredients:
+  - id: silken-tofu
+    name_en: Silken tofu
+    name_ja: 絹豆腐
+    quantity: 1
+    unit_en: small block
+    plural_en: small blocks
+    amount_ja: 小{qty}個
+  - id: scallion
+    name_en: Scallion
+    name_ja: 小ねぎ
+    quantity: 1
+    unit_en: stalk
+    plural_en: stalks
+    amount_ja: '{qty}本'
+  - id: seasoned-nori
+    name_en: Seasoned nori
+    name_ja: 味のり
+    quantity: 1
+    unit_en: packet
+    plural_en: packets
+    amount_ja: '{qty}袋'
+  - id: chicken-stock-powder
+    name_en: Chicken stock powder
+    name_ja: 鶏がらスープの素
+    quantity: 1
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: soy-sauce
+    name_en: Soy sauce
+    name_ja: しょうゆ
+    quantity: 2
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: sesame-oil
+    name_en: Sesame oil
+    name_ja: ごま油
+    amount_en: A little
+    amount_ja: 少々
+  - id: water
+    name_en: Water
+    name_ja: 水
+    quantity: 400
+    unit: mL
+yield:
+  count: 2
 ---
 
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">🥣 Korean-Style Scallion, Nori & Tofu Soup</h1>
   <div class="container">
-    <p><strong>Yield:</strong> Serves 2</p>
+    <p><strong>Yield:</strong> Serves {% include quantity.html value=page.yield.count %}</p>
   </div>
 
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Silken tofu</div>
-      <div class="column-right-amount">1 small block</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Scallion</div>
-      <div class="column-right-amount">1 stalk</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Seasoned nori</div>
-      <div class="column-right-amount">1 packet</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Chicken stock powder</div>
-      <div class="column-right-amount">1 tsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Soy sauce</div>
-      <div class="column-right-amount">2 tsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Sesame oil</div>
-      <div class="column-right-amount">A little</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Water</div>
-      <div class="column-right-amount">400mL</div>
-    </div>
+    {% include ingredients.html lang="en" %}
   </div>
 
   <div class="container">
@@ -77,40 +80,13 @@ ingredients_ja:
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">🥣 小ねぎとのり、豆腐の韓国風スープ</h1>
   <div class="container">
-    <p><strong>分量：</strong>2人分</p>
+    <p><strong>分量：</strong>{% include quantity.html value=page.yield.count %}人分</p>
   </div>
 
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">絹豆腐</div>
-      <div class="column-right-amount">小1個</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">小ねぎ</div>
-      <div class="column-right-amount">1本</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">味のり</div>
-      <div class="column-right-amount">1袋</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">鶏がらスープの素</div>
-      <div class="column-right-amount">小さじ1</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">しょうゆ</div>
-      <div class="column-right-amount">小さじ2</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ごま油</div>
-      <div class="column-right-amount">少々</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">水</div>
-      <div class="column-right-amount">400mL</div>
-    </div>
+    {% include ingredients.html lang="ja" %}
   </div>
 
   <div class="container">

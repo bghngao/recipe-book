@@ -7,105 +7,89 @@ genre: dessert
 genre_en: Dessert
 genre_ja: デザート
 order: 8
-ingredients_en:
-  - "Bananas"
-  - "Unsalted butter"
-  - "Brown sugar"
-  - "Egg (large)"
-  - "Cake flour"
-  - "Baking soda"
-  - "Salt"
-  - "Walnuts"
-  - "Vanilla"
-  - "Cinnamon"
-  - "Chocolate chips (optional)"
-ingredients_ja:
-  - "バナナ"
-  - "無塩バター"
-  - "ブラウンシュガー"
-  - "卵（Lサイズ）"
-  - "薄力粉"
-  - "重曹"
-  - "塩"
-  - "くるみ"
-  - "バニラ"
-  - "シナモン"
-  - "チョコチップ（お好みで）"
+ingredients:
+  - id: bananas
+    name_en: Bananas
+    name_ja: バナナ
+    quantity: 3
+    extra: 1
+    amount_en: '{qty} small–medium, plus {extra} for topping'
+    amount_ja: 小〜中{qty}本＋トッピング用{extra}本
+  - id: unsalted-butter
+    name_en: Unsalted butter
+    name_ja: 無塩バター
+    quantity: 80
+    unit: ' g'
+  - id: brown-sugar
+    name_en: Brown sugar
+    name_ja: ブラウンシュガー
+    quantity: 80
+    unit: ' g'
+  - id: egg
+    name_en: Egg (large)
+    name_ja: 卵（Lサイズ）
+    quantity: 1
+    amount_en: '{qty}'
+    amount_ja: '{qty}個'
+  - id: cake-flour
+    name_en: Cake flour
+    name_ja: 薄力粉
+    quantity: 200
+    unit: ' g'
+  - id: baking-soda
+    name_en: Baking soda
+    name_ja: 重曹
+    quantity: 4
+    unit: ' g'
+  - id: salt
+    name_en: Salt
+    name_ja: 塩
+    quantity: 2
+    unit: ' g'
+  - id: walnuts
+    name_en: Walnuts
+    name_ja: くるみ
+    amount_en: To taste
+    amount_ja: 適量
+  - id: vanilla
+    name_en: Vanilla
+    name_ja: バニラ
+    amount_en: To taste
+    amount_ja: 適量
+  - id: cinnamon
+    name_en: Cinnamon
+    name_ja: シナモン
+    amount_en: To taste
+    amount_ja: 適量
+  - id: chocolate-chips
+    name_en: Chocolate chips (optional)
+    name_ja: チョコチップ（お好みで）
+    amount_en: To taste
+    amount_ja: 適量
+yield:
+  count: 1
 ---
 
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">Best Banana Bread</h1>
 
   <div class="container">
-    <p><strong>Yield:</strong> 1 loaf, plus extra batter</p>
+    <p><strong>Yield:</strong> {% include quantity.html value=page.yield.count %} <span data-singular="loaf" data-plural="loaves">loaf</span>, plus extra batter</p>
   </div>
 
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Bananas</div>
-      <div class="column-right-amount">3 small–medium, plus 1 for topping</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Unsalted butter</div>
-      <div class="column-right-amount">80 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Brown sugar</div>
-      <div class="column-right-amount">80 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Egg (large)</div>
-      <div class="column-right-amount">1</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Cake flour</div>
-      <div class="column-right-amount">200 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Baking soda</div>
-      <div class="column-right-amount">4 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Salt</div>
-      <div class="column-right-amount">2 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Walnuts</div>
-      <div class="column-right-amount">To taste</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Vanilla</div>
-      <div class="column-right-amount">To taste</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Cinnamon</div>
-      <div class="column-right-amount">To taste</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Chocolate chips (optional)</div>
-      <div class="column-right-amount">To taste</div>
-    </div>
+    {% include ingredients.html lang="en" %}
   </div>
 
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
     <ol>
       <li>Preheat the oven to 180°C.</li>
-      <li>Melt the butter in a bowl set over warm water. Mash the 3 small–medium bananas and reserve the extra banana for topping.</li>
+      <li>Melt the butter in a bowl set over warm water. Mash the {% include quantity.html id="bananas" field="quantity" %} small–medium bananas and reserve the extra fruit for topping.</li>
       <li>Mix all ingredients together, adding chocolate chips if desired.</li>
-      <li>Pour into a loaf pan, filling it about 70% full. Bake any extra batter separately. Add the reserved banana on top.</li>
+      <li>Pour into a loaf pan, filling it about 70% full. Bake any extra batter separately. Add the reserved fruit on top.</li>
       <li>Bake at 180°C for about 50 minutes. Make a slit along the top partway through baking.</li>
     </ol>
   </div>
@@ -116,73 +100,20 @@ ingredients_ja:
   <h1 class="title-recipe">バナナブレッド</h1>
 
   <div class="container">
-    <p><strong>分量：</strong> パウンド型1本分＋余り</p>
+    <p><strong>分量：</strong> パウンド型{% include quantity.html value=page.yield.count %}本分＋余り</p>
   </div>
 
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">バナナ</div>
-      <div class="column-right-amount">小〜中3本＋トッピング用1本</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">無塩バター</div>
-      <div class="column-right-amount">80 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ブラウンシュガー</div>
-      <div class="column-right-amount">80 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">卵（Lサイズ）</div>
-      <div class="column-right-amount">1個</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">薄力粉</div>
-      <div class="column-right-amount">200 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">重曹</div>
-      <div class="column-right-amount">4 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">塩</div>
-      <div class="column-right-amount">2 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">くるみ</div>
-      <div class="column-right-amount">適量</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">バニラ</div>
-      <div class="column-right-amount">適量</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">シナモン</div>
-      <div class="column-right-amount">適量</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">チョコチップ（お好みで）</div>
-      <div class="column-right-amount">適量</div>
-    </div>
+    {% include ingredients.html lang="ja" %}
   </div>
 
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
     <ol>
       <li>オーブンを180℃に予熱する。</li>
-      <li>バターを湯せんで溶かす。小〜中サイズのバナナ3本をつぶし、残り1本はトッピング用に取っておく。</li>
+      <li>バターを湯せんで溶かす。小〜中サイズのバナナ{% include quantity.html id="bananas" field="quantity" %}本をつぶし、残り{% include quantity.html id="bananas" field="extra" %}本はトッピング用に取っておく。</li>
       <li>すべての材料を混ぜ合わせる。チョコチップはお好みで加える。</li>
       <li>パウンド型の7分目まで生地を入れ、バナナをトッピングする。余った生地は別の容器で焼く。</li>
       <li>180℃で約50分焼く。焼いている途中で表面に切れ目を入れる。</li>

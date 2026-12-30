@@ -7,89 +7,75 @@ genre: dessert
 genre_en: Dessert
 genre_ja: デザート
 order: 10
-ingredients_en:
-  - "Old-fashioned rolled oats"
-  - "Raw nuts and/or seeds"
-  - "Fine-grain sea salt"
-  - "Ground cinnamon"
-  - "Coconut oil or olive oil"
-  - "Maple syrup or honey"
-  - "Vanilla extract"
-  - "Dried fruit (optional)"
-  - "Chocolate chips (optional)"
-  - "Coconut flakes (optional)"
-ingredients_ja:
-  - "ロールドオーツ"
-  - "生のナッツ・種子"
-  - "粒の細かい海塩"
-  - "シナモンパウダー"
-  - "ココナッツオイルまたはオリーブオイル"
-  - "メープルシロップまたははちみつ"
-  - "バニラエクストラクト"
-  - "ドライフルーツ（お好みで）"
-  - "チョコチップ（お好みで）"
-  - "ココナッツフレーク（お好みで）"
+ingredients:
+  - id: old-fashioned-rolled-oats
+    name_en: Old-fashioned rolled oats
+    name_ja: ロールドオーツ
+    quantity: 300
+    unit: ' g'
+  - id: raw-nuts-and-or-seeds
+    name_en: Raw nuts and/or seeds
+    name_ja: 生のナッツ・種子
+    quantity: 225
+    unit: ' g'
+  - id: fine-grain-sea-salt
+    name_en: Fine-grain sea salt
+    name_ja: 粒の細かい海塩
+    quantity: 1
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: ground-cinnamon
+    name_en: Ground cinnamon
+    name_ja: シナモンパウダー
+    quantity: ½
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: coconut-oil-or-olive-oil
+    name_en: Coconut oil or olive oil
+    name_ja: ココナッツオイルまたはオリーブオイル
+    quantity: 60
+    unit: ' ml'
+  - id: maple-syrup-or-honey
+    name_en: Maple syrup or honey
+    name_ja: メープルシロップまたははちみつ
+    quantity: 120
+    unit: ' ml'
+  - id: vanilla-extract
+    name_en: Vanilla extract
+    name_ja: バニラエクストラクト
+    quantity: 1
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: dried-fruit
+    name_en: Dried fruit (optional)
+    name_ja: ドライフルーツ（お好みで）
+    amount_en: To taste
+    amount_ja: 適量
+  - id: chocolate-chips
+    name_en: Chocolate chips (optional)
+    name_ja: チョコチップ（お好みで）
+    amount_en: To taste
+    amount_ja: 適量
+  - id: coconut-flakes
+    name_en: Coconut flakes (optional)
+    name_ja: ココナッツフレーク（お好みで）
+    amount_en: To taste
+    amount_ja: 適量
+yield:
+  count: 16
 ---
 
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">The Very Best Granola</h1>
 
   <div class="container">
-    <p>16 servings</p>
+    <p>{% include quantity.html value=page.yield.count %} servings</p>
   </div>
 
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Old-fashioned rolled oats</div>
-      <div class="column-right-amount">300 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Raw nuts and/or seeds</div>
-      <div class="column-right-amount">225 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Fine-grain sea salt</div>
-      <div class="column-right-amount">1 tsp</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Ground cinnamon</div>
-      <div class="column-right-amount">½ tsp</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Coconut oil or olive oil</div>
-      <div class="column-right-amount">60 ml</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Maple syrup or honey</div>
-      <div class="column-right-amount">120 ml</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Vanilla extract</div>
-      <div class="column-right-amount">1 tsp</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Dried fruit (optional)</div>
-      <div class="column-right-amount">To taste</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Chocolate chips (optional)</div>
-      <div class="column-right-amount">To taste</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Coconut flakes (optional)</div>
-      <div class="column-right-amount">To taste</div>
-    </div>
+    {% include ingredients.html lang="en" %}
   </div>
 
   <div class="container">
@@ -112,61 +98,13 @@ ingredients_ja:
   <h1 class="title-recipe">とびきりおいしいグラノーラ</h1>
 
   <div class="container">
-    <p>16人分</p>
+    <p>{% include quantity.html value=page.yield.count %}人分</p>
   </div>
 
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ロールドオーツ</div>
-      <div class="column-right-amount">300 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">生のナッツ・種子</div>
-      <div class="column-right-amount">225 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">粒の細かい海塩</div>
-      <div class="column-right-amount">小さじ1</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">シナモンパウダー</div>
-      <div class="column-right-amount">小さじ½</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ココナッツオイルまたはオリーブオイル</div>
-      <div class="column-right-amount">60 ml</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">メープルシロップまたははちみつ</div>
-      <div class="column-right-amount">120 ml</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">バニラエクストラクト</div>
-      <div class="column-right-amount">小さじ1</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ドライフルーツ（お好みで）</div>
-      <div class="column-right-amount">適量</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">チョコチップ（お好みで）</div>
-      <div class="column-right-amount">適量</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ココナッツフレーク（お好みで）</div>
-      <div class="column-right-amount">適量</div>
-    </div>
+    {% include ingredients.html lang="ja" %}
   </div>
 
   <div class="container">

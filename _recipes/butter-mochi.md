@@ -5,28 +5,56 @@ title_en: Butter Mochi
 title_ja: バター餅
 genre: dessert
 order: 1
-ingredients_en:
-  - "Mochiko flour"
-  - "Granulated sugar"
-  - "Baking Powder"
-  - "Salt"
-  - "Eggs (room temperature)"
-  - "Whole milk (room temperature)"
-  - "Coconut milk"
-  - "Butter"
-  - "Vanilla extract"
-  - "(Optional) Coconut shred"
-ingredients_ja:
-  - "もち粉（モチコ）"
-  - "グラニュー糖"
-  - "ベーキングパウダー"
-  - "塩"
-  - "卵（常温）"
-  - "全乳（常温）"
-  - "ココナッツミルク"
-  - "バター"
-  - "バニラエッセンス"
-  - "（お好みで）ココナッツファイン"
+ingredients:
+  - id: mochiko-flour
+    name_en: Mochiko flour
+    name_ja: もち粉（モチコ）
+    quantity: 450
+    unit: g
+  - id: granulated-sugar
+    name_en: Granulated sugar
+    name_ja: グラニュー糖
+    quantity: 300
+    unit: g
+  - id: baking-powder
+    name_en: Baking Powder
+    name_ja: ベーキングパウダー
+    quantity: 8
+    unit: g
+  - id: salt
+    name_en: Salt
+    name_ja: 塩
+    quantity: 3
+    unit: g
+  - id: eggs
+    name_en: Eggs (room temperature)
+    name_ja: 卵（常温）
+    quantity: 4
+    amount_en: '{qty}'
+    amount_ja: '{qty}個'
+  - id: whole-milk
+    name_en: Whole milk (room temperature)
+    name_ja: 全乳（常温）
+    quantity: 450
+    unit: mL
+  - id: coconut-milk
+    name_en: Coconut milk
+    name_ja: ココナッツミルク
+    quantity: 400
+    unit: mL
+  - id: butter
+    name_en: Butter
+    name_ja: バター
+    quantity: 115
+    unit: g
+  - id: vanilla-extract
+    name_en: Vanilla extract
+    name_ja: バニラエッセンス
+    quantity: 10
+    unit: mL
+  - id: optional-coconut-shred
+    name_en: (Optional) Coconut shred
+    name_ja: （お好みで）ココナッツファイン
 ---
 
 <!-- ===================== -->
@@ -38,45 +66,7 @@ ingredients_ja:
   <!-- Ingredients -->
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Mochiko flour</div>
-      <div class="column-right-amount">450g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Granulated sugar</div>
-      <div class="column-right-amount">300g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Baking Powder</div>
-      <div class="column-right-amount">8g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Salt</div>
-      <div class="column-right-amount">3g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Eggs (room temperature)</div>
-      <div class="column-right-amount">4</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Whole milk (room temperature)</div>
-      <div class="column-right-amount">450mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Coconut milk</div>
-      <div class="column-right-amount">400mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Butter</div>
-      <div class="column-right-amount">115g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Vanilla extract</div>
-      <div class="column-right-amount">10mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">(Optional) Coconut shred</div>
-    </div>
+    {% include ingredients.html lang="en" %}
   </div>
 
   <!-- Instructions -->
@@ -102,45 +92,7 @@ ingredients_ja:
   <!-- Ingredients -->
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">もち粉（モチコ）</div>
-      <div class="column-right-amount">450g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">グラニュー糖</div>
-      <div class="column-right-amount">300g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ベーキングパウダー</div>
-      <div class="column-right-amount">8g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">塩</div>
-      <div class="column-right-amount">3g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">卵（常温）</div>
-      <div class="column-right-amount">4個</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">全乳（常温）</div>
-      <div class="column-right-amount">450mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ココナッツミルク</div>
-      <div class="column-right-amount">400mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">バター</div>
-      <div class="column-right-amount">115g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">バニラエッセンス</div>
-      <div class="column-right-amount">10mL</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">（お好みで）ココナッツファイン</div>
-    </div>
+    {% include ingredients.html lang="ja" %}
   </div>
   <!-- Instructions -->
   <div class="container">

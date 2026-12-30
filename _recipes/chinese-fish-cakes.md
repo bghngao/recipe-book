@@ -7,34 +7,94 @@ genre: main
 genre_en: Main Dish
 genre_ja: 主菜
 order: 9
-ingredients_en:
-  - "White fish"
-  - "Raw shrimp, peeled"
-  - "Dried scallops (干し貝柱)"
-  - "Cilantro (パクチー)"
-  - "Green onions"
-  - "Egg"
-  - "Sugar"
-  - "Salt"
-  - "Chicken bouillon powder"
-  - "White pepper"
-  - "Cornstarch (コーンスターチ)"
-  - "Water"
-  - "Sesame oil"
-ingredients_ja:
-  - "白身魚"
-  - "生えび（殻をむいたもの）"
-  - "干し貝柱"
-  - "パクチー"
-  - "青ねぎ"
-  - "卵"
-  - "砂糖"
-  - "塩"
-  - "鶏がらスープの素"
-  - "白こしょう"
-  - "コーンスターチ"
-  - "水"
-  - "ごま油"
+ingredients:
+  - id: white-fish
+    name_en: White fish
+    name_ja: 白身魚
+    group: fish
+    quantity: 340
+    unit: ' g'
+  - id: raw-shrimp
+    name_en: Raw shrimp, peeled
+    name_ja: 生えび（殻をむいたもの）
+    group: fish
+    quantity: 140
+    unit: ' g'
+  - id: dried-scallops
+    name_en: Dried scallops (干し貝柱)
+    name_ja: 干し貝柱
+    group: fish
+    quantity: 28
+    unit: ' g'
+  - id: cilantro
+    name_en: Cilantro (パクチー)
+    name_ja: パクチー
+    group: fish
+    quantity: 14
+    unit: ' g'
+  - id: green-onions
+    name_en: Green onions
+    name_ja: 青ねぎ
+    group: fish
+    quantity: 3
+    amount_en: '{qty}'
+    amount_ja: '{qty}本'
+  - id: egg
+    name_en: Egg
+    name_ja: 卵
+    group: fish
+    quantity: 1
+    amount_en: '{qty}'
+    amount_ja: '{qty}個'
+  - id: sugar
+    name_en: Sugar
+    name_ja: 砂糖
+    group: seasoning
+    quantity: 1
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: salt
+    name_en: Salt
+    name_ja: 塩
+    group: seasoning
+    quantity: 2
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: chicken-bouillon-powder
+    name_en: Chicken bouillon powder
+    name_ja: 鶏がらスープの素
+    group: seasoning
+    quantity: 1
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: white-pepper
+    name_en: White pepper
+    name_ja: 白こしょう
+    group: seasoning
+    quantity: ¼
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: cornstarch
+    name_en: Cornstarch (コーンスターチ)
+    name_ja: コーンスターチ
+    group: seasoning
+    quantity: 3
+    amount_en: '{qty} tbsp'
+    amount_ja: 大さじ{qty}
+  - id: water
+    name_en: Water
+    name_ja: 水
+    group: seasoning
+    quantity: 4
+    amount_en: '{qty} tbsp'
+    amount_ja: 大さじ{qty}
+  - id: sesame-oil
+    name_en: Sesame oil
+    name_ja: ごま油
+    group: seasoning
+    quantity: 1
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
 ---
 
 <div class="lang" data-lang="en">
@@ -43,74 +103,13 @@ ingredients_ja:
   <div class="container">
     <h2 class="title-ingredient">Fish Cake Ingredients</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">White fish</div>
-      <div class="column-right-amount">340 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Raw shrimp, peeled</div>
-      <div class="column-right-amount">140 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Dried scallops (干し貝柱)</div>
-      <div class="column-right-amount">28 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Cilantro (パクチー)</div>
-      <div class="column-right-amount">14 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Green onions</div>
-      <div class="column-right-amount">3</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Egg</div>
-      <div class="column-right-amount">1</div>
-    </div>
+    {% include ingredients.html lang="en" group="fish" %}
   </div>
 
   <div class="container">
     <h2 class="title-ingredient">Seasoning</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Sugar</div>
-      <div class="column-right-amount">1 tsp</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Salt</div>
-      <div class="column-right-amount">2 tsp</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Chicken bouillon powder</div>
-      <div class="column-right-amount">1 tsp</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">White pepper</div>
-      <div class="column-right-amount">¼ tsp</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Cornstarch (コーンスターチ)</div>
-      <div class="column-right-amount">3 tbsp</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Water</div>
-      <div class="column-right-amount">4 tbsp</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Sesame oil</div>
-      <div class="column-right-amount">1 tsp</div>
-    </div>
+    {% include ingredients.html lang="en" group="seasoning" %}
   </div>
 
   <div class="container">
@@ -139,74 +138,13 @@ ingredients_ja:
   <div class="container">
     <h2 class="title-ingredient">フィッシュケーキの材料</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">白身魚</div>
-      <div class="column-right-amount">340 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">生えび（殻をむいたもの）</div>
-      <div class="column-right-amount">140 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">干し貝柱</div>
-      <div class="column-right-amount">28 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">パクチー</div>
-      <div class="column-right-amount">14 g</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">青ねぎ</div>
-      <div class="column-right-amount">3本</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">卵</div>
-      <div class="column-right-amount">1個</div>
-    </div>
+    {% include ingredients.html lang="ja" group="fish" %}
   </div>
 
   <div class="container">
     <h2 class="title-ingredient">調味料</h2>
 
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">砂糖</div>
-      <div class="column-right-amount">小さじ1</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">塩</div>
-      <div class="column-right-amount">小さじ2</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">鶏がらスープの素</div>
-      <div class="column-right-amount">小さじ1</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">白こしょう</div>
-      <div class="column-right-amount">小さじ¼</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">コーンスターチ</div>
-      <div class="column-right-amount">大さじ3</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">水</div>
-      <div class="column-right-amount">大さじ4</div>
-    </div>
-
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ごま油</div>
-      <div class="column-right-amount">小さじ1</div>
-    </div>
+    {% include ingredients.html lang="ja" group="seasoning" %}
   </div>
 
   <div class="container">

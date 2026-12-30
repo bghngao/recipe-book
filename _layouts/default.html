@@ -74,6 +74,15 @@
 
   {% if page.collection == "recipes" %}
   <section class="recipe-tools" aria-label="Recipe tools">
+    <fieldset id="recipe-scale" hidden>
+      <legend>Recipe quantity</legend>
+      {% for factor in (0..3) %}
+        <label>
+          <input type="radio" name="scale" value="{% if factor == 0 %}0.5{% else %}{{ factor }}{% endif %}"{% if factor == 1 %} checked{% endif %}>
+          <span>{% if factor == 0 %}½{% else %}{{ factor }}{% endif %}×</span>
+        </label>
+      {% endfor %}
+    </fieldset>
     <label class="wake-lock-control" for="wake-lock-toggle">
       <input id="wake-lock-toggle" type="checkbox">
       <span class="wake-lock-label">Keep screen awake</span>
@@ -97,8 +106,12 @@
     "title_ja": {{ recipe.title_ja | default: recipe.title | jsonify }},
     "url": {{ recipe.url | relative_url | jsonify }},
     "genre": {{ recipe.genre | jsonify }},
-    "ingredients_en": {{ recipe.ingredients_en | jsonify }},
-    "ingredients_ja": {{ recipe.ingredients_ja | jsonify }}
+    {% assign names = recipe.ingredients | map: "name_en" %}
+    {% if recipe.aliases_en %}{% assign names = names | concat: recipe.aliases_en %}{% endif %}
+    "ingredients_en": {{ names | uniq | jsonify }},
+    {% assign names = recipe.ingredients | map: "name_ja" %}
+    {% if recipe.aliases_ja %}{% assign names = names | concat: recipe.aliases_ja %}{% endif %}
+    "ingredients_ja": {{ names | uniq | jsonify }}
   }{% unless forloop.last %},{% endunless %}
 {% endfor %}
 ]
@@ -109,6 +122,7 @@
   <script src="{{ '/assets/js/recipe-search.js' | relative_url }}"></script>
   {% if page.collection == "recipes" %}
   <script src="{{ '/assets/js/recipe-tools.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/recipe-scaling.js' | relative_url }}"></script>
   {% endif %}
 </body>
 </html>

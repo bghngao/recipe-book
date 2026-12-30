@@ -19,6 +19,15 @@ end
 descendants = lambda do |node|
   [node] + node.children.flat_map { |child| descendants.call(child) }
 end
+text_of = lambda do |cell|
+  next "" unless cell
+  descendants.call(cell).map do |node|
+    case node.type
+    when :text then node.value
+    when :entity then node.value.code_point.chr(Encoding::UTF_8)
+    end
+  end.join
+end
 string_fields = %w[url title_en title_ja genre]
 array_fields = %w[ingredients_en ingredients_ja]
 valid_field = lambda do |field, value|
@@ -30,7 +39,14 @@ valid_field = lambda do |field, value|
   end
 end
 expected_index = recipes.map do |recipe|
-  entry = (string_fields + array_fields).to_h { |field| [field, recipe.data[field]] }
+  entry = string_fields.to_h { |field| [field, recipe.data[field]] }
+  ingredients = recipe.data.fetch("ingredients")
+  ids = ingredients.map { |item| item.fetch("id") }
+  abort "Invalid ingredient IDs: #{recipe.path}" unless ids.uniq == ids && ids.all? { |id| id.match?(/\A[a-z0-9-]+\z/) }
+  %w[en ja].each do |lang|
+    names = ingredients.map { |item| item.fetch("name_#{lang}") }
+    entry["ingredients_#{lang}"] = (names + recipe.data.fetch("aliases_#{lang}", [])).uniq
+  end
   entry["url"] = Liquid::Template.parse("{{ url | relative_url }}").render!(
     { "url" => recipe.url }, registers: { site: site })
   %w[title_en title_ja].each do |field|
@@ -51,6 +67,13 @@ pages.each do |path|
   html = read_output.call(path)
   abort "Unrendered Liquid in #{path}" if html.match?(/\{%|\{\{/)
   nodes = descendants.call(Kramdown::Document.new(html, input: "html").root)
+  if path != pages.first
+    factors = nodes.select { |n| n.value == "input" && n.attr["name"] == "scale" }
+    script = nodes.find { |n| n.value == "script" && n.attr["src"] == "/recipe-book/assets/js/recipe-scaling.js" }
+    unless script && factors.map { |n| n.attr["value"] } == %w[0.5 1 2 3]
+      abort "Missing recipe scaling controls or script in #{path}"
+    end
+  end
   stylesheets = nodes.select do |node|
     node.type == :html_element && node.value == "link" &&
       node.attr.fetch("rel", "").split.include?("stylesheet") &&
@@ -114,10 +137,44 @@ recipes.each do |recipe|
       end
     end
     abort "Empty #{language} recipe content: #{recipe.path}" unless nonempty
+    nodes = descendants.call(sections.first)
+    quantities = nodes.select { |node| node.attr.key?("data-qty") }
+    quantities.each do |node|
+      value = node.attr["data-qty"]
+      unless value.match?(%r{\A(?:[¼½¾⅛⅜⅝⅞]|[1-9]\d*/[1-9]\d*|\d+(?:\.\d+)?)\z}) &&
+             node.children.map(&:value).join == value
+        abort "Invalid rendered quantity: #{recipe.path}"
+      end
+    end
+    rows = nodes.select { |node| node.attr["class"] == "ingredient-quantity" }
+    items = recipe.data.fetch("ingredients")
+    unless rows.map { |row| row.attr["data-ingredient"] } == items.map { |item| item["id"] }
+      abort "Mismatched ingredient rows: #{recipe.path}"
+    end
+    rows.zip(items).each do |row, item|
+      cells = descendants.call(row)
+      name = cells.find { |node| node.attr["class"] == "column-left-ingredient" }
+      amount = cells.find { |node| node.attr["class"] == "column-right-amount" }
+      pattern = item["amount_#{language}"] || (item["quantity"] ? "{qty}#{item['unit']}" : "")
+      if language == "en" && item["unit_en"]
+        unit = item["quantity"].to_f > 1 ? item.fetch("plural_en") : item["unit_en"]
+        pattern = "{qty} #{unit}"
+      end
+      values = { "{qty}" => item["quantity"], "{extra}" => item["extra"] }
+      expected = pattern.scan(/\{[^}]+\}/).map { |key| values.fetch(key).to_s }
+      if item["quantity"] && expected.empty?
+        abort "Missing scalable quantity: #{recipe.path} #{item['id']} #{language}"
+      end
+      actual = cells.filter_map { |node| node.attr["data-qty"] }
+      unless text_of.call(name) == item["name_#{language}"] && actual == expected &&
+             text_of.call(amount) == pattern.gsub(/\{[^}]+\}/, values)
+        abort "Mismatched ingredient content: #{recipe.path} #{item['id']} #{language}"
+      end
+    end
   end
 end
 
-assets = %w[assets/css/style.css assets/js/lang-toggle.js assets/js/recipe-search.js assets/js/recipe-tools.js assets/images/temp.png robots.txt]
+assets = %w[assets/css/style.css assets/js/lang-toggle.js assets/js/recipe-search.js assets/js/recipe-tools.js assets/js/recipe-scaling.js assets/images/temp.png robots.txt]
 assets.each do |asset|
   output = File.join(site.dest, asset)
   read_output.call(output)

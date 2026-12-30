@@ -7,7 +7,8 @@ A bilingual static recipe blog built with Jekyll Markdown collections and ready 
 - Recipes live in the `_recipes` collection.
 - Recipe pages are generated as static pages at `/recipes/<recipe-name>/`.
 - English/Japanese language toggle is stored in `localStorage`.
-- One shared search bar finds recipes by recipe name or by ingredients from `ingredients_en` / `ingredients_ja` front matter.
+- One shared search bar finds recipes by recipe name or by ingredient names and optional search aliases.
+- Recipe pages offer ½×, 1×, 2× and 3× quantities. The selection is remembered per recipe for 24 hours. Changing it preserves checklist progress after confirmation.
 
 ## Add a recipe
 
@@ -21,16 +22,36 @@ title_en: Example Recipe
 title_ja: 例のレシピ
 genre: main
 order: 1
-ingredients_en:
-  - Butter
-  - Eggs
-ingredients_ja:
-  - バター
-  - 卵
+ingredients:
+  - id: butter
+    name_en: Butter
+    name_ja: バター
+    quantity: 80
+    unit: g
+  - id: eggs
+    name_en: Eggs
+    name_ja: 卵
+    quantity: 2
+    amount_en: '{qty}'
+    amount_ja: '{qty}個'
+  - id: salt
+    name_en: Salt
+    name_ja: 塩
+    amount_en: To taste
+    amount_ja: 適量
 ---
 ```
 
-The combined search uses recipe titles plus the `ingredients_en` and `ingredients_ja` arrays, so keep those arrays in sync with the displayed ingredient list.
+Start with an existing bilingual recipe body. Inside each language section, under the ingredients heading, use
+`{% include ingredients.html lang="en" %}` or `{% include ingredients.html lang="ja" %}`.
+Jekyll generates the rows and search index from the same list. Use optional top-level
+`aliases_en` and `aliases_ja` lists for additional search terms.
+
+- Give each row a unique, stable ID. For separate groups, add a `group` to each row and pass the matching `group="crust"` etc. to the include in both languages. Keep the groups in source order for the checklist.
+- Use integers, decimals, fractions such as `"1/2"`, or common eighth-fraction glyphs. A shared `unit` is appended verbatim, including any leading space.
+- For English count nouns, set `unit_en` and `plural_en` (for example, `can` and `cans`) with `amount_ja`. For localized amounts, use `{qty}` for `quantity` and `{extra}` for a second value such as a range endpoint or equivalent weight. See banana bread and tiramisu. Leave qualitative amounts as plain text.
+- Reuse a quantity in a step with `{% include quantity.html id="butter" field="quantity" %}g`. For a yield stored in front matter, use `{% include quantity.html value=page.yield.count %}`. Keep temperatures, pan sizes, times and proportions outside these tags.
+- Run `npm test`, `bundle exec jekyll build`, `bundle exec ruby tests/verify-site.rb` and `bundle exec ruby scripts/verify-site.rb` before publishing.
 
 ## Run locally
 

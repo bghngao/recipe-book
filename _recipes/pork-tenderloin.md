@@ -5,30 +5,72 @@ title_en: Baked Pork Tenderloin
 title_ja: オーブン焼き豚ヒレ
 genre: main
 order: 2
-ingredients_en:
-  - "Pork tenderloin"
-  - "Olive oil"
-  - "Sea salt"
-  - "Black pepper"
-  - "Butter"
-  - "Garlic powder"
-  - "Dried basil"
-  - "Dried oregano"
-  - "Dried thyme"
-  - "Dried parsley"
-  - "Dried sage"
-ingredients_ja:
-  - "豚ヒレ肉"
-  - "オリーブオイル"
-  - "海塩"
-  - "黒こしょう"
-  - "バター"
-  - "ガーリックパウダー"
-  - "乾燥バジル"
-  - "乾燥オレガノ"
-  - "乾燥タイム"
-  - "乾燥パセリ"
-  - "乾燥セージ"
+ingredients:
+  - id: pork-tenderloin
+    name_en: Pork tenderloin
+    name_ja: 豚ヒレ肉
+    quantity: 450
+    unit: g
+  - id: olive-oil
+    name_en: Olive oil
+    name_ja: オリーブオイル
+    quantity: 1
+    amount_en: '{qty} tbsp'
+    amount_ja: 大さじ{qty}
+  - id: sea-salt
+    name_en: Sea salt
+    name_ja: 海塩
+    quantity: 1/2
+    amount_en: '{qty} tbsp'
+    amount_ja: 大さじ{qty}
+  - id: black-pepper
+    name_en: Black pepper
+    name_ja: 黒こしょう
+    quantity: 1/4
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: butter
+    name_en: Butter
+    name_ja: バター
+    quantity: 2
+    amount_en: '{qty} tbsp'
+    amount_ja: 大さじ{qty}
+  - id: garlic-powder
+    name_en: Garlic powder
+    name_ja: ガーリックパウダー
+    quantity: 1
+    amount_en: '{qty} tbsp'
+    amount_ja: 大さじ{qty}
+  - id: dried-basil
+    name_en: Dried basil
+    name_ja: 乾燥バジル
+    quantity: 1/2
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: dried-oregano
+    name_en: Dried oregano
+    name_ja: 乾燥オレガノ
+    quantity: 1/2
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: dried-thyme
+    name_en: Dried thyme
+    name_ja: 乾燥タイム
+    quantity: 1/2
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: dried-parsley
+    name_en: Dried parsley
+    name_ja: 乾燥パセリ
+    quantity: 1/2
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
+  - id: dried-sage
+    name_en: Dried sage
+    name_ja: 乾燥セージ
+    quantity: 1/2
+    amount_en: '{qty} tsp'
+    amount_ja: 小さじ{qty}
 ---
 
 <!-- ===================== -->
@@ -40,50 +82,7 @@ ingredients_ja:
   <!-- Ingredients -->
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Pork tenderloin</div>
-      <div class="column-right-amount">450g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Olive oil</div>
-      <div class="column-right-amount">1 tbsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Sea salt</div>
-      <div class="column-right-amount">1/2 tbsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Black pepper</div>
-      <div class="column-right-amount">1/4 tsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Butter</div>
-      <div class="column-right-amount">2 tbsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Garlic powder</div>
-      <div class="column-right-amount">1 tbsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Dried basil</div>
-      <div class="column-right-amount">1/2 tsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Dried oregano</div>
-      <div class="column-right-amount">1/2 tsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Dried thyme</div>
-      <div class="column-right-amount">1/2 tsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Dried parsley</div>
-      <div class="column-right-amount">1/2 tsp</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Dried sage</div>
-      <div class="column-right-amount">1/2 tsp</div>
-    </div>
+    {% include ingredients.html lang="en" %}
   </div>
 
   <!-- Instructions -->
@@ -111,50 +110,7 @@ ingredients_ja:
   <!-- Ingredients -->
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">豚ヒレ肉</div>
-      <div class="column-right-amount">450g</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">オリーブオイル</div>
-      <div class="column-right-amount">大さじ1</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">海塩</div>
-      <div class="column-right-amount">大さじ1/2</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">黒こしょう</div>
-      <div class="column-right-amount">小さじ1/4</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">バター</div>
-      <div class="column-right-amount">大さじ2</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ガーリックパウダー</div>
-      <div class="column-right-amount">大さじ1</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">乾燥バジル</div>
-      <div class="column-right-amount">小さじ1/2</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">乾燥オレガノ</div>
-      <div class="column-right-amount">小さじ1/2</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">乾燥タイム</div>
-      <div class="column-right-amount">小さじ1/2</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">乾燥パセリ</div>
-      <div class="column-right-amount">小さじ1/2</div>
-    </div>
-    <div class="ingredient-quantity">
-      <div class="column-left-ingredient">乾燥セージ</div>
-      <div class="column-right-amount">小さじ1/2</div>
-    </div>
+    {% include ingredients.html lang="ja" %}
   </div>
   <!-- Instructions -->
   <div class="container">

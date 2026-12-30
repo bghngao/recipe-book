@@ -1,0 +1,23 @@
+{% assign qty_token = "{qty}" %}
+{% assign extra_token = "{extra}" %}
+{% assign name_key = "name_" | append: include.lang %}
+{% assign amount_key = "amount_" | append: include.lang %}
+{% for item in page.ingredients %}
+  {% if item.group == include.group %}
+    {%- capture primary -%}{% include quantity.html value=item.quantity %}{%- endcapture -%}
+    {%- capture secondary -%}{% include quantity.html value=item.extra %}{%- endcapture -%}
+    <div class="ingredient-quantity" data-ingredient="{{ item.id | escape }}">
+      <div class="column-left-ingredient">{{ item[name_key] | escape }}</div>
+      {% if include.lang == "en" and item.unit_en %}
+        {% assign count = item.quantity | plus: 0 %}
+        <div class="column-right-amount">
+          {{ primary }} <span data-singular="{{ item.unit_en | escape }}" data-plural="{{ item.plural_en | escape }}">{% if count > 1 %}{{ item.plural_en | escape }}{% else %}{{ item.unit_en | escape }}{% endif %}</span>
+        </div>
+      {% elsif item[amount_key] %}
+        <div class="column-right-amount">{{ item[amount_key] | escape | replace: qty_token, primary | replace: extra_token, secondary }}</div>
+      {% elsif item.quantity %}
+        <div class="column-right-amount">{{ primary }}{{ item.unit | escape }}</div>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endfor %}
