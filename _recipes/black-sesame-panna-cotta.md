@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Black Sesame Panna Cotta
-title_en: Black Sesame Panna Cotta
-title_ja: 黒ごまパンナコッタ
+title: Rich Black Sesame Panna Cotta
+title_en: Rich Black Sesame Panna Cotta
+title_ja: 濃厚黒胡麻パンナコッタ
 genre: dessert
 genre_en: Dessert
 genre_ja: デザート
@@ -10,23 +10,21 @@ order: 12
 ingredients_en:
   - "Heavy cream (35% fat)"
   - "Whole milk"
-  - "Ground black sesame"
-  - "Sugar"
-  - "Gelatin"
-  - "Vanilla extract"
+  - "Roasted ground black sesame"
+  - "Granulated sugar"
+  - "Zelice powdered gelatin"
   - "Salt"
 ingredients_ja:
   - "生クリーム（乳脂肪分35%）"
-  - "全乳"
-  - "黒すりごま"
-  - "砂糖"
-  - "ゼラチン"
-  - "バニラエクストラクト"
+  - "牛乳"
+  - "黒すりごま（焙煎）"
+  - "グラニュー糖"
+  - "粉ゼラチン（ゼライス）"
   - "塩"
 ---
 
 <div class="lang" data-lang="en">
-  <h1 class="title-recipe">Black Sesame Panna Cotta</h1>
+  <h1 class="title-recipe">Rich Black Sesame Panna Cotta</h1>
 
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
@@ -39,43 +37,39 @@ ingredients_ja:
       <div class="column-right-amount">80mL</div>
     </div>
     <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Ground black sesame</div>
+      <div class="column-left-ingredient">Roasted ground black sesame</div>
       <div class="column-right-amount">25g</div>
     </div>
     <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Sugar</div>
-      <div class="column-right-amount">25g</div>
+      <div class="column-left-ingredient">Granulated sugar</div>
+      <div class="column-right-amount">32g</div>
     </div>
     <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Gelatin</div>
+      <div class="column-left-ingredient">Zelice powdered gelatin</div>
       <div class="column-right-amount">5g</div>
     </div>
     <div class="ingredient-quantity">
-      <div class="column-left-ingredient">Vanilla extract</div>
-      <div class="column-right-amount">1/4 tsp</div>
-    </div>
-    <div class="ingredient-quantity">
       <div class="column-left-ingredient">Salt</div>
-      <div class="column-right-amount">A small pinch</div>
+      <div class="column-right-amount">0.25g</div>
     </div>
   </div>
 
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
     <ol>
-      <li>Prepare the gelatin according to the package instructions.</li>
-      <li>Combine the cream, milk, sugar, and salt in a saucepan.</li>
-      <li>Warm over low heat, stirring gently until the sugar has dissolved and the mixture reaches about 80°C. Do not boil.</li>
-      <li>Remove the saucepan from the heat. Add the prepared gelatin and stir until completely dissolved.</li>
-      <li>Stir in the ground black sesame and vanilla extract until evenly combined.</li>
-      <li>Divide the mixture among molds and let cool at room temperature for 5–10 minutes.</li>
-      <li>Transfer the molds to the refrigerator and chill for about 4 hours, or until set.</li>
+      <li>Combine the cream, milk, sugar, and salt in a small saucepan.</li>
+      <li>Heat over medium-low heat, stirring gently until the sugar dissolves and the mixture reaches about 80°C. Do not boil.</li>
+      <li>Remove from the heat. Gradually sprinkle in the gelatin, stirring until completely dissolved. Zelice needs no blooming.</li>
+      <li>Stir in the ground black sesame gently for 30–60 seconds. Do not blend or strain.</li>
+      <li>Let the mixture cool to 35–40°C. Stir briefly, then divide evenly among three 110mL cups or four smaller ramekins.</li>
+      <li>Leave the cups undisturbed for 5–10 minutes so the sesame can settle into a dark layer at the bottom.</li>
+      <li>Chill for 4–6 hours or overnight without disturbing the cups. Serve chilled directly from the cups.</li>
     </ol>
   </div>
 </div>
 
 <div class="lang" data-lang="ja">
-  <h1 class="title-recipe">黒ごまパンナコッタ</h1>
+  <h1 class="title-recipe">濃厚黒胡麻パンナコッタ</h1>
 
   <div class="container">
     <h2 class="title-ingredient">材料</h2>
@@ -84,41 +78,37 @@ ingredients_ja:
       <div class="column-right-amount">200mL</div>
     </div>
     <div class="ingredient-quantity">
-      <div class="column-left-ingredient">全乳</div>
+      <div class="column-left-ingredient">牛乳</div>
       <div class="column-right-amount">80mL</div>
     </div>
     <div class="ingredient-quantity">
-      <div class="column-left-ingredient">黒すりごま</div>
+      <div class="column-left-ingredient">黒すりごま（焙煎）</div>
       <div class="column-right-amount">25g</div>
     </div>
     <div class="ingredient-quantity">
-      <div class="column-left-ingredient">砂糖</div>
-      <div class="column-right-amount">25g</div>
+      <div class="column-left-ingredient">グラニュー糖</div>
+      <div class="column-right-amount">32g</div>
     </div>
     <div class="ingredient-quantity">
-      <div class="column-left-ingredient">ゼラチン</div>
+      <div class="column-left-ingredient">粉ゼラチン（ゼライス）</div>
       <div class="column-right-amount">5g</div>
     </div>
     <div class="ingredient-quantity">
-      <div class="column-left-ingredient">バニラエクストラクト</div>
-      <div class="column-right-amount">小さじ1/4</div>
-    </div>
-    <div class="ingredient-quantity">
       <div class="column-left-ingredient">塩</div>
-      <div class="column-right-amount">少々</div>
+      <div class="column-right-amount">0.25g</div>
     </div>
   </div>
 
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
     <ol>
-      <li>ゼラチンはパッケージの表示に従って下準備する。</li>
-      <li>鍋に生クリーム、牛乳、砂糖、塩を入れる。</li>
-      <li>弱火にかけ、優しく混ぜながら砂糖を溶かし、約80°Cまで温める。沸騰させない。</li>
-      <li>鍋を火から下ろす。下準備したゼラチンを加え、完全に溶けるまで混ぜる。</li>
-      <li>黒すりごまとバニラエクストラクトを加え、均一になるまで混ぜる。</li>
-      <li>型に分けて流し入れ、室温で5〜10分冷ます。</li>
-      <li>型を冷蔵庫に移し、約4時間、固まるまで冷やす。</li>
+      <li>小鍋に生クリーム、牛乳、グラニュー糖、塩を入れる。</li>
+      <li>弱めの中火にかけ、やさしく混ぜながらグラニュー糖を溶かし、沸騰させずに約80°Cまで温める。</li>
+      <li>火から下ろし、粉ゼラチンを少しずつ振り入れ、完全に溶けるまで混ぜる。ゼライスは水でふやかす必要はない。</li>
+      <li>黒すりごまを加え、30〜60秒ほどやさしく混ぜる。ミキサーにかけたり、こしたりしない。</li>
+      <li>35〜40°Cまで冷まし、軽く混ぜてから、110mLのカップ3個または小さめの器4個に均等に注ぐ。</li>
+      <li>黒ごまが底に沈んで層になるように、カップを動かさずに5〜10分置く。</li>
+      <li>カップを揺らさないように冷蔵庫に移し、4〜6時間、できれば一晩冷やし固める。冷たいままカップごと食卓に出す。</li>
     </ol>
   </div>
 </div>
