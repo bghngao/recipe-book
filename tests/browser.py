@@ -44,8 +44,13 @@ def snapshot(page, name):
         print(violations, flush=True)
         errors.append((name, violations))
     # Use installed Linux fonts to remove third-party font network variability.
-    png = page.screenshot(animations="disabled", caret="hide",
-                          style='* { font-family:"DejaVu Sans","Noto Sans CJK JP",sans-serif !important }')
+    font = page.add_style_tag(content='* { font-family:"DejaVu Sans","Noto Sans CJK JP",sans-serif !important }')
+    page.evaluate("document.fonts.ready")
+    if name.endswith("-scaled"):
+        # Anchor only after the test fonts have determined text wrapping.
+        page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
+    png = page.screenshot(animations="disabled", caret="hide")
+    font.evaluate("el => el.remove()")
     target = BASELINES / (name + ".png")
     if UPDATE:
         BASELINES.mkdir(exist_ok=True)
@@ -94,7 +99,6 @@ def visuals(browser):
         snapshot(page, lang + "-tools")
         page.locator("#scale-more").tap()
         page.locator(".recipe-tools summary").tap()
-        page.locator(".lang.active .title-ingredient").evaluate("e => e.scrollIntoView({block:'center'})")
         snapshot(page, lang + "-scaled")
         page.close()
 
