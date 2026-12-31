@@ -34,6 +34,12 @@ Dir.mktmpdir("verify-site-") do |destination|
     check_html.call(html, expected_error)
   end
 
+  step_page = Dir.glob(File.join(destination, "recipes", "*", "index.html")).find { |file| File.read(file).include?('data-step="') }
+  step_html = File.read(step_page)
+  File.write(step_page, step_html.sub(/data-step="[^"]+"/, 'data-step="invalid-step-id"'))
+  check_html.call(original, "Invalid or mismatched step IDs") unless step_page == output_path
+  File.write(step_page, step_html)
+
   main = original.match(/<main class="page-container">([\s\S]*?)<\/main>/)[1]
   sections = main.split(/(?=<div class="lang" data-lang="(?:en|ja)">)/).drop(1)
                  .to_h { |part| [part[/data-lang="(en|ja)"/, 1], part] }
@@ -72,13 +78,11 @@ Dir.mktmpdir("verify-site-") do |destination|
   check_html.call(original.sub('<main class="page-container">', '<!-- <main class="page-container"> --> <main>'),
                   "Missing or duplicate page layout")
 
-  index_pattern = /(<script id="recipe-data" type="application\/json">)([\s\S]*?)(<\/script>)/
-  match = original.match(index_pattern)
-  abort "Missing generated search index fixture" unless match
-  original_index = JSON.parse(match[2])
+  index_path = File.join(destination, "assets/recipes.json")
+  original_index = JSON.parse(File.read(index_path))
   check_index = lambda do |index, expected_error|
-    html = original.sub(index_pattern) { "#{$1}#{JSON.generate(index)}#{$3}" }
-    check_html.call(html, expected_error)
+    File.write(index_path, JSON.generate(index))
+    check_html.call(original, expected_error)
   end
   %w[url title_en title_ja genre ingredients_en ingredients_ja].each do |field|
     mutations = {
@@ -106,9 +110,11 @@ Dir.mktmpdir("verify-site-") do |destination|
   invalid_entry[0] = "Not an object"
   check_index.call(invalid_entry, "Invalid search index entry")
   check_index.call(original_index.reverse, nil)
-  check_html.call(original.sub(index_pattern) { "#{$1}not JSON#{$3}" }, "Invalid search index JSON")
-  check_html.call(original.sub(index_pattern) { "<!-- #{$&} -->" }, "Missing or duplicate search index")
-  check_html.call(original.sub(index_pattern) { "#{$&}#{$&}" }, "Missing or duplicate search index")
+  File.write(index_path, "not JSON")
+  check_html.call(original, "Invalid search index JSON")
+  File.write(index_path, JSON.generate(original_index))
+  check_html.call(original.sub("data-index=", "data-missing="), "Missing or duplicate search index")
+  check_html.call(original.sub("/recipe-book/assets/recipes.json", "/wrong.json"), "Missing or duplicate search index")
   puts "Passed #{cases} verifier regression cases."
 
 end

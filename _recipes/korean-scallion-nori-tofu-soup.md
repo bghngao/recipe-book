@@ -53,6 +53,16 @@ ingredients:
     unit: mL
 yield:
   count: 2
+steps:
+  - step_id: slice-scallion
+    en: "Thinly slice the scallion into rounds. Cut the tofu into 1cm cubes and place it in a pot."
+    ja: "小ねぎを小口切りにする。豆腐を1cm角に切り、鍋に入れる。"
+  - step_id: start-broth
+    en: "Add the water and chicken stock powder. Tear the nori into small pieces and add it to the pot, then heat over medium heat."
+    ja: "水、鶏がらスープの素、小さくちぎった味のりを加え、中火にかける。"
+  - step_id: finish-soup
+    en: "Once the soup comes to a boil, reduce the heat to low. Add the scallion and soy sauce, then add a little sesame oil."
+    ja: "沸騰したら弱火にし、小ねぎとしょうゆを入れ、ごま油を加える。"
 ---
 
 <div class="lang" data-lang="en">
@@ -70,11 +80,7 @@ yield:
 
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Thinly slice the scallion into rounds. Cut the tofu into 1cm cubes and place it in a pot.</li>
-      <li>Add the water and chicken stock powder. Tear the nori into small pieces and add it to the pot, then heat over medium heat.</li>
-      <li>Once the soup comes to a boil, reduce the heat to low. Add the scallion and soy sauce, then add a little sesame oil.</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
   </div>
 </div>
 
@@ -93,10 +99,6 @@ yield:
 
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>小ねぎを小口切りにする。豆腐を1cm角に切り、鍋に入れる。</li>
-      <li>水、鶏がらスープの素、小さくちぎった味のりを加え、中火にかける。</li>
-      <li>沸騰したら弱火にし、小ねぎとしょうゆを入れ、ごま油を加える。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
   </div>
 </div>

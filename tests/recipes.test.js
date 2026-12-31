@@ -54,3 +54,18 @@ test("recipe order values are positive and unique within each genre", () => {
     assert.equal(new Set(orders).size, orders.length, `${genre} recipe order values must be unique`);
   });
 });
+
+test("recipes use known categories and stable paired step IDs", () => {
+  const genres = require("../_data/genres.json");
+  recipeFiles.map(readRecipe).forEach(({ content, file, genre }) => {
+    assert.ok(Object.hasOwn(genres, genre), file);
+    const steps = content.split(/^  - step_id: /m).slice(1);
+    assert.ok(steps.length || /^steps: \[\]$/m.test(content), file);
+    const ids = steps.map(step => step.split(/\r?\n/)[0]);
+    assert.equal(new Set(ids).size, ids.length, file);
+    for (const step of steps) {
+      assert.match(step, /^    en: .+$/m, file);
+      assert.match(step, /^    ja: .+$/m, file);
+    }
+  });
+});

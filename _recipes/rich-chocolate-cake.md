@@ -45,6 +45,16 @@ ingredients:
     name_ja: 粉砂糖（お好みで）
     amount_en: As desired
     amount_ja: 適量
+steps:
+  - step_id: break-chocolate
+    en: "Break the chocolate into pieces. Melt it with the butter and sugar in a bowl over a hot-water bath."
+    ja: "板チョコを砕いて、バターと砂糖と一緒に湯せんしながら溶かす。"
+  - step_id: add-cream
+    en: "Add the heavy cream, flour, and eggs in that order, mixing after each addition."
+    ja: "生クリーム、小麦粉、卵の順で加えて混ぜる。"
+  - step_id: fill-pan
+    en: "Pour into a loaf pan and tap gently to release air bubbles. Bake at 180°C for 30 minutes. The cake is ready when a toothpick inserted into it comes out without batter sticking to it."
+    ja: "空気を抜くようにパウンドケーキ型に入れ、180℃で30分焼く。楊枝に生地がつかなければOK。"
 ---
 
 <div class="lang" data-lang="en">
@@ -58,11 +68,7 @@ ingredients:
 
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Break the chocolate into pieces. Melt it with the butter and sugar in a bowl over a hot-water bath.</li>
-      <li>Add the heavy cream, flour, and eggs in that order, mixing after each addition.</li>
-      <li>Pour into a loaf pan and tap gently to release air bubbles. Bake at 180°C for 30 minutes. The cake is ready when a toothpick inserted into it comes out without batter sticking to it.</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
     <p>Optional: Cool the cake and dust with powdered sugar.</p>
   </div>
 </div>
@@ -78,11 +84,7 @@ ingredients:
 
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>板チョコを砕いて、バターと砂糖と一緒に湯せんしながら溶かす。</li>
-      <li>生クリーム、小麦粉、卵の順で加えて混ぜる。</li>
-      <li>空気を抜くようにパウンドケーキ型に入れ、180℃で30分焼く。楊枝に生地がつかなければOK。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
     <p>お好みで、冷やしてから粉砂糖をかけてもよい。</p>
   </div>
 </div>

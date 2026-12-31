@@ -50,6 +50,19 @@ ingredients:
 yield:
   count: 1
   max_count: 2
+steps:
+  - step_id: fry-mushrooms
+    en: "Stir-fry the shimeji mushrooms in sesame oil."
+    ja: "ごま油でしめじを炒める。"
+  - step_id: add-mentsuyu
+    en: "Add the mentsuyu and ginger paste, then stir to combine."
+    ja: "麺つゆとしょうがチューブを入れ、混ぜる。"
+  - step_id: thicken
+    en: "Mix the potato starch with the water to make a slurry. Reduce the heat to low before adding it, stir until the sauce thickens, then turn off the heat."
+    ja: "片栗粉を水で溶く。弱火にしてから水溶き片栗粉を入れ、混ぜてとろみがついたら火を消す。"
+  - step_id: cover-tofu
+    en: "Cover the tofu with plastic wrap and microwave at 600W for 1 minute. Pour the mushroom sauce over the tofu and serve."
+    ja: "豆腐にラップをして600Wの電子レンジで1分加熱する。きのこあんをかけて完成。"
 ---
 
 <div class="lang" data-lang="en">
@@ -67,12 +80,7 @@ yield:
 
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Stir-fry the shimeji mushrooms in sesame oil.</li>
-      <li>Add the mentsuyu and ginger paste, then stir to combine.</li>
-      <li>Mix the potato starch with the water to make a slurry. Reduce the heat to low before adding it, stir until the sauce thickens, then turn off the heat.</li>
-      <li>Cover the tofu with plastic wrap and microwave at 600W for 1 minute. Pour the mushroom sauce over the tofu and serve.</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
   </div>
 </div>
 
@@ -91,11 +99,6 @@ yield:
 
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>ごま油でしめじを炒める。</li>
-      <li>麺つゆとしょうがチューブを入れ、混ぜる。</li>
-      <li>片栗粉を水で溶く。弱火にしてから水溶き片栗粉を入れ、混ぜてとろみがついたら火を消す。</li>
-      <li>豆腐にラップをして600Wの電子レンジで1分加熱する。きのこあんをかけて完成。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
   </div>
 </div>

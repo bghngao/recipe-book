@@ -11,6 +11,13 @@ A bilingual static recipe blog built with Jekyll Markdown collections and ready 
 - Open **Recipe tools** above the ingredients to adjust quantities, keep the screen awake or reset the checklist. The collapsed row shows the current multiplier and a sun when the wake option is selected.
 - Type a multiplier or use − and + to adjust quantities in 0.5× steps starting at 0.5×. Press Enter or leave the field to apply a typed value. Quick presets offer ½×, 1×, 2× and 3×. The selection is remembered per recipe for 24 hours. Changing it preserves checklist progress after confirmation.
 
+## Your device
+Use the star in the recipe breadcrumbs to add or remove a favorite. The homepage shows collapsible favorites and the last five distinct recipes on this browser. Clear history from Recently viewed. No sign-in or cross-device sync is involved.
+
+After one successful online installation, the service worker stores the book's text, shared index and controls. Viewed photos are cached separately on demand. Unseen photos, external fonts and GitHub submission may need connectivity. Private browsing and storage limits may prevent caching. Use Add to Home Screen or Install in a supporting browser. Close all tabs of the book and reopen online to activate a pending release.
+
+Progress and scale expire after 24 hours of cooking inactivity. Checkmarks from the previous position-based format reset once because row positions cannot identify ingredients safely. Keep ingredient IDs and step IDs stable across edits. For incompatible changes, increment the recipe's optional integer `revision` (default 1) to invalidate saved checkmarks.
+
 ## Submit from a phone
 
 Choose **Add recipe** on the homepage and enter the family passphrase. The same prompt protects the website controls for photos, edits and corrections. Closing the dialog locks it again. Reading and cooking require no passphrase.
@@ -60,6 +67,10 @@ ingredients:
     name_ja: 塩
     amount_en: To taste
     amount_ja: 適量
+steps:
+  - step_id: melt-butter
+    en: "Melt [[butter.quantity]]g of butter."
+    ja: "バター[[butter.quantity]]gを溶かす。"
 ---
 ```
 
@@ -71,19 +82,23 @@ Jekyll generates the rows and search index from the same list. Use optional top-
 - Give each row a unique, stable ID. For separate groups, add a `group` to each row and pass the matching `group="crust"` etc. to the include in both languages. Keep the groups in source order for the checklist.
 - Use integers, decimals, fractions such as `"1/2"`, or common eighth-fraction glyphs. A shared `unit` is appended verbatim, including any leading space.
 - For English count nouns, set `unit_en` and `plural_en` (for example, `can` and `cans`) with `amount_ja`. For localized amounts, use `{qty}` for `quantity` and `{extra}` for a second value such as a range endpoint or equivalent weight. See banana bread and tiramisu. Leave qualitative amounts as plain text.
-- Reuse a quantity in a step with `{% include quantity.html id="butter" field="quantity" %}g`. For a yield stored in front matter, use `{% include quantity.html value=page.yield.count %}`. Keep temperatures, pan sizes, times and proportions outside these tags.
+- Use `{% include steps.html lang="en" group="main" %}` under the instructions heading and the equivalent with `lang="ja"`. Each step has one permanent `step_id`, two plain text translations, and an optional group (see pudding). Use `steps: []` only when the original lacks instructions. Keep notes separate.
+- Reference scalable values in steps using `[[butter.quantity]]`, `[[bananas.extra]]` or `[[page.yield.count]]`. Keep temperature, time, equipment sizes and proportions fixed. Inside HTML outside the steps, use `{% include quantity.html value=page.yield.count %}`.
+- Use numeric `timing.prep_minutes` and `timing.cook_minutes` when the source provides them. Reference fixed values with Liquid, as in the ice cream recipe. Optional equipment can be listed as paired English and Japanese names under `equipment`. Omit unknown durations and difficulty.
 - Run `npm test`, `bundle exec jekyll build`, `bundle exec ruby tests/verify-site.rb` and `bundle exec ruby scripts/verify-site.rb` before publishing.
 
 ## Add recipe photos
 
-The gallery is optional. Put your files in `assets/images/recipes/<recipe-url-name>/`.
+For a trusted photo, run `scripts/prepare-photo.sh /path/to/source.jpg banana-bread finished` with ImageMagick installed. Use a new name to avoid replacing existing variants. The script rotates before stripping metadata and writes WebPs at up to 360, 900 and 1800 pixels with 60, 200 and 500 KiB limits. Keep new originals outside the repository. The gallery is optional.
 For example, use `assets/images/recipes/banana-bread/` for the banana bread recipe.
 Use the last part of the published URL, including hyphens. In the recipe front
 matter, add a top-level list in display order.
 
 ```yaml
 photos:
-  - file: finished.webp
+  - file: finished-full.webp
+    display: finished-display.webp
+    thumb: finished-thumb.webp
     alt_en: Golden banana loaf topped with a sliced banana
     alt_ja: スライスしたバナナをのせて焼いたバナナブレッド
   - file: sliced.webp
@@ -105,15 +120,18 @@ or the close button to return. A single photo needs no navigation. Omit
 
 After installing the Ruby dependencies, run the following in a Python virtual
 environment. The tests create temporary recipe copies and images outside the
-published site. Playwright is only required for this test.
+published site. Build the production site first.
 
 ```sh
-python -m pip install playwright==1.55.0
-python -m playwright install chromium --only-shell
+npm ci --ignore-scripts
+python -m pip install playwright==1.55.0 pillow==11.3.0
+python -m playwright install --with-deps chromium webkit
 python tests/gallery.py
+python tests/browser.py
+python tests/browser.py --webkit
 ```
 
-Set `CHROMIUM_PATH` to use a local Chromium executable instead of downloading one.
+Review differences in `test-results/`. Only regenerate approved visual baselines with `python tests/browser.py --update` on Linux with DejaVu and Noto CJK fonts installed. Set `CHROMIUM_PATH` to use a local Chromium executable instead of downloading one.
 
 ## Run locally
 
@@ -151,11 +169,10 @@ repository Pages settings are separate from this PR.
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs on every pull request targeting `main` and every
-push to `main`, without path filters. Both jobs use GitHub-hosted Ubuntu runners
+push to `main`, without path filters. The jobs use GitHub-hosted Ubuntu runners
 with only `contents: read` permission and no deployment credentials.
 
-- **Tests** uses Node.js 24 and runs `npm test`. The tests use Node built-ins, so
-  no npm install or npm lockfile is needed.
+- **Tests** uses Node.js 24 and runs `npm test`. The unit tests use Node built-ins. The browser job installs axe-core from the npm lockfile.
 - **Jekyll Build** uses Ruby 3.3 and `ruby/setup-ruby` to install and cache the
   GitHub Pages dependencies in `Gemfile.lock` using Bundler 2.6.7 with frozen
   resolution. It reports the selected Pages versions and runs a
@@ -168,8 +185,7 @@ with only `contents: read` permission and no deployment credentials.
   JavaScript, image and robots assets. The build job runs `tests/verify-site.rb`
   to prove that missing/empty language content, missing/corrupted/mismatched
   search fields, malformed indexes, duplicate entries, and commented-out markup
-  fail validation. This does not deploy the site or test browser behavior or
-  external fonts.
+  fail validation. The separate browser matrix covers mobile Chromium and WebKit, gallery gestures, offline access, WCAG checks and bilingual screenshot comparisons. External fonts are blocked during screenshots.
 
 To reproduce locally after `bundle install`:
 

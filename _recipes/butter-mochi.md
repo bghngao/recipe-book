@@ -55,6 +55,28 @@ ingredients:
   - id: optional-coconut-shred
     name_en: (Optional) Coconut shred
     name_ja: （お好みで）ココナッツファイン
+steps:
+  - step_id: preheat-oven
+    en: "Preheat oven to 180°C"
+    ja: "オーブンを180°Cに予熱する。"
+  - step_id: butter-pan
+    en: "Butter a 9×13-inch (22×33cm) baking pan and line with parchment paper."
+    ja: "9×13インチ（22×33cm）のベーキングパンにバターを塗り、クッキングシートを敷く。"
+  - step_id: mix-dry
+    en: "Mix together sugar, baking powder, and salt. Sift in mochiko flour."
+    ja: "砂糖、ベーキングパウダー、塩を混ぜ合わせ、もち粉をふるい入れる。"
+  - step_id: add-eggs
+    en: "Add in eggs, milk, coconut milk, butter, vanilla extract. Mix until smooth, then pour into pan."
+    ja: "卵、牛乳、ココナッツミルク、バター、バニラエッセンスを加え、なめらかになるまで混ぜたらパンに流し込む。"
+  - step_id: bake
+    en: "Bake 50-60 minutes or until top is golden brown."
+    ja: "表面がきつね色になるまで50〜60分焼く。"
+  - step_id: cool
+    en: "Remove from oven and allow to cool for 15-20 minutes."
+    ja: "オーブンから取り出し、15〜20分冷ます。"
+  - step_id: cut-squares
+    en: "Cut into squares and serve"
+    ja: "正方形に切り分けて盛り付ける。"
 ---
 
 <!-- ===================== -->
@@ -73,15 +95,7 @@ ingredients:
   <!-- Instructions -->
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Preheat oven to 180°C</li>
-      <li>Butter a 9×13-inch (22×33cm) baking pan and line with parchment paper.</li>
-      <li>Mix together sugar, baking powder, and salt. Sift in mochiko flour.</li>
-      <li>Add in eggs, milk, coconut milk, butter, vanilla extract. Mix until smooth, then pour into pan.</li>
-      <li>Bake 50-60 minutes or until top is golden brown.</li>
-      <li>Remove from oven and allow to cool for 15-20 minutes.</li>
-      <li>Cut into squares and serve</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
   </div>
 </div>
 
@@ -99,14 +113,6 @@ ingredients:
   <!-- Instructions -->
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>オーブンを180°Cに予熱する。</li>
-      <li>9×13インチ（22×33cm）のベーキングパンにバターを塗り、クッキングシートを敷く。</li>
-      <li>砂糖、ベーキングパウダー、塩を混ぜ合わせ、もち粉をふるい入れる。</li>
-      <li>卵、牛乳、ココナッツミルク、バター、バニラエッセンスを加え、なめらかになるまで混ぜたらパンに流し込む。</li>
-      <li>表面がきつね色になるまで50〜60分焼く。</li>
-      <li>オーブンから取り出し、15〜20分冷ます。</li>
-      <li>正方形に切り分けて盛り付ける。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
   </div>
 </div>

@@ -1,0 +1,192 @@
+"""Real server tests, including service workers, WebKit and screenshot baselines."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Thread
+import base64
+import hashlib
+import io
+import os
+import sys
+
+from PIL import Image, ImageChops, ImageFilter
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+BASELINES = ROOT / "tests/screenshots"
+RESULTS = ROOT / "test-results"
+UPDATE = "--update" in sys.argv
+errors = []
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def visit(page, path, lang="en"):
+    page.goto(base + path + "?lang=" + lang)
+    expect(page.locator("html")).to_have_attribute("lang", lang)
+    expect(page.locator(".lang.active")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), path
+
+
+def snapshot(page, name):
+    print(name, flush=True)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    if not page.evaluate("typeof axe !== 'undefined'"):
+        page.add_script_tag(path=str(ROOT / "node_modules/axe-core/axe.min.js"))
+    violations = page.evaluate("""async () => (await axe.run(document, {
+      runOnly: {type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}
+    })).violations.map(v=>[v.id,v.nodes.slice(0,2).map(n=>n.target)])""")
+    if violations:
+        print(violations, flush=True)
+        errors.append((name, violations))
+    # Use installed Linux fonts to remove third-party font network variability.
+    png = page.screenshot(animations="disabled", caret="hide",
+                          style='* { font-family:"DejaVu Sans","Noto Sans CJK JP",sans-serif !important }')
+    target = BASELINES / (name + ".png")
+    if UPDATE:
+        BASELINES.mkdir(exist_ok=True)
+        target.write_bytes(png)
+        return
+    actual = Image.open(io.BytesIO(png)).convert("RGB")
+    expected = Image.open(target).convert("RGB")
+    # Tolerate small subpixel and antialiasing differences between Linux hosts.
+    blur = ImageFilter.GaussianBlur(1)
+    diff = ImageChops.difference(actual.filter(blur), expected.filter(blur)).convert("L")
+    changed = sum(diff.histogram()[38:]) / (diff.width * diff.height)
+    if changed > 0.015:
+        RESULTS.mkdir(exist_ok=True)
+        actual.save(RESULTS / target.name)
+        diff.save(RESULTS / (name + "-diff.png"))
+        errors.append((name, f"{changed:.2%} pixels changed"))
+
+
+def visuals(browser):
+    for lang in ("en", "ja"):
+        page = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True,
+                                service_workers="block")
+        page.route("https://**", lambda route: route.abort())
+        visit(page, "", lang)
+        snapshot(page, lang + "-home")
+        page.fill("#header-search", "banana" if lang == "en" else "バナナ")
+        expect(page.locator("#header-search-results a").first).to_be_visible()
+        snapshot(page, lang + "-search")
+        page.keyboard.press("Escape")
+        page.locator(".lang.active [data-submit-recipe]").tap()
+        snapshot(page, lang + "-locked")
+        digest = hashlib.pbkdf2_hmac("sha256", b"fixture", b"salt", 600000)
+        page.locator("#submission-access").evaluate("""(el, verifier) => {
+            el.dataset.salt = 'salt'; el.dataset.verifier = verifier;
+        }""", base64.b64encode(digest).decode())
+        page.fill("#submission-passphrase", "fixture")
+        page.keyboard.press("Enter")
+        expect(page.locator("#submission-name")).to_be_visible()
+        snapshot(page, lang + "-submission")
+        visit(page, "recipes/black-sesame-panna-cotta/", lang)
+        page.locator(".lang.active .photo-link img").evaluate("img => img.decode()")
+        snapshot(page, lang + "-photo")
+        visit(page, "recipes/banana-bread/", lang)
+        snapshot(page, lang + "-recipe")
+        page.locator(".recipe-tools summary").tap()
+        snapshot(page, lang + "-tools")
+        page.locator("#scale-more").tap()
+        page.locator(".recipe-tools summary").tap()
+        page.locator(".lang.active .title-ingredient").evaluate("e => e.scrollIntoView({block:'center'})")
+        snapshot(page, lang + "-scaled")
+        page.close()
+
+
+def mobile(browser, width):
+    page = browser.new_page(viewport={"width": width, "height": 844}, has_touch=True, is_mobile=True)
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.route("https://**", lambda route: route.abort())
+    path = "recipes/banana-bread/"
+    visit(page, path)
+    page.locator("#favorite").tap()
+    expect(page.locator("#favorite")).to_have_attribute("aria-pressed", "true")
+    page.locator(".recipe-tools summary").tap()
+    page.fill("#scale-value", "1.5")
+    page.keyboard.press("Enter")
+    page.locator(".recipe-tools summary").tap()
+    page.locator(".lang.active [data-step] input").first.check()
+    page.locator("#toggle-btn").tap()
+    expect(page.locator(".lang.active [data-step] input").first).to_be_checked()
+    expect(page.locator("#tools-factor")).to_have_text("1.5×")
+    visit(page, "", "ja")
+    box = page.locator(".lang.active .library")
+    expect(box.locator("details")).to_have_count(2)
+    box.locator("summary").first.tap()
+    expect(box.locator("a").first).to_have_text("バナナブレッド")
+    box.locator("summary").last.tap()
+    box.locator("button").tap()
+    expect(box.locator("details")).to_have_count(1)
+    box.locator("summary").tap()
+    box.locator("a").tap()
+    expect(page.locator("#favorite")).to_have_attribute("aria-pressed", "true")
+    page.locator("#favorite").tap()
+    expect(page.locator("#favorite")).to_have_attribute("aria-pressed", "false")
+    visit(page, "recipes/black-sesame-panna-cotta/")
+    page.locator(".lang.active .photo-link img").tap()
+    expect(page.locator(".recipe-photos dialog[open]")).to_be_visible()
+    page.locator(".lang.active .photo-close").tap()
+    page.locator("[data-submit-recipe=add-photos]").tap()
+    page.fill("#submission-passphrase", "invalid")
+    page.keyboard.press("Enter")
+    expect(page.locator("#submission-error")).to_contain_text("Incorrect")
+    page.close()
+
+
+def verify_photos():
+    limits = {"thumb": (360, 60), "display": (900, 200), "full": (1800, 500)}
+    for path in (ROOT / "_site/assets/images/recipes").glob("*/*"):
+        if not path.is_file():
+            continue
+        with Image.open(path) as image:
+            variant = path.stem.rsplit("-", 1)[-1]
+            pixels, kib = limits.get(variant, (2400, 500))
+            assert max(image.size) <= pixels and path.stat().st_size <= kib * 1024, path
+            assert not image.getexif() and not image.info.get("xmp"), path
+            image.verify()
+
+
+def offline(browser):
+    page = browser.new_page()
+    path = "recipes/black-sesame-panna-cotta/"
+    visit(page, path)
+    page.wait_for_function("""async () => navigator.serviceWorker.controller &&
+      (await caches.match(document.querySelector('.photo-link img').currentSrc)) !== undefined""", timeout=20000)
+    page.context.set_offline(True)
+    visit(page, "", "ja")
+    page.fill("#header-search", "バナナ")
+    expect(page.locator("#header-search-results a").first).to_be_visible()
+    visit(page, path, "ja")
+    page.locator(".lang.active .photo-link img").evaluate("img => img.decode()")
+    page.locator(".recipe-tools summary").click()
+    page.locator("#scale-more").click()
+    expect(page.locator("#tools-factor")).to_have_text("1.5×")
+    page.close()
+
+
+with TemporaryDirectory() as tmp, sync_playwright() as pw:
+    (Path(tmp) / "recipe-book").symlink_to(ROOT / "_site", target_is_directory=True)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=tmp))
+    Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_port}/recipe-book/"
+    if "--webkit" in sys.argv:
+        browser = pw.webkit.launch()
+        for width in (320, 390, 768):
+            mobile(browser, width)
+    else:
+        browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"), args=["--host-resolver-rules=MAP fonts.* ~NOTFOUND"])
+        verify_photos()
+        if "--visual-only" not in sys.argv:
+            mobile(browser, 360)
+            offline(browser)
+        visuals(browser)
+    browser.close()
+    server.shutdown()
+    assert not errors, errors
+    print("Browser checks passed")

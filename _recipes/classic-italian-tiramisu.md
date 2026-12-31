@@ -64,6 +64,40 @@ ingredients:
 yield:
   count: 8
   max_count: 10
+steps:
+  - step_id: beat-mascarpone
+    en: "Beat the cold mascarpone at medium speed for 30–60 seconds."
+    ja: "冷たいマスカルポーネを中速で30〜60秒混ぜる。"
+  - step_id: prepare-yolks
+    en: "In a separate bowl, beat the egg yolks and granulated sugar at medium-high speed for about 2 minutes, until pale and fluffy. Do not overmix."
+    ja: "別のボウルに卵黄とグラニュー糖を入れ、中高速で2分ほど混ぜる。白っぽくふわふわになったら止め、混ぜすぎないこと。"
+  - step_id: combine-yolks
+    en: "Add the egg yolk mixture to the mascarpone, then add the salt and vanilla. Mix at medium speed just until combined, then use a rubber spatula to mix from the bottom of the bowl."
+    ja: "卵黄の生地をマスカルポーネに加え、塩とバニラを入れる。中速で混ざるまで混ぜ、ボウルの底からゴムベラで混ぜる。"
+  - step_id: whip-cream
+    en: "In another bowl, whip the heavy cream until stiff peaks form. If it is underwhipped, the tiramisu will not hold its shape."
+    ja: "別のボウルで生クリームを角が立つまで泡立てる。泡立てが足りないとティラミスが形を保てないので注意する。"
+  - step_id: fold-cream
+    en: "Gently fold the whipped cream into the mascarpone mixture with a rubber spatula, taking care not to deflate it."
+    ja: "泡立てた生クリームをマスカルポーネの生地に加え、泡をつぶさないようにゴムベラで優しく混ぜる。"
+  - step_id: dip
+    en: "Quickly dip both sides of the ladyfingers into the room-temperature coffee and arrange a layer in a serving dish."
+    ja: "レディフィンガーの両面を常温のコーヒーにさっと浸し、器に並べる。"
+  - step_id: first-layer
+    en: "Spread half of the cream mixture over the ladyfingers."
+    ja: "クリームの半量を広げる。"
+  - step_id: second-layer
+    en: "Add another layer of ladyfingers quickly dipped in coffee on both sides."
+    ja: "レディフィンガーの両面をコーヒーにさっと浸し、もう一段並べる。"
+  - step_id: spread-cream
+    en: "Spread the remaining cream mixture on top."
+    ja: "残りのクリームをのせて広げる。"
+  - step_id: refrigerate
+    en: "Refrigerate overnight."
+    ja: "冷蔵庫で一晩冷やす。"
+  - step_id: dust-cocoa
+    en: "Dust with cocoa powder just before serving."
+    ja: "食べる直前にココアパウダーをかける。"
 ---
 
 <div class="lang" data-lang="en">
@@ -82,19 +116,7 @@ yield:
 
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Beat the cold mascarpone at medium speed for 30–60 seconds.</li>
-      <li>In a separate bowl, beat the egg yolks and granulated sugar at medium-high speed for about 2 minutes, until pale and fluffy. Do not overmix.</li>
-      <li>Add the egg yolk mixture to the mascarpone, then add the salt and vanilla. Mix at medium speed just until combined, then use a rubber spatula to mix from the bottom of the bowl.</li>
-      <li>In another bowl, whip the heavy cream until stiff peaks form. If it is underwhipped, the tiramisu will not hold its shape.</li>
-      <li>Gently fold the whipped cream into the mascarpone mixture with a rubber spatula, taking care not to deflate it.</li>
-      <li>Quickly dip both sides of the ladyfingers into the room-temperature coffee and arrange a layer in a serving dish.</li>
-      <li>Spread half of the cream mixture over the ladyfingers.</li>
-      <li>Add another layer of ladyfingers quickly dipped in coffee on both sides.</li>
-      <li>Spread the remaining cream mixture on top.</li>
-      <li>Refrigerate overnight.</li>
-      <li>Dust with cocoa powder just before serving.</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
   </div>
 </div>
 
@@ -114,18 +136,6 @@ yield:
 
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>冷たいマスカルポーネを中速で30〜60秒混ぜる。</li>
-      <li>別のボウルに卵黄とグラニュー糖を入れ、中高速で2分ほど混ぜる。白っぽくふわふわになったら止め、混ぜすぎないこと。</li>
-      <li>卵黄の生地をマスカルポーネに加え、塩とバニラを入れる。中速で混ざるまで混ぜ、ボウルの底からゴムベラで混ぜる。</li>
-      <li>別のボウルで生クリームを角が立つまで泡立てる。泡立てが足りないとティラミスが形を保てないので注意する。</li>
-      <li>泡立てた生クリームをマスカルポーネの生地に加え、泡をつぶさないようにゴムベラで優しく混ぜる。</li>
-      <li>レディフィンガーの両面を常温のコーヒーにさっと浸し、器に並べる。</li>
-      <li>クリームの半量を広げる。</li>
-      <li>レディフィンガーの両面をコーヒーにさっと浸し、もう一段並べる。</li>
-      <li>残りのクリームをのせて広げる。</li>
-      <li>冷蔵庫で一晩冷やす。</li>
-      <li>食べる直前にココアパウダーをかける。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
   </div>
 </div>

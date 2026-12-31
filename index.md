@@ -10,6 +10,8 @@ title: Home
     <button type="button" data-submit-recipe="new-recipe" aria-haspopup="dialog" hidden>＋ Add recipe</button>
   </div>
 
+  <div class="library" hidden></div>
+
   {% for entry in site.data.genres %}
     {% assign genre = entry[0] %}
     {% assign recipes = site.recipes | where: "genre", genre | sort: "order" %}
@@ -39,6 +41,8 @@ title: Home
   <div class="submission-actions">
     <button type="button" data-submit-recipe="new-recipe" aria-haspopup="dialog" hidden>＋ レシピを追加</button>
   </div>
+
+  <div class="library" hidden></div>
 
   {% for entry in site.data.genres %}
     {% assign genre = entry[0] %}

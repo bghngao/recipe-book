@@ -21,6 +21,22 @@ ingredients:
     name_ja: スモークリキッド
     quantity: 3.75
     unit: mL
+steps:
+  - step_id: preheat-oven
+    en: "Preheat the oven to 165°C."
+    ja: "オーブンを165℃に予熱する。"
+  - step_id: rub-pork
+    en: "Rub the pork with liquid smoke and sea salt."
+    ja: "豚肉にリキッドスモークと岩塩をすり込む。"
+  - step_id: wrap-pork
+    en: "Wrap pork in foil and seal tightly."
+    ja: "豚肉をアルミホイルで包み、しっかり密閉する。"
+  - step_id: roast
+    en: "Place foil packet in baking pan (to prevent drippings from getting on your oven) and bake for 5 hours."
+    ja: "アルミホイルで包んだ豚肉を天板にのせ、165℃のオーブンで5時間焼く。"
+  - step_id: shred
+    en: "Shred the pork and serve."
+    ja: "豚肉をほぐして盛り付ける。"
 ---
 
 <!-- ===================== -->
@@ -39,13 +55,7 @@ ingredients:
   <!-- Instructions -->
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Preheat the oven to 165°C.</li>
-      <li>Rub the pork with liquid smoke and sea salt.</li>
-      <li>Wrap pork in foil and seal tightly.</li>
-      <li>Place foil packet in baking pan (to prevent drippings from getting on your oven) and bake for 5 hours.</li>
-      <li>Shred the pork and serve.</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
   </div>
 </div>
 
@@ -65,12 +75,6 @@ ingredients:
   <!-- 作り方 -->
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>オーブンを165℃に予熱する。</li>
-      <li>豚肉にリキッドスモークと岩塩をすり込む。</li>
-      <li>豚肉をアルミホイルで包み、しっかり密閉する。</li>
-      <li>アルミホイルで包んだ豚肉を天板にのせ、165℃のオーブンで5時間焼く。</li>
-      <li>豚肉をほぐして盛り付ける。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
   </div>
 </div>

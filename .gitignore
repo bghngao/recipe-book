@@ -3,3 +3,5 @@
 /.jekyll-metadata
 /.bundle/
 /vendor/
+/node_modules/
+/test-results/

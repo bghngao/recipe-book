@@ -48,6 +48,13 @@ ingredients:
     unit: mL
 yield:
   count: 1
+steps:
+  - step_id: fry-shrimp
+    en: "Stir-fry the shrimp, garlic, and edamame."
+    ja: "えび、にんにく、枝豆を炒める。"
+  - step_id: mix-sauce
+    en: "Mix the soy sauce, potato starch, chicken stock powder, and water together. Once the shrimp changes color, add the mixture and stir until the sauce thickens."
+    ja: "しょうゆ、片栗粉、鶏がらスープの素、水を混ぜておく。えびの色が変わったら加え、とろみがつくまで混ぜる。"
 ---
 
 <div class="lang" data-lang="en">
@@ -65,10 +72,7 @@ yield:
 
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Stir-fry the shrimp, garlic, and edamame.</li>
-      <li>Mix the soy sauce, potato starch, chicken stock powder, and water together. Once the shrimp changes color, add the mixture and stir until the sauce thickens.</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
     <p>You can also serve this over rice.</p>
   </div>
 </div>
@@ -88,10 +92,7 @@ yield:
 
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>えび、にんにく、枝豆を炒める。</li>
-      <li>しょうゆ、片栗粉、鶏がらスープの素、水を混ぜておく。えびの色が変わったら加え、とろみがつくまで混ぜる。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
     <p>ごはんにかけても◎。</p>
   </div>
 </div>

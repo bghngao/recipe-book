@@ -44,6 +44,19 @@ yield:
   volume_ml: 180
   servings: 2
   max_servings: 4
+steps:
+  - step_id: combine
+    en: "In a bowl, combine the hot water and sugar. Stir until the sugar dissolves completely."
+    ja: "ボウルにお湯と砂糖を入れ、砂糖が完全に溶けるまでよく混ぜる。"
+  - step_id: add-garlic
+    en: "Add the garlic and chili, then stir in the fish sauce and lime or lemon juice."
+    ja: "にんにくと鷹の爪を加え、続けてナンプラーとライム（またはレモン）汁を加えて混ぜる。"
+  - step_id: adjust
+    en: "Taste and adjust — add more fish sauce for saltiness, sugar for sweetness, or lime juice for acidity."
+    ja: "味見をして調整する。塩気はナンプラー、甘みは砂糖、酸味はライム汁を足してお好みに合わせる。"
+  - step_id: serve
+    en: "Serve immediately as a dipping sauce, or store in a sealed jar in the refrigerator for up to 5 days."
+    ja: "すぐにつけダレとして提供する。または密閉容器に入れて冷蔵庫で5日以内保存できる。"
 ---
 
 <!-- ===================== -->
@@ -67,12 +80,7 @@ yield:
   <!-- Instructions -->
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>In a bowl, combine the hot water and sugar. Stir until the sugar dissolves completely.</li>
-      <li>Add the garlic and chili, then stir in the fish sauce and lime or lemon juice.</li>
-      <li>Taste and adjust — add more fish sauce for saltiness, sugar for sweetness, or lime juice for acidity.</li>
-      <li>Serve immediately as a dipping sauce, or store in a sealed jar in the refrigerator for up to 5 days.</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
   </div>
 </div>
 
@@ -97,11 +105,6 @@ yield:
   <!-- 作り方 -->
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>ボウルにお湯と砂糖を入れ、砂糖が完全に溶けるまでよく混ぜる。</li>
-      <li>にんにくと鷹の爪を加え、続けてナンプラーとライム（またはレモン）汁を加えて混ぜる。</li>
-      <li>味見をして調整する。塩気はナンプラー、甘みは砂糖、酸味はライム汁を足してお好みに合わせる。</li>
-      <li>すぐにつけダレとして提供する。または密閉容器に入れて冷蔵庫で5日以内保存できる。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
   </div>
 </div>

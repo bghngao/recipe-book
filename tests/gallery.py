@@ -21,7 +21,7 @@ PNG = base64.b64decode(
 
 
 def build(site):
-    for name in ["_config.yml", "index.md", "robots.txt"]:
+    for name in ["_config.yml", "index.md", "robots.txt", "manifest.webmanifest", "sw.js"]:
         shutil.copy(ROOT / name, site)
     # Exercise the real browser check without publishing the family passphrase.
     config = site / "_config.yml"
@@ -227,7 +227,7 @@ def exercise(site, browser):
             return route.fulfill(status=404)
         route.fulfill(path=path)
 
-    page = browser.new_page(viewport={"width": 320, "height": 740}, has_touch=True)
+    page = browser.new_page(service_workers="block", viewport={"width": 320, "height": 740}, has_touch=True)
     page.route("**/*", serve)
     # Simulate a supported wake lock without changing the device's power settings.
     page.add_init_script("""Object.defineProperty(navigator, 'wakeLock', {

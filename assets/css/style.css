@@ -898,3 +898,25 @@ body:has(#submission[open]) {
 #submission-status:empty {
   margin: 0;
 }
+
+.breadcrumb-inner { flex-wrap: wrap; }
+#favorite, .library button {
+  min-height: 44px;
+  font: inherit;
+  color: var(--text-primary);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+#favorite { margin-left: auto; font-weight: 600; }
+#favorite[aria-pressed=true] { color: #99365b; }
+.library { max-width: 512px; margin: 1rem auto; }
+.library details { border-bottom: 1px solid var(--accent-border); }
+.library summary, .library a {
+  padding: .75rem .5rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.library a { display: block; padding-left: 1.5rem; }
+.library button { text-decoration: underline; }

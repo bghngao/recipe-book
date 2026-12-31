@@ -17,8 +17,12 @@
     <div class="photo-stage">
       {% for photo in page.photos %}
         {% assign src = folder | append: photo.file | relative_url | escape %}
-        <a class="photo-link" href="{{ src }}" data-alt="{{ photo[alt_key] | escape }}"{% unless forloop.first %} hidden{% endunless %}>
-          {% if forloop.first %}<img src="{{ src }}" alt="{{ photo[alt_key] | escape }}" width="1200" height="900" draggable="false">{% endif %}
+        {% assign small = photo.thumb | default: photo.file %}
+        {% assign medium = photo.display | default: photo.file %}
+        {% assign preview = folder | append: medium | relative_url | escape %}
+        {% capture candidates %}{{ folder | append: small | relative_url | escape }} 360w, {{ preview }} 900w{% endcapture %}
+        <a data-preview="{{ preview }}" {% if photo.thumb %}data-candidates="{{ candidates }}"{% endif %} class="photo-link" href="{{ src }}" data-alt="{{ photo[alt_key] | escape }}"{% unless forloop.first %} hidden{% endunless %}>
+          {% if forloop.first %}<img src="{{ preview }}" {% if photo.thumb %}srcset="{{ candidates }}" sizes="(max-width: 544px) 94vw, 512px"{% endif %} decoding="async" alt="{{ photo[alt_key] | escape }}" width="1200" height="900" draggable="false">{% endif %}
         </a>
       {% endfor %}
       {% if page.photos.size > 1 %}

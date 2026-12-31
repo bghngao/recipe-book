@@ -1,0 +1,28 @@
+<ol>
+{% for step in page.steps %}
+  {% assign group = step.group | default: "main" %}
+  {% if group == include.group %}
+    <li data-step="{{ step.step_id | escape }}">
+      {%- assign parts = step[include.lang] | split: "[[" -%}
+      {%- for part in parts -%}
+        {%- if forloop.first -%}
+          {{- part | escape -}}
+        {%- else -%}
+          {%- assign pieces = part | split: "]]" -%}
+          {%- assign ref = pieces[0] | split: "." -%}
+          {%- if ref[0] == "page" -%}
+            {%- assign key = ref[1] -%}{%- assign source = page[key] -%}
+            {%- if ref[2] -%}{%- assign subkey = ref[2] -%}{%- assign source = source[subkey] -%}{%- endif -%}
+            {%- include quantity.html value=source -%}
+          {%- else -%}
+            {%- assign ingredient = ref[0] -%}
+            {%- assign field = ref[1] -%}
+            {%- include quantity.html id=ingredient field=field -%}
+          {%- endif -%}
+          {{- pieces[1] | escape -}}
+        {%- endif -%}
+      {%- endfor -%}
+    </li>
+  {% endif %}
+{% endfor %}
+</ol>

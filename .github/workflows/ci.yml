@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      # The suite uses only Node built-ins; there are no npm dependencies.
+      # Unit tests only use Node built-ins.
       - run: npm test
 
   jekyll-build:
@@ -47,10 +47,46 @@ jobs:
         run: bundle exec ruby tests/verify-site.rb
       - name: Verify recipe pages and assets
         run: bundle exec ruby scripts/verify-site.rb
-      - name: Test recipe gallery and cooking controls in Chromium
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - run: JEKYLL_ENV=production bundle exec jekyll build
+      - name: Install browser and test dependencies
         run: |
           python3 -m venv "$RUNNER_TEMP/gallery"
           source "$RUNNER_TEMP/gallery/bin/activate"
-          python -m pip install playwright==1.55.0
-          python -m playwright install --with-deps chromium --only-shell
+          python -m pip install playwright==1.55.0 pillow==11.3.0
+          python -m playwright install --with-deps ${{ matrix.engine }}
+          sudo apt-get install -y fonts-noto-cjk fonts-dejavu-core
+          echo "$RUNNER_TEMP/gallery/bin" >> "$GITHUB_PATH"
+      - name: Mobile WebKit
+        if: matrix.engine == 'webkit'
+        run: python tests/browser.py --webkit
+      - name: Chromium, accessibility, offline and visual regressions
+        if: matrix.engine == 'chromium'
+        run: |
+          python tests/browser.py
           python tests/gallery.py
+      - uses: actions/upload-artifact@v4
+        if: failure() && matrix.engine == 'chromium'
+        with:
+          name: visual-differences
+          path: test-results/
+          if-no-files-found: ignore

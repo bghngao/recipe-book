@@ -46,6 +46,13 @@ ingredients:
     quantity: 1
     amount_en: '{qty} tsp'
     amount_ja: 小さじ{qty}
+steps:
+  - step_id: chop-onion
+    en: "Finely chop the green onion or leek."
+    ja: "長ねぎまたはリーキを細かく刻む。"
+  - step_id: combine
+    en: "Combine all ingredients in a bowl and mix well."
+    ja: "すべての材料をボウルに入れ、よく混ぜ合わせる。"
 ---
 
 <!-- ===================== -->
@@ -65,10 +72,7 @@ ingredients:
   <!-- Instructions -->
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Finely chop the green onion or leek.</li>
-      <li>Combine all ingredients in a bowl and mix well.</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
   </div>
 </div>
 
@@ -89,9 +93,6 @@ ingredients:
   <!-- 作り方 -->
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>長ねぎまたはリーキを細かく刻む。</li>
-      <li>すべての材料をボウルに入れ、よく混ぜ合わせる。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
   </div>
 </div>

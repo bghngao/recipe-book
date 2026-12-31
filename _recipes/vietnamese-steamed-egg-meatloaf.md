@@ -87,6 +87,37 @@ ingredients:
     amount_ja: 適量
 aliases_en:
   - Ground chicken
+steps:
+  - step_id: rehydrate-mushrooms
+    en: "Rehydrate the dried mushrooms and mung bean noodle."
+    ja: "乾燥きのこと緑豆春雨を水で戻す。"
+  - step_id: slice-mushrooms
+    en: "Thinly slice the woodear mushroom, and mince the shiitake mushroom."
+    ja: "きくらげは細切りにし、干ししいたけはみじん切りにする。"
+  - step_id: coat-dish
+    en: "Coat a steaming dish with cooking oil."
+    ja: "蒸し皿に油を薄く塗る。"
+  - step_id: dish-depth
+    en: "Note: Shallower dishes will cook faster."
+    ja: "メモ：浅い皿を使うと火が通りやすい。"
+  - step_id: mix
+    en: "Mix together all ingredients except the egg yolks in a large bowl."
+    ja: "卵黄以外の材料を大きなボウルでよく混ぜる。"
+  - step_id: fill-dish
+    en: "Pour the mixture into the steaming dish."
+    ja: "混ぜた具材を蒸し皿に流し入れる。"
+  - step_id: steam
+    en: "Steam on high heat for 20 minutes."
+    ja: "強火で20分蒸す。"
+  - step_id: brush-top
+    en: "Brush the top with egg yolk and steam for another 5 minutes, or until the yolk is set."
+    ja: "表面に卵黄を塗り、卵黄が固まるまでさらに5分蒸す。"
+  - step_id: turn-off-heat
+    en: "Turn off the heat and allow to cool in the steamer for about 10 minutes."
+    ja: "火を止め、蒸し器の中で約10分冷ます。"
+  - step_id: serve
+    en: "Serve."
+    ja: "盛り付けて食べる。"
 ---
 
 <!-- ===================== -->
@@ -106,18 +137,7 @@ aliases_en:
   <!-- Instructions -->
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Rehydrate the dried mushrooms and mung bean noodle.</li>
-      <li>Thinly slice the woodear mushroom, and mince the shiitake mushroom.</li>
-      <li>Coat a steaming dish with cooking oil.</li>
-      <li>Note: Shallower dishes will cook faster.</li>
-      <li>Mix together all ingredients except the egg yolks in a large bowl.</li>
-      <li>Pour the mixture into the steaming dish.</li>
-      <li>Steam on high heat for 20 minutes.</li>
-      <li>Brush the top with egg yolk and steam for another 5 minutes, or until the yolk is set.</li>
-      <li>Turn off the heat and allow to cool in the steamer for about 10 minutes.</li>
-      <li>Serve.</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
   </div>
 </div>
 
@@ -138,17 +158,6 @@ aliases_en:
   <!-- 作り方 -->
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>乾燥きのこと緑豆春雨を水で戻す。</li>
-      <li>きくらげは細切りにし、干ししいたけはみじん切りにする。</li>
-      <li>蒸し皿に油を薄く塗る。</li>
-      <li>メモ：浅い皿を使うと火が通りやすい。</li>
-      <li>卵黄以外の材料を大きなボウルでよく混ぜる。</li>
-      <li>混ぜた具材を蒸し皿に流し入れる。</li>
-      <li>強火で20分蒸す。</li>
-      <li>表面に卵黄を塗り、卵黄が固まるまでさらに5分蒸す。</li>
-      <li>火を止め、蒸し器の中で約10分冷ます。</li>
-      <li>盛り付けて食べる。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
   </div>
 </div>

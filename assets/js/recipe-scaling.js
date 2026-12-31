@@ -40,9 +40,7 @@
     if (!controls) return;
     const quantities = Array.from(document.querySelectorAll("main [data-qty]"));
     if (!quantities.length) return;
-    const key = "recipeScale:" + window.location.pathname;
-    const day = 24 * 60 * 60 * 1000;
-    const japanese = () => document.documentElement.lang === "ja";
+    const japanese = () => RecipeBook.lang() === "ja";
     const input = controls.querySelector("#scale-value");
     const less = controls.querySelector("#scale-less");
     const more = controls.querySelector("#scale-more");
@@ -55,14 +53,12 @@
       hint.textContent = japanese() ? "0.5倍から0.5倍刻みで指定" : "Use 0.5× increments, starting at 0.5×.";
       controls.querySelector("legend").textContent = japanese() ? "分量" : "Recipe quantity";
     };
-    let factor = 1;
-    try {
-      const saved = JSON.parse(localStorage.getItem(key));
-      const age = Date.now() - saved?.updatedAt;
-      if (age >= 0 && age < day && validFactor(saved.factor)) factor = saved.factor;
-    } catch {
-      // Storage is optional. Scaling still works in private browsing.
-    }
+    const session = RecipeBook.session("recipeScale", () => {
+      factor = 1;
+      render();
+    });
+    const saved = session.load();
+    let factor = validFactor(saved?.factor) ? saved.factor : 1;
 
     function render() {
       const values = quantities.map(node => scaleQuantity(node.dataset.qty, factor));
@@ -104,11 +100,7 @@
       }
       factor = next;
       render();
-      try {
-        localStorage.setItem(key, JSON.stringify({ factor, updatedAt: Date.now() }));
-      } catch {
-        // The current page retains the selection.
-      }
+      session.save({ factor });
     }
 
     controls.addEventListener("change", event => apply(Number(event.target.value)));

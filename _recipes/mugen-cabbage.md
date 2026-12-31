@@ -46,6 +46,19 @@ ingredients:
     amount_ja: 少々
 yield:
   count: 2
+steps:
+  - step_id: shred-cabbage
+    en: "Finely shred the cabbage."
+    ja: "キャベツを千切りにする。"
+  - step_id: combine
+    en: "Put all ingredients except the pepper in a microwave-safe bowl and mix."
+    ja: "耐熱ボウルにこしょう以外の材料をすべて入れ、混ぜる。"
+  - step_id: cover
+    en: "Cover loosely with plastic wrap and microwave at 600W for 2 minutes."
+    ja: "ふんわりとラップをして、600Wの電子レンジで2分加熱する。"
+  - step_id: season
+    en: "Stir, sprinkle with pepper, and serve."
+    ja: "混ぜて、こしょうをふって完成。"
 ---
 
 <div class="lang" data-lang="en">
@@ -63,12 +76,7 @@ yield:
 
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Finely shred the cabbage.</li>
-      <li>Put all ingredients except the pepper in a microwave-safe bowl and mix.</li>
-      <li>Cover loosely with plastic wrap and microwave at 600W for 2 minutes.</li>
-      <li>Stir, sprinkle with pepper, and serve.</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
   </div>
 </div>
 
@@ -87,11 +95,6 @@ yield:
 
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>キャベツを千切りにする。</li>
-      <li>耐熱ボウルにこしょう以外の材料をすべて入れ、混ぜる。</li>
-      <li>ふんわりとラップをして、600Wの電子レンジで2分加熱する。</li>
-      <li>混ぜて、こしょうをふって完成。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
   </div>
 </div>

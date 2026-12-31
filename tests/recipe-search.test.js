@@ -1,3 +1,4 @@
+const core = require("node:fs").readFileSync(require.resolve("../assets/js/recipe-core"), "utf8") + "\n";
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -57,7 +58,7 @@ class FakeElement {
   }
 }
 
-function loadSearch(language) {
+async function loadSearch(language) {
   const data = new FakeElement();
   const input = new FakeElement();
   const results = new FakeElement();
@@ -109,33 +110,35 @@ function loadSearch(language) {
   input.ownerDocument = document;
   results.ownerDocument = document;
 
-  vm.runInNewContext(script, { console, document });
+  const fetch = async () => ({ ok: true, json: () => JSON.parse(data.textContent) });
+  vm.runInNewContext(core + script, { console, document, fetch });
   domReadyListeners[0]();
 
   input.value = language === "ja" ? "アイスティー" : "Ice Tea";
   input.listeners.get("input")({ target: input });
 
+  await new Promise(resolve => setImmediate(resolve));
   const link = results.children[0].children[0];
   const genre = link.children[1];
   return { document, genre, input, results };
 }
 
-test("shows the English label for drink search results", () => {
-  const { genre, results } = loadSearch("en");
+test("shows the English label for drink search results", async () => {
+  const { genre, results } = await loadSearch("en");
 
   assert.equal(results.hidden, false);
   assert.equal(genre.textContent, "Drinks");
 });
 
-test("shows the Japanese label for drink search results", () => {
-  const { genre, results } = loadSearch("ja");
+test("shows the Japanese label for drink search results", async () => {
+  const { genre, results } = await loadSearch("ja");
 
   assert.equal(results.hidden, false);
   assert.equal(genre.textContent, "ドリンク");
 });
 
-test("continues keyboard navigation after focus moves into search results", () => {
-  const { document, input, results } = loadSearch("en");
+test("continues keyboard navigation after focus moves into search results", async () => {
+  const { document, input, results } = await loadSearch("en");
   const links = results.querySelectorAll("a");
   const keyEvent = key => ({ key, preventDefault() {} });
 

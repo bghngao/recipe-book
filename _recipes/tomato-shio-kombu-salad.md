@@ -27,6 +27,7 @@ ingredients:
     amount_ja: 大さじ{qty}
 yield:
   count: 2
+steps: []
 ---
 
 <div class="lang" data-lang="en">

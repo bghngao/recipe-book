@@ -5,19 +5,14 @@
    ============================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const dataEl = document.getElementById("recipe-data");
   const searchInput = document.getElementById("header-search");
   const searchResults = document.getElementById("header-search-results");
 
-  if (!dataEl || !searchInput || !searchResults) return;
+  if (!searchInput || !searchResults) return;
 
-  let recipes = [];
-  try {
-    recipes = JSON.parse(dataEl.textContent);
-  } catch (e) {
-    console.warn("recipe-search: could not parse recipe data", e);
-    return;
-  }
+  let recipes;
+  let loading = false;
+  let pending = false;
 
   let currentLang = document.documentElement.lang || "en";
 
@@ -81,6 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const hideResults = () => {
+    pending = false;
     searchResults.hidden = true;
     searchInput.setAttribute("aria-expanded", "false");
   };
@@ -91,6 +87,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (matches.length === 0) {
       const li = document.createElement("li");
       li.className = "header-search-no-results";
+      li.setAttribute("role", "option");
+      li.setAttribute("aria-disabled", "true");
       li.textContent = currentLang === "ja"
         ? "レシピまたは材料が見つかりませんでした"
         : "No recipes or ingredients found";
@@ -100,7 +98,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const li = document.createElement("li");
         const a = document.createElement("a");
         a.href = recipe.url;
+        li.setAttribute("role", "presentation");
         a.setAttribute("role", "option");
+        a.setAttribute("aria-selected", "false");
 
         const left = document.createElement("span");
         left.className = "search-result-main";
@@ -151,7 +151,21 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    showResults(recipeMatches(q));
+    if (recipes) return showResults(recipeMatches(q));
+    pending = true;
+    if (loading) return;
+    loading = true;
+    RecipeBook.catalog().then(data => {
+      loading = false;
+      recipes = data;
+      if (pending) runSearch(searchInput.value);
+    }).catch(() => {
+      loading = false;
+      if (!pending) return;
+      showResults([]);
+      searchResults.firstElementChild.textContent = currentLang === "ja"
+        ? "検索を利用できません。再試行してください。" : "Search unavailable. Try again.";
+    });
   };
 
   searchInput.addEventListener("input", e => runSearch(e.target.value));

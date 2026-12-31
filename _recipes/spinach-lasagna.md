@@ -77,6 +77,28 @@ ingredients:
     unit: ' g'
 yield:
   count: 8
+steps:
+  - step_id: preheat-oven
+    en: "Preheat the oven to 175°C. Have aluminum foil ready to cover the baking dish."
+    ja: "オーブンを175℃に予熱する。焼き型を覆うアルミホイルを用意する。"
+  - step_id: soak-noodles
+    en: "Soak the lasagna noodles in hot water for 15 minutes. Rinse with cold water and drain."
+    ja: "ラザニアシートを15分ほど熱湯につけ、冷水で洗って水気を切る。"
+  - step_id: heat-oil
+    en: "Heat the olive oil in a frying pan. Finely chop the onion and garlic and sauté for 5 minutes. Add the pasta sauce and Italian seasoning and simmer for 5–10 minutes, until slightly thickened."
+    ja: "フライパンにオリーブオイルを熱し、みじん切りにした玉ねぎとにんにくを5分ほど炒める。パスタソースとイタリアンシーズニングを加え、少し煮詰まるまで5〜10分煮る。"
+  - step_id: thaw-spinach
+    en: "Thaw the spinach and squeeze out the excess water. Mix with the ricotta, mozzarella, Parmesan, egg, and salt."
+    ja: "ほうれん草を解凍して水気をしぼり、リコッタ、モッツァレラ、パルメザン、卵、塩と混ぜる。"
+  - step_id: spread
+    en: "Spread one-quarter of the sauce in the baking dish."
+    ja: "焼き型にソースの¼量を入れる。"
+  - step_id: arrange-sheets
+    en: "Arrange 3 lasagna sheets over the sauce. Spread a layer of the cheese mixture on top, then add another layer of sauce. Repeat with the remaining noodles, cheese mixture, and sauce."
+    ja: "ラザニアシートを3枚置き、その上にチーズの混合物、さらにソースを重ねる。残りのラザニアシート、チーズの混合物、ソースも同様に重ねる。"
+  - step_id: bake
+    en: "Cover with foil and bake for 45 minutes. Remove the foil and bake for another 15–20 minutes, until the cheese and pasta are tender."
+    ja: "アルミホイルで覆い、45分焼く。ホイルを外し、チーズとパスタがやわらかくなるまで、さらに15〜20分焼く。"
 ---
 
 <div class="lang" data-lang="en">
@@ -95,15 +117,7 @@ yield:
 
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Preheat the oven to 175°C. Have aluminum foil ready to cover the baking dish.</li>
-      <li>Soak the lasagna noodles in hot water for 15 minutes. Rinse with cold water and drain.</li>
-      <li>Heat the olive oil in a frying pan. Finely chop the onion and garlic and sauté for 5 minutes. Add the pasta sauce and Italian seasoning and simmer for 5–10 minutes, until slightly thickened.</li>
-      <li>Thaw the spinach and squeeze out the excess water. Mix with the ricotta, mozzarella, Parmesan, egg, and salt.</li>
-      <li>Spread one-quarter of the sauce in the baking dish.</li>
-      <li>Arrange 3 lasagna sheets over the sauce. Spread a layer of the cheese mixture on top, then add another layer of sauce. Repeat with the remaining noodles, cheese mixture, and sauce.</li>
-      <li>Cover with foil and bake for 45 minutes. Remove the foil and bake for another 15–20 minutes, until the cheese and pasta are tender.</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
   </div>
 </div>
 
@@ -123,14 +137,6 @@ yield:
 
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>オーブンを175℃に予熱する。焼き型を覆うアルミホイルを用意する。</li>
-      <li>ラザニアシートを15分ほど熱湯につけ、冷水で洗って水気を切る。</li>
-      <li>フライパンにオリーブオイルを熱し、みじん切りにした玉ねぎとにんにくを5分ほど炒める。パスタソースとイタリアンシーズニングを加え、少し煮詰まるまで5〜10分煮る。</li>
-      <li>ほうれん草を解凍して水気をしぼり、リコッタ、モッツァレラ、パルメザン、卵、塩と混ぜる。</li>
-      <li>焼き型にソースの¼量を入れる。</li>
-      <li>ラザニアシートを3枚置き、その上にチーズの混合物、さらにソースを重ねる。残りのラザニアシート、チーズの混合物、ソースも同様に重ねる。</li>
-      <li>アルミホイルで覆い、45分焼く。ホイルを外し、チーズとパスタがやわらかくなるまで、さらに15〜20分焼く。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
   </div>
 </div>

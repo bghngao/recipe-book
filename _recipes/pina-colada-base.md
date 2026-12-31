@@ -28,6 +28,13 @@ ingredients:
     extra: 480
     amount_en: '{qty}–{extra}mL'
     amount_ja: '{qty}〜{extra}mL'
+steps:
+  - step_id: blend
+    en: "In a blender, blend until smooth."
+    ja: "ブレンダーに入れ、なめらかになるまでブレンドする。"
+  - step_id: garnish
+    en: "Garnish with pineapple slice and cherry."
+    ja: "パイナップルスライスとチェリーを飾る。"
 ---
 
 <!-- ===================== -->
@@ -46,10 +53,7 @@ ingredients:
   <!-- Instructions -->
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>In a blender, blend until smooth.</li>
-      <li>Garnish with pineapple slice and cherry.</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
   </div>
 </div>
 
@@ -69,9 +73,6 @@ ingredients:
   <!-- 作り方 -->
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>ブレンダーに入れ、なめらかになるまでブレンドする。</li>
-      <li>パイナップルスライスとチェリーを飾る。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
   </div>
 </div>

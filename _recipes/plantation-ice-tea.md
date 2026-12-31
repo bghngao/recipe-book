@@ -21,6 +21,16 @@ ingredients:
     name_ja: シンプルシロップ
     quantity: 60
     unit: mL
+steps:
+  - step_id: combine
+    en: "Combine black tea, pineapple juice, and simple syrup."
+    ja: "紅茶、パイナップルジュース、シンプルシロップを混ぜ合わせる。"
+  - step_id: stir
+    en: "Stir well."
+    ja: "よくかき混ぜる。"
+  - step_id: chill
+    en: "Chill until cold and serve over ice."
+    ja: "冷蔵庫で冷やし、氷を入れて提供する。"
 ---
 
 <!-- ===================== -->
@@ -39,11 +49,7 @@ ingredients:
   <!-- Instructions -->
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Combine black tea, pineapple juice, and simple syrup.</li>
-      <li>Stir well.</li>
-      <li>Chill until cold and serve over ice.</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
   </div>
 </div>
 
@@ -63,10 +69,6 @@ ingredients:
   <!-- 作り方 -->
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>紅茶、パイナップルジュース、シンプルシロップを混ぜ合わせる。</li>
-      <li>よくかき混ぜる。</li>
-      <li>冷蔵庫で冷やし、氷を入れて提供する。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
   </div>
 </div>

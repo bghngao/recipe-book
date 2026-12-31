@@ -49,6 +49,22 @@ ingredients:
     quantity: 1
     amount_en: '{qty} medium'
     amount_ja: '{qty}個（中）'
+steps:
+  - step_id: grill
+    en: "Grill pineapple, pepper, and jalapeño. Remove from grill."
+    ja: "パイナップル、パプリカ、ハラペーニョをグリルで焼き、取り出す。"
+  - step_id: chop-pineapple
+    en: "Chop pineapple into medium pieces and place in a medium bowl."
+    ja: "パイナップルを5mmくらいの大きさに切り、ボウルに入れる。"
+  - step_id: remove-skins
+    en: "Remove skin and seeds from the pepper. Chop pepper medium, jalapeño finely, and add to bowl."
+    ja: "パプリカの皮と種を取り除き、3mmくらいに刻む。ハラペーニョは細かく刻み、ボウルに加える。"
+  - step_id: add-onion
+    en: "Add onion, cilantro, and lime juice. Mix well."
+    ja: "玉ねぎ、パクチー、ライム果汁を加え、よく混ぜる。"
+  - step_id: season
+    en: "Season with salt to taste."
+    ja: "塩で味を調える。"
 ---
 
 <!-- ===================== -->
@@ -67,13 +83,7 @@ ingredients:
   <!-- Instructions -->
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Grill pineapple, pepper, and jalapeño. Remove from grill.</li>
-      <li>Chop pineapple into medium pieces and place in a medium bowl.</li>
-      <li>Remove skin and seeds from the pepper. Chop pepper medium, jalapeño finely, and add to bowl.</li>
-      <li>Add onion, cilantro, and lime juice. Mix well.</li>
-      <li>Season with salt to taste.</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
   </div>
 </div>
 
@@ -93,12 +103,6 @@ ingredients:
   <!-- 作り方 -->
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>パイナップル、パプリカ、ハラペーニョをグリルで焼き、取り出す。</li>
-      <li>パイナップルを5mmくらいの大きさに切り、ボウルに入れる。</li>
-      <li>パプリカの皮と種を取り除き、3mmくらいに刻む。ハラペーニョは細かく刻み、ボウルに加える。</li>
-      <li>玉ねぎ、パクチー、ライム果汁を加え、よく混ぜる。</li>
-      <li>塩で味を調える。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
   </div>
 </div>

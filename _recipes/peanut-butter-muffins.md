@@ -55,6 +55,19 @@ ingredients:
 yield:
   count: 6
   max_count: 8
+steps:
+  - step_id: preheat-oven
+    en: "Preheat the oven to 180°C and prepare [[page.yield.count]]–[[page.yield.max_count]] muffin cups."
+    ja: "オーブンを180℃に予熱し、マフィン型を[[page.yield.count]]〜[[page.yield.max_count]]個用意する。"
+  - step_id: mix-wet
+    en: "Mix the peanut butter, egg, milk, vanilla, and sugar together."
+    ja: "ピーナッツバター、卵、牛乳、バニラ、砂糖を混ぜ合わせる。"
+  - step_id: mix-dry
+    en: "Combine the flour, baking powder, and salt, then mix into the wet ingredients just until combined."
+    ja: "小麦粉、ベーキングパウダー、塩を合わせ、液体の材料に加えて粉気がなくなるまで混ぜる。"
+  - step_id: bake
+    en: "Divide the batter among the muffin cups. Bake at 180°C for 20–30 minutes."
+    ja: "生地を型に分け入れ、180℃で20〜30分焼く。"
 ---
 
 <div class="lang" data-lang="en">
@@ -73,12 +86,7 @@ yield:
 
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Preheat the oven to 180°C and prepare {% include quantity.html value=page.yield.count %}–{% include quantity.html value=page.yield.max_count %} muffin cups.</li>
-      <li>Mix the peanut butter, egg, milk, vanilla, and sugar together.</li>
-      <li>Combine the flour, baking powder, and salt, then mix into the wet ingredients just until combined.</li>
-      <li>Divide the batter among the muffin cups. Bake at 180°C for 20–30 minutes.</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
   </div>
 
   <div class="container">
@@ -106,12 +114,7 @@ yield:
 
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>オーブンを180℃に予熱し、マフィン型を{% include quantity.html value=page.yield.count %}〜{% include quantity.html value=page.yield.max_count %}個用意する。</li>
-      <li>ピーナッツバター、卵、牛乳、バニラ、砂糖を混ぜ合わせる。</li>
-      <li>小麦粉、ベーキングパウダー、塩を合わせ、液体の材料に加えて粉気がなくなるまで混ぜる。</li>
-      <li>生地を型に分け入れ、180℃で20〜30分焼く。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
   </div>
 
   <div class="container">

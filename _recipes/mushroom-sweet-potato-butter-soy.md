@@ -71,6 +71,16 @@ ingredients:
     amount_ja: 大さじ{qty}
 yield:
   count: 2
+steps:
+  - step_id: wash-potato
+    en: "Wash the sweet potato well and cut into irregular chunks (rangiri). Soak in water to remove the astringency, then place in a microwave-safe container with [[water.quantity]] tbsp water. Cover loosely with plastic wrap and microwave at 600W for 3 minutes."
+    ja: "さつま芋はよく洗い、乱切りにして水にさらしてアクを抜く。耐熱容器に水大さじ[[water.quantity]]と一緒に入れ、ラップをふんわりかけて600Wの電子レンジで3分加熱する。"
+  - step_id: trim-mushrooms
+    en: "Trim the base from the shimeji mushrooms and separate into small clusters. Separate the maitake mushrooms into pieces as well."
+    ja: "しめじは石づきを取り、小房に分ける。舞茸も分ける。"
+  - step_id: fry
+    en: "Heat the vegetable oil in a frying pan over medium heat. Add the shimeji and maitake mushrooms, sprinkle with the salt, and cook, allowing them to brown. Once the mushrooms soften, add the sweet potato, mirin, sake, soy sauce, and butter, then briefly stir-fry everything together."
+    ja: "フライパンにサラダ油をひき、中火で熱する。しめじ、舞茸を入れて塩をふり、焼き付けるようにして火を通す。しんなりしてきたら、さつま芋、みりん、酒、しょうゆ、バターを加え、さっと炒め合わせる。"
 ---
 
 <div class="lang" data-lang="en">
@@ -88,11 +98,7 @@ yield:
 
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Wash the sweet potato well and cut into irregular chunks (rangiri). Soak in water to remove the astringency, then place in a microwave-safe container with {% include quantity.html id="water" field="quantity" %} tbsp water. Cover loosely with plastic wrap and microwave at 600W for 3 minutes.</li>
-      <li>Trim the base from the shimeji mushrooms and separate into small clusters. Separate the maitake mushrooms into pieces as well.</li>
-      <li>Heat the vegetable oil in a frying pan over medium heat. Add the shimeji and maitake mushrooms, sprinkle with the salt, and cook, allowing them to brown. Once the mushrooms soften, add the sweet potato, mirin, sake, soy sauce, and butter, then briefly stir-fry everything together.</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
   </div>
 </div>
 
@@ -111,10 +117,6 @@ yield:
 
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>さつま芋はよく洗い、乱切りにして水にさらしてアクを抜く。耐熱容器に水大さじ{% include quantity.html id="water" field="quantity" %}と一緒に入れ、ラップをふんわりかけて600Wの電子レンジで3分加熱する。</li>
-      <li>しめじは石づきを取り、小房に分ける。舞茸も分ける。</li>
-      <li>フライパンにサラダ油をひき、中火で熱する。しめじ、舞茸を入れて塩をふり、焼き付けるようにして火を通す。しんなりしてきたら、さつま芋、みりん、酒、しょうゆ、バターを加え、さっと炒め合わせる。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
   </div>
 </div>

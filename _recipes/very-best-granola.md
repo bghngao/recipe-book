@@ -63,6 +63,19 @@ ingredients:
     amount_ja: 適量
 yield:
   count: 16
+steps:
+  - step_id: preheat-oven
+    en: "Preheat the oven to 170°C."
+    ja: "オーブンを170℃に予熱する。"
+  - step_id: mix
+    en: "In a bowl, mix the oats, nuts and/or seeds, salt, and cinnamon. Add the oil, maple syrup or honey, and vanilla extract, then mix well."
+    ja: "ボウルにオーツ、ナッツ・種子、塩、シナモンを入れる。オイル、メープルシロップまたははちみつ、バニラエクストラクトを加え、よく混ぜる。"
+  - step_id: bake
+    en: "Spread the mixture on a baking sheet and bake for 21–24 minutes."
+    ja: "天板に広げ、170℃のオーブンで21〜24分焼く。"
+  - step_id: cool
+    en: "Let cool for at least 45 minutes. Add any optional dried fruit, chocolate chips, or coconut flakes as desired."
+    ja: "45分以上冷ます。お好みでドライフルーツ、チョコチップ、ココナッツフレークを加える。"
 ---
 
 <div class="lang" data-lang="en">
@@ -81,12 +94,7 @@ yield:
 
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Preheat the oven to 170°C.</li>
-      <li>In a bowl, mix the oats, nuts and/or seeds, salt, and cinnamon. Add the oil, maple syrup or honey, and vanilla extract, then mix well.</li>
-      <li>Spread the mixture on a baking sheet and bake for 21–24 minutes.</li>
-      <li>Let cool for at least 45 minutes. Add any optional dried fruit, chocolate chips, or coconut flakes as desired.</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
   </div>
 
   <div class="container">
@@ -111,12 +119,7 @@ yield:
 
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>オーブンを170℃に予熱する。</li>
-      <li>ボウルにオーツ、ナッツ・種子、塩、シナモンを入れる。オイル、メープルシロップまたははちみつ、バニラエクストラクトを加え、よく混ぜる。</li>
-      <li>天板に広げ、170℃のオーブンで21〜24分焼く。</li>
-      <li>45分以上冷ます。お好みでドライフルーツ、チョコチップ、ココナッツフレークを加える。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
   </div>
 
   <div class="container">
