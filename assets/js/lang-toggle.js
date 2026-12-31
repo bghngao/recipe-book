@@ -8,20 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* =========================================================
      Configuration
      ========================================================= */
-  const GENRE_LABELS = {
-    en: {
-      starters: "Starters", soup: "Soup", main: "Main Dishes",
-      dessert: "Desserts",
-      sauce: "Sauces",
-      drink: "Drinks"
-    },
-    ja: {
-      starters: "前菜", soup: "スープ", main: "メイン料理",
-      dessert: "デザート",
-      sauce: "ソース",
-      drink: "ドリンク"
-    }
-  };
+  const genres = JSON.parse(document.body.dataset.genres || "{}");
 
   const UI_LABELS = {
     en: {
@@ -131,8 +118,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (navEl) navEl.setAttribute("aria-label", UI_LABELS[lang].breadcrumb);
 
     const pageGenre = document.body.dataset.genre;
-    if (genreEl && pageGenre && GENRE_LABELS[lang]?.[pageGenre]) {
-      genreEl.textContent = GENRE_LABELS[lang][pageGenre];
+    if (genreEl && pageGenre && genres[pageGenre]?.[lang]) {
+      genreEl.textContent = genres[pageGenre][lang];
       const categoryUrl = new URL(genreEl.getAttribute("href"), window.location.href);
       categoryUrl.searchParams.set("lang", lang);
       genreEl.setAttribute("href", categoryUrl.toString());

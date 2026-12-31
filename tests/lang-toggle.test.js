@@ -124,7 +124,7 @@ function loadToggle({
   if (savedLanguage !== null) storage.set("preferredLanguage", savedLanguage);
 
   const document = {
-    body: { dataset: { genre } },
+    body: { dataset: { genre, genres: JSON.stringify(require("../_data/genres.json")) } },
     documentElement: { lang: "en" },
     title: "",
     addEventListener(type, listener) {

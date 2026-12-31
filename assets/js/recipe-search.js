@@ -26,13 +26,8 @@ document.addEventListener("DOMContentLoaded", () => {
       ? (recipe.title_ja || recipe.title_en || recipe.title)
       : (recipe.title_en || recipe.title_ja || recipe.title);
 
-  const genreLabel = (genre, lang) => {
-    const labels = {
-      en: { starters: "Starters", soup: "Soup", main: "Main Dishes", dessert: "Desserts", sauce: "Sauces", drink: "Drinks" },
-      ja: { starters: "前菜", soup: "スープ", main: "メイン料理", dessert: "デザート", sauce: "ソース", drink: "ドリンク" }
-    };
-    return labels[lang]?.[genre] || genre || "";
-  };
+  const genres = JSON.parse(document.body.dataset.genres || "{}");
+  const genreLabel = (genre, lang) => genres[genre]?.[lang] || genre || "";
 
   const normalise = value =>
     String(value || "")

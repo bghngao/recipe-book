@@ -212,7 +212,7 @@ recipes.each do |recipe|
   end
 end
 
-assets = %w[assets/css/style.css assets/js/lang-toggle.js assets/js/recipe-search.js assets/js/recipe-tools.js assets/js/recipe-scaling.js assets/js/recipe-photos.js assets/images/temp.png robots.txt]
+assets = %w[assets/css/style.css assets/js/lang-toggle.js assets/js/recipe-search.js assets/js/recipe-tools.js assets/js/recipe-scaling.js assets/js/recipe-photos.js assets/js/recipe-submission.js assets/images/temp.png robots.txt]
 assets.each do |asset|
   output = File.join(site.dest, asset)
   read_output.call(output)

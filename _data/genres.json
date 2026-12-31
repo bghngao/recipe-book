@@ -1,0 +1,8 @@
+{
+  "starters": { "icon": "🥬", "en": "Starters", "ja": "前菜" },
+  "soup": { "icon": "🍲", "en": "Soup", "ja": "スープ" },
+  "main": { "icon": "🍝", "en": "Main Dishes", "ja": "メイン料理" },
+  "dessert": { "icon": "🍰", "en": "Desserts", "ja": "デザート" },
+  "sauce": { "icon": "🥣", "en": "Sauces", "ja": "ソース" },
+  "drink": { "icon": "🍹", "en": "Drinks", "ja": "ドリンク" }
+}

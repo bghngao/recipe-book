@@ -11,6 +11,22 @@ A bilingual static recipe blog built with Jekyll Markdown collections and ready 
 - Open **Recipe tools** above the ingredients to adjust quantities, keep the screen awake or reset the checklist. The collapsed row shows the current multiplier and a sun when the wake option is selected.
 - Type a multiplier or use − and + to adjust quantities in 0.5× steps starting at 0.5×. Press Enter or leave the field to apply a typed value. Quick presets offer ½×, 1×, 2× and 3×. The selection is remembered per recipe for 24 hours. Changing it preserves checklist progress after confirmation.
 
+## Submit from a phone
+
+Choose **Add recipe** on the homepage, select a category, and paste the ingredients and steps in English or Japanese. Existing recipes have **Add photos**, **Suggest an edit** and **Report a correction** below the instructions. Choose **Review draft**, then **Open GitHub**. Sign in if prompted, check the issue description, attach photos and submit on GitHub. Photos do not upload through the recipe website.
+
+Issues are public immediately upon submission. Anyone with a photo link may be able to access the file as soon as it uploads. Use photos you can share and remove private information and location metadata first. Short drafts travel in a GitHub URL and can appear in browser history. Long drafts use a copy-and-paste step. Replace the issue description with the full copied draft before submitting. If clipboard access is blocked, select and copy the displayed text manually. If the new tab fails to open or the text is missing after sign-in, the review screen retains the full draft and a retry link.
+
+Drafts are saved separately for each recipe and action in the current tab’s session storage. Reopen the same form in that tab to resume after a reload. If storage is blocked or full, keep the page open and copy the draft before leaving. Use **Back to editing** and **Clear draft** after submission to remove the local copy. The website cannot detect when you submit on GitHub.
+
+The homepage, submission form, breadcrumbs and search use the category keys, icons and translations in `_data/genres.json`.
+
+### Process a submission with Codex
+
+A maintainer reviews the issue and explicitly requests the repository skill in Codex. For example, use `$recipe-management Process issue #123 and prepare a pull request` with the actual issue number. You can also provide a recipe and photos directly in Codex. The skill lives in `.agents/skills/recipe-management/SKILL.md`. Open a new Codex session in this repository after merging if it is not yet listed.
+
+Creating an issue does not run Codex, grant write access or publish anything. The maintainer checks the bilingual PR and test results before merging. GitHub Pages publishes after merge. The Markdown templates are available from GitHub's issue chooser once merged into the default branch.
+
 ## Add a recipe
 
 Create a Markdown file in `_recipes/` with front matter like:
