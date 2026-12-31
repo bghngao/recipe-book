@@ -156,8 +156,16 @@ def offline(browser):
     page = browser.new_page()
     path = "recipes/black-sesame-panna-cotta/"
     visit(page, path)
-    page.wait_for_function("""async () => navigator.serviceWorker.controller &&
-      (await caches.match(document.querySelector('.photo-link img').currentSrc)) !== undefined""", timeout=20000)
+    page.wait_for_function("() => navigator.serviceWorker.controller !== null", timeout=30000)
+    # The first visit's preview is saved by a separate message after activation.
+    page.evaluate("""async () => {
+      const url = document.querySelector('.photo-link img').currentSrc;
+      for (let i = 0; i < 100; i++) {
+        if (await caches.match(url)) return;
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+      throw Error('Preview was not cached');
+    }""")
     page.context.set_offline(True)
     visit(page, "", "ja")
     page.fill("#header-search", "バナナ")
