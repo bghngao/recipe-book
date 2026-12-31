@@ -13,9 +13,13 @@ A bilingual static recipe blog built with Jekyll Markdown collections and ready 
 
 ## Submit from a phone
 
-Choose **Add recipe** on the homepage, select a category, and paste the ingredients and steps in English or Japanese. Existing recipes have **Add photos**, **Suggest an edit** and **Report a correction** below the instructions. Continue to GitHub, sign in if prompted, attach your photos in the issue editor, review the draft and submit it there. Photos do not upload through the recipe website.
+Choose **Add recipe** on the homepage, select a category, and paste the ingredients and steps in English or Japanese. Existing recipes have **Add photos**, **Suggest an edit** and **Report a correction** below the instructions. Choose **Review draft**, then **Open GitHub**. Sign in if prompted, check the issue description, attach photos and submit on GitHub. Photos do not upload through the recipe website.
 
-Issues and attachments are public. Use photos you can share and remove private information and location metadata first. Short drafts travel in a GitHub URL and can appear in browser history. Long drafts use a copy-and-paste step. Replace the issue description with the full copied draft before submitting. If clipboard access is blocked, select and copy the displayed text manually. Keep the original tab open until GitHub has your complete draft. The form keeps text only while the page stays open.
+Issues are public immediately upon submission. Anyone with a photo link may be able to access the file as soon as it uploads. Use photos you can share and remove private information and location metadata first. Short drafts travel in a GitHub URL and can appear in browser history. Long drafts use a copy-and-paste step. Replace the issue description with the full copied draft before submitting. If clipboard access is blocked, select and copy the displayed text manually. If the new tab fails to open or the text is missing after sign-in, the review screen retains the full draft and a retry link.
+
+Drafts are saved separately for each recipe and action in the current tab’s session storage. Reopen the same form in that tab to resume after a reload. If storage is blocked or full, keep the page open and copy the draft before leaving. Use **Back to editing** and **Clear draft** after submission to remove the local copy. The website cannot detect when you submit on GitHub.
+
+The homepage, submission form, breadcrumbs and search use the category keys, icons and translations in `_data/genres.json`.
 
 ### Process a submission with Codex
 

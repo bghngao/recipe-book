@@ -85,6 +85,7 @@ function loadSearch(language) {
 
   const document = {
     activeElement: null,
+    body: { dataset: { genres: JSON.stringify(require("../_data/genres.json")) } },
     documentElement: { lang: language },
     addEventListener(type, listener) {
       if (type === "DOMContentLoaded") domReadyListeners.push(listener);

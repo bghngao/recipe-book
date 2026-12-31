@@ -48,3 +48,16 @@ test("every action targets its own checked-in issue template", () => {
     if (action === "add-photos") assert.match(draft.body, /Attach the recipe photos/);
   }
 });
+
+test("Japanese issue titles and photo prompts keep the published recipe path", () => {
+  const draft = issueDraft({
+    ...recipe, action: "add-photos", lang: "ja", text: "",
+    recipe: "/recipe-book/recipes/jam/"
+  });
+  const params = new URL(draft.url).searchParams;
+  assert.equal(params.get("title"), "写真を追加 — " + recipe.name);
+  assert.equal(params.get("body"), [
+    "## 写真を追加", recipe.name, "レシピ：/recipe-book/recipes/jam/",
+    "カテゴリー：dessert", "", "ここに写真を添付してください。"
+  ].join("\n"));
+});

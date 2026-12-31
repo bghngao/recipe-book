@@ -870,3 +870,24 @@ body:has(#submission[open]) {
   outline: 3px solid var(--accent-pink);
   outline-offset: 2px;
 }
+
+#submission [hidden] {
+  display: none;
+}
+
+#submission-storage:empty {
+  display: none;
+}
+
+#submission #submission-clear {
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+
+#submission-review button {
+  text-decoration: underline;
+}
+
+#submission-status:empty {
+  margin: 0;
+}

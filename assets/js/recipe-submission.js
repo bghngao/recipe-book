@@ -7,17 +7,23 @@
   };
   const labels = {
     name: ["Recipe name", "レシピ名"], category: ["Category", "カテゴリー"],
-    choose: ["Choose a category", "選択してください"], starters: ["Starters", "前菜"],
-    soup: ["Soup", "スープ"], main: ["Main Dishes", "メイン料理"],
-    dessert: ["Desserts", "デザート"], sauce: ["Sauces", "ソース"], drink: ["Drinks", "ドリンク"],
-    close: ["Close", "閉じる"], continue: ["Continue to GitHub", "GitHub へ進む"],
+    choose: ["Choose a category", "選択してください"],
+    close: ["Close", "閉じる"], continue: ["Review draft", "下書きを確認"],
+    clear: ["Clear draft", "下書きを削除"],
+    confirm: ["Delete this draft from this tab?", "このタブから下書きを削除しますか？"],
+    saved: ["Draft saved in this tab.", "このタブに下書きを保存しました。"],
+    unavailable: ["Keep this page open. Reloading may lose your draft.", "再読み込みすると下書きが消える場合があります。このページを開いたままにしてください。"],
     note: [
-      "Sign in and attach photos on GitHub. Issues are public and reviewed before publication. Omit private details and location data.",
-      "新しいタブで GitHub にログインし、写真があれば添付して公開 Issue を送信してください。個人情報や位置情報は含めないでください。レシピの掲載には確認が必要です。"
+      "Issues are public as soon as you submit on GitHub. Anyone with a photo link may see it once uploaded. Remove private details and location data first.",
+      "GitHub で送信した内容はすぐに公開されます。写真はアップロード時点からリンクを知る人が閲覧できます。個人情報や位置情報は事前に削除してください。"
+    ],
+    short: [
+      "Open GitHub, sign in and check the draft. If it’s missing, copy it below and paste it into the issue. Attach photos there before submitting.",
+      "GitHub にログインし、下書きを確認してください。本文が空なら以下をコピーして貼り付け、写真があれば添付して送信してください。"
     ],
     long: [
-      "This draft is too long for a link. Copy it, open GitHub, then replace the issue description with your pasted text.",
-      "リンクに収まらないので、以下をコピーし、GitHub で Issue の本文を貼り替えてください。"
+      "This draft is too long for a link. Copy it, open GitHub, replace the issue description with the copied text and attach any photos.",
+      "リンクに収まらないので、以下をコピーし、GitHub で Issue の本文を貼り替えてください。写真は GitHub で添付できます。"
     ],
     copy: ["Copy draft", "下書きをコピー"], open: ["Open GitHub", "GitHub を開く"],
     back: ["Back to editing", "編集に戻る"], copied: ["Copied. Paste into the issue description.", "コピーしました。Issue の本文に貼り付けてください。"],
@@ -26,15 +32,17 @@
     required: ["Please enter text.", "内容を入力してください。"]
   };
 
-  function issueDraft({ endpoint, action, name, category, text, recipe }) {
+  function issueDraft({ endpoint, action, name, category, text, recipe, lang = "en" }) {
+    const ja = lang === "ja";
+    const heading = actions[action][ja ? 1 : 0];
     const url = new URL(endpoint);
     url.searchParams.set("template", action + ".md");
-    url.searchParams.set("title", actions[action][0] + " — " + name);
+    url.searchParams.set("title", heading + " — " + name);
     const body = [
-      "## " + actions[action][0], name,
-      recipe ? "Recipe: " + recipe : null,
-      "Category: " + category,
-      "", text || "Attach the recipe photos here."
+      "## " + heading, name,
+      recipe ? (ja ? "レシピ：" : "Recipe: ") + recipe : null,
+      (ja ? "カテゴリー：" : "Category: ") + category,
+      "", text || (ja ? "ここに写真を添付してください。" : "Attach the recipe photos here.")
     ].filter(line => line !== null).join("\n");
     url.searchParams.set("body", body);
     // Measure the encoded URL, including multi-byte Japanese text.
@@ -58,8 +66,45 @@
   const label = key => labels[key][language()];
   const recipeName = () => language() ? dialog.dataset.ja : dialog.dataset.en;
 
+  // Storage can be disabled or full. Always keep an in-page copy.
+  const key = () => "recipe-draft:" + location.pathname + ":" + action;
+  function restore() {
+    let draft = drafts.get(action);
+    field("storage").textContent = "";
+    try {
+      draft ??= JSON.parse(sessionStorage.getItem(key()));
+    } catch {
+      field("storage").textContent = label("unavailable");
+    }
+    if (name) {
+      name.value = draft?.name || "";
+      field("category").value = draft?.category || "";
+      name.setCustomValidity("");
+    }
+    text.value = draft?.text || "";
+    text.setCustomValidity("");
+    field("clear").hidden = !draft?.text && !draft?.name && !draft?.category;
+  }
+
+  function save() {
+    const draft = { text: text.value, name: name?.value, category: field("category")?.value };
+    const empty = !draft.text && !draft.name && !draft.category;
+    drafts.set(action, empty ? {} : draft);
+    field("clear").hidden = empty;
+    try {
+      if (empty) sessionStorage.removeItem(key());
+      else sessionStorage.setItem(key(), JSON.stringify(draft));
+      const message = empty ? "" : label("saved");
+      if (field("storage").textContent !== message) field("storage").textContent = message;
+    } catch {
+      field("storage").textContent = label("unavailable");
+    }
+  }
+
   function edit() {
-    field("long").hidden = true;
+    field("review").hidden = true;
+    field("body").value = "";
+    field("link").removeAttribute("href");
     form.hidden = false;
     field("status").textContent = "";
   }
@@ -67,7 +112,13 @@
   document.querySelectorAll("[data-submit-recipe]").forEach(link => {
     const kind = link.dataset.submitRecipe;
     if (!name) {
-      const translate = () => { link.textContent = actions[kind][language()]; };
+      const translate = () => {
+        link.textContent = actions[kind][language()];
+        const url = new URL(link.href);
+        url.searchParams.set("title", link.textContent + " — " + recipeName());
+        url.searchParams.set("body", recipeName() + "\n" + dialog.dataset.recipe);
+        link.href = url.href;
+      };
       translate();
       document.addEventListener("languageChanged", translate);
     }
@@ -84,15 +135,28 @@
       field("close").setAttribute("aria-label", label("close"));
       if (!name) field("recipe").textContent = recipeName();
       text.required = action !== "add-photos";
-      text.value = drafts.get(action) || "";
-      text.setCustomValidity("");
+      dialog.querySelectorAll("option[data-en]").forEach(option => {
+        option.textContent = language() ? option.dataset.ja : option.dataset.en;
+      });
+      restore();
       dialog.showModal();
     });
   });
 
-  dialog.addEventListener("close", () => drafts.set(action, text.value));
+  field("clear").addEventListener("click", () => {
+    if (!window.confirm(label("confirm"))) return;
+    form.reset();
+    edit();
+    save();
+    name?.setCustomValidity("");
+    text.setCustomValidity("");
+    (name || text).focus();
+  });
   field("close").addEventListener("click", () => dialog.close());
-  form.addEventListener("input", event => event.target.setCustomValidity(""));
+  form.addEventListener("input", event => {
+    event.target.setCustomValidity("");
+    save();
+  });
   form.addEventListener("submit", event => {
     event.preventDefault();
     for (const input of [name, text]) {
@@ -108,20 +172,18 @@
       return;
     }
     const draft = issueDraft({
-      endpoint: dialog.dataset.issueUrl,
+      endpoint: dialog.dataset.issueUrl, lang: document.documentElement.lang,
       action, name: name ? name.value.trim() : recipeName(),
       category: name ? field("category").value : dialog.dataset.genre,
       text: text.value.trim(), recipe: name ? null : dialog.dataset.recipe
     });
     field("link").href = draft.url;
-    if (!draft.long) {
-      field("link").click();
-      return;
-    }
+    field("instructions").textContent = label(draft.long ? "long" : "short");
     form.hidden = true;
     field("body").value = draft.body;
-    field("long").hidden = false;
-    field("copy").focus();
+    field("review").hidden = false;
+    field("instructions").focus();
+    dialog.scrollTop = 0;
   });
 
   field("back").addEventListener("click", () => {

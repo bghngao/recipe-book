@@ -21,7 +21,7 @@ PNG = base64.b64decode(
 def build(site):
     for name in ["_config.yml", "index.md", "robots.txt"]:
         shutil.copy(ROOT / name, site)
-    for name in ["_layouts", "_includes", "scripts", "assets"]:
+    for name in ["_data", "_layouts", "_includes", "scripts", "assets"]:
         shutil.copytree(ROOT / name, site / name, ignore=shutil.ignore_patterns("recipes"))
     (site / "_recipes").mkdir()
     for slug, count in [("banana-bread", 3), ("pudding", 1), ("butter-mochi", 0)]:
@@ -56,8 +56,15 @@ def exercise_submissions(page):
     page.context.route("https://github.com/**", lambda route: route.fulfill(body="Issue editor"))
 
     def open_issue():
+        page.locator("#submission button[type=submit]").tap()
+        expect(page.locator("#submission-copy")).to_be_visible()
+        link = page.locator("#submission-link")
+        # A cancelled navigation must leave a usable draft and retry link.
+        link.evaluate("a => a.addEventListener('click', e => e.preventDefault(), {once:true})")
+        link.tap()
+        expect(page.locator("#submission-body")).to_be_visible()
         with page.context.expect_page() as popup:
-            page.locator("#submission button[type=submit]").tap()
+            link.tap()
         tab = popup.value
         tab.wait_for_load_state()
         url = urlsplit(tab.url)
@@ -76,7 +83,14 @@ def exercise_submissions(page):
     page.select_option("#submission-category", "dessert")
     notes = page.locator("#submission-text")
     notes.fill("1 peach\nAdd cream.")
+    expect(page.locator("#submission .submission-note").first).to_contain_text("public as soon")
+    page.reload()
+    add.tap()
+    expect(page.locator("#submission-name")).to_have_value("Peach & cream")
+    expect(page.locator("#submission-category")).to_have_value("dessert")
+    expect(notes).to_have_value("1 peach\nAdd cream.")
     query = open_issue()
+    assert query["body"] == [page.input_value("#submission-body")]
     assert query["title"] == ["Add recipe — Peach & cream"]
     assert "Category: dessert" in query["body"][0]
     page.keyboard.press("Escape")
@@ -88,7 +102,7 @@ def exercise_submissions(page):
     notes.fill(long_text)
     page.locator("#submission button[type=submit]").tap()
     body = page.input_value("#submission-body")
-    assert body.endswith(long_text)
+    assert body.startswith("## レシピを追加") and body.endswith(long_text)
     assert "body=" not in page.get_attribute("#submission-link", "href")
     page.evaluate("""Object.defineProperty(navigator, "clipboard", {
         value: {writeText: async text => {window.copied = text}}
@@ -101,17 +115,32 @@ def exercise_submissions(page):
     assert page.locator("#submission-body").evaluate("t => t.selectionEnd === t.value.length")
     page.locator("#submission-back").tap()
     expect(notes).to_have_value(long_text)
+    page.once("dialog", lambda d: d.dismiss())
+    page.locator("#submission-clear").tap()
+    expect(notes).to_have_value(long_text)
+    page.once("dialog", lambda d: d.accept())
+    page.locator("#submission-clear").tap()
+    expect(page.locator("#submission-clear")).to_be_hidden()
+    page.reload()
+    add.tap()
+    expect(notes).to_have_value("")
+    expect(page.locator("#submission-name")).to_have_value("")
+    expect(page.locator("#submission-category")).to_have_value("")
     page.locator("#submission-close").tap()
     expect(modal).to_be_hidden()
 
     page.goto(BASE + "recipes/banana-bread/?lang=ja")
     photos = page.locator("[data-submit-recipe=add-photos]")
     expect(photos).to_have_text("写真を追加")
+    fallback = parse_qs(urlsplit(photos.get_attribute("href")).query)
+    assert "バナナブレッド" in fallback["title"][0]
+    assert "/recipe-book/recipes/banana-bread/" in fallback["body"][0]
     photos.tap()
     expect(page.locator("#submission-recipe")).to_have_text("バナナブレッド")
     query = open_issue()
     assert query["template"] == ["add-photos.md"]
-    assert "Recipe: /recipes/banana-bread/" in query["body"][0]
+    assert "レシピ：/recipe-book/recipes/banana-bread/" in query["body"][0]
+    assert query["title"] == ["写真を追加 — バナナブレッド"]
     page.locator("#submission-close").tap()
     page.locator("#toggle-btn").tap()
     expect(photos).to_have_text("Add photos")
@@ -124,6 +153,22 @@ def exercise_submissions(page):
         notes.fill("Use two bananas")
         assert open_issue()["template"] == [action + ".md"]
         page.locator("#submission-close").tap()
+
+    page.goto(BASE + "recipes/pudding/?lang=en")
+    edit = page.locator("[data-submit-recipe=edit-recipe]")
+    page.evaluate("""Object.defineProperty(window, 'sessionStorage', {
+        get() { throw new Error('Storage disabled') }
+    })""")
+    edit.tap()
+    expect(notes).to_have_value("")
+    notes.fill("Try less sugar")
+    expect(page.locator("#submission-storage")).to_contain_text("Keep this page open")
+    page.locator("#submission-close").tap()
+    edit.tap()
+    expect(notes).to_have_value("Try less sugar")
+    page.goto(BASE + "recipes/banana-bread/?lang=en")
+    edit.tap()
+    expect(notes).to_have_value("Use two bananas")
 
 
 def exercise(site, browser):
