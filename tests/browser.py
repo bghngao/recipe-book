@@ -7,6 +7,7 @@ from threading import Thread
 import base64
 import hashlib
 import io
+import json
 import os
 import sys
 
@@ -76,6 +77,9 @@ def visuals(browser):
         page.route("https://**", lambda route: route.abort())
         visit(page, "", lang)
         snapshot(page, lang + "-home")
+        page.locator("#filters-toggle").tap()
+        snapshot(page, lang + "-filters")
+        page.locator("#filters-toggle").tap()
         page.fill("#header-search", "banana" if lang == "en" else "バナナ")
         expect(page.locator("#header-search-results a").first).to_be_visible()
         snapshot(page, lang + "-search")
@@ -100,7 +104,82 @@ def visuals(browser):
         page.locator("#scale-more").tap()
         page.locator(".recipe-tools summary").tap()
         snapshot(page, lang + "-scaled")
+        page.locator("#cook-start").tap()
+        page.locator("#cook-next").tap()
+        snapshot(page, lang + "-cook")
         page.close()
+
+
+def discovery(page):
+    visit(page, "")
+    results = page.locator("#header-search-results a")
+    search = page.locator("#header-search")
+    search.fill("bananas バター")
+    expect(results.first).to_contain_text("Banana Bread")
+    search.fill("banana garlic")
+    expect(page.locator(".header-search-no-results")).to_be_visible()
+    search.fill("")
+    panel = page.locator("#filters")
+    toggle = page.locator("#filters-toggle")
+    apply = panel.locator("[type=submit]")
+    toggle.tap()
+    panel.locator("[name=photo]").check()
+    panel.locator("[name=genre]").select_option("dessert")
+    apply.tap()
+    desserts = [r for r in json.loads((ROOT / "_site/assets/recipes.json").read_text()) if r["genre"] == "dessert"]
+    expect(results).to_have_count(sum(r["photo"] for r in desserts))
+    expect(results.filter(has_text="Panna Cotta").first).to_be_visible()
+    toggle.tap()
+    panel.locator("[name=photo]").uncheck()
+    panel.locator("[name=prep]").select_option("15")
+    apply.tap()
+    expect(results).to_have_count(sum(r["prep"] is not None and r["prep"] <= 15 for r in desserts))
+    expect(results.filter(has_text="Ice Cream").first).to_be_visible()
+    toggle.tap()
+    panel.locator("[name=prep]").select_option("")
+    panel.locator("[name=order]").select_option("new")
+    apply.tap()
+    expect(results).to_have_count(len(desserts))
+    dates = {r["url"]: r["added"] for r in desserts}
+    urls = results.evaluate_all("links => links.map(a => a.getAttribute('href'))")
+    assert [dates[url] for url in urls] == sorted(dates.values(), reverse=True)
+    toggle.tap()
+    panel.locator("[name=favorite]").check()
+    apply.tap()
+    expect(results).to_have_count(1)
+    expect(results.first).to_contain_text("Banana Bread")
+    toggle.tap()
+    panel.locator("[type=reset]").tap()
+    expect(page.locator("#header-search-results")).to_be_hidden()
+
+
+def cooking(page):
+    expect(page.locator("#search-row")).to_be_hidden()
+    page.locator("#search-toggle").tap()
+    expect(page.locator("#header-search")).to_be_visible()
+    page.locator("#search-toggle").tap()
+    page.locator("#cook-start").tap()
+    expect(page.locator("#cook-step")).to_contain_text("180°C")
+    page.locator("#cook-next").tap()
+    page.locator("#cook-more").tap()
+    expect(page.locator("#cook-list")).to_contain_text("120 g")
+    expect(page.locator("#cook-step")).to_contain_text("4½")
+    page.locator("#cook-language").tap()
+    expect(page.locator("#cook-step")).to_contain_text("バナナ")
+    expect(page.locator("#cook-count")).to_contain_text("2 / 5")
+    page.locator("#cook-all").tap()
+    assert page.locator("#cook-list dt").count() > 2
+    page.locator("#cook-check").tap()
+    page.locator("#cook-close").tap()
+    expect(page.locator(".lang.active [data-step=melt-butter] input")).to_be_checked()
+    page.reload()
+    page.locator("#cook-start").tap()
+    expect(page.locator("#cook-count")).to_contain_text("2 / 5")
+    expect(page.locator("#cook-check")).to_have_attribute("aria-pressed", "true")
+    page.locator("#cook-check").tap()
+    page.locator("#cook-prev").tap()
+    page.locator("#cook-language").tap()
+    page.locator("#cook-close").tap()
 
 
 def mobile(browser, width):
@@ -109,6 +188,7 @@ def mobile(browser, width):
     page.route("https://**", lambda route: route.abort())
     path = "recipes/banana-bread/"
     visit(page, path)
+    cooking(page)
     page.locator("#favorite").tap()
     expect(page.locator("#favorite")).to_have_attribute("aria-pressed", "true")
     page.locator(".recipe-tools summary").tap()
@@ -119,6 +199,7 @@ def mobile(browser, width):
     page.locator("#toggle-btn").tap()
     expect(page.locator(".lang.active [data-step] input").first).to_be_checked()
     expect(page.locator("#tools-factor")).to_have_text("1.5×")
+    discovery(page)
     visit(page, "", "ja")
     box = page.locator(".lang.active .library")
     expect(box.locator("details")).to_have_count(2)
@@ -176,6 +257,9 @@ def offline(browser):
     expect(page.locator("#header-search-results a").first).to_be_visible()
     visit(page, path, "ja")
     page.locator(".lang.active .photo-link img").evaluate("img => img.decode()")
+    page.locator("#cook-start").click()
+    expect(page.locator("#cook-step")).to_contain_text("生クリーム")
+    page.locator("#cook-close").click()
     page.locator(".recipe-tools summary").click()
     page.locator("#scale-more").click()
     expect(page.locator("#tools-factor")).to_have_text("1.5×")

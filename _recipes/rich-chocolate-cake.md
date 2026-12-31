@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-10-09"
 title: Rich Chocolate Cake (Nama Chocolate Style)
 title_en: Rich Chocolate Cake (Nama Chocolate Style)
 title_ja: 生チョコ風 濃厚チョコケーキ
@@ -47,9 +48,11 @@ ingredients:
     amount_ja: 適量
 steps:
   - step_id: break-chocolate
+    ingredients: [bittersweet-chocolate, butter, sugar]
     en: "Break the chocolate into pieces. Melt it with the butter and sugar in a bowl over a hot-water bath."
     ja: "板チョコを砕いて、バターと砂糖と一緒に湯せんしながら溶かす。"
   - step_id: add-cream
+    ingredients: [heavy-cream, wheat-flour, eggs]
     en: "Add the heavy cream, flour, and eggs in that order, mixing after each addition."
     ja: "生クリーム、小麦粉、卵の順で加えて混ぜる。"
   - step_id: fill-pan

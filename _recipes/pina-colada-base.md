@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-05-12"
 title: Pina Colada Base
 title_en: Pina Colada Base
 title_ja: ピニャコラーダベース
@@ -30,6 +31,7 @@ ingredients:
     amount_ja: '{qty}〜{extra}mL'
 steps:
   - step_id: blend
+    ingredients: [pineapple-juice, coconut-cream, light-rum, crushed-ice]
     en: "In a blender, blend until smooth."
     ja: "ブレンダーに入れ、なめらかになるまでブレンドする。"
   - step_id: garnish

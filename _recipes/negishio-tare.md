@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-09-23"
 title: Negishio Tare
 title_en: Negishio Tare
 title_ja: ねぎ塩だれ
@@ -48,9 +49,11 @@ ingredients:
     amount_ja: 小さじ{qty}
 steps:
   - step_id: chop-onion
+    ingredients: [green-onion-or-leek]
     en: "Finely chop the green onion or leek."
     ja: "長ねぎまたはリーキを細かく刻む。"
   - step_id: combine
+    ingredients: [green-onion-or-leek, lemon-juice, grated-garlic, chicken-bouillon-powder, salt, black-pepper, sesame-oil]
     en: "Combine all ingredients in a bowl and mix well."
     ja: "すべての材料をボウルに入れ、よく混ぜ合わせる。"
 ---

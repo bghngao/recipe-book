@@ -2,7 +2,7 @@
 {% for step in page.steps %}
   {% assign group = step.group | default: "main" %}
   {% if group == include.group %}
-    <li data-step="{{ step.step_id | escape }}">
+    <li data-items="{{ step.ingredients | join: ' ' | escape }}" data-step="{{ step.step_id | escape }}">
       {%- assign parts = step[include.lang] | split: "[[" -%}
       {%- for part in parts -%}
         {%- if forloop.first -%}

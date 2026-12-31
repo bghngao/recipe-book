@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const update = () => {
       const saved = list("favorites").includes(current);
       star.setAttribute("aria-pressed", String(saved));
-      star.textContent = (saved ? "★ " : "☆ ") + (lang() === "ja" ? "お気に入り" : "Favorite");
+      star.setAttribute("aria-label", lang() === "ja" ? "お気に入り" : "Favorite");
     };
     star.addEventListener("click", () => {
       const urls = list("favorites");
@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       update();
     });
-    document.querySelector(".breadcrumb-inner").append(star);
+
     star.hidden = false;
     document.addEventListener("languageChanged", update);
     window.addEventListener("pageshow", update);
@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const details = document.createElement("details");
         const summary = document.createElement("summary");
         summary.textContent = name === "recent" ? (ja ? "最近見たレシピ" : "Recently viewed")
-          : (ja ? "★ お気に入り" : "★ Favorites");
+          : (ja ? "お気に入り" : "Favorites");
         details.append(summary);
         for (const recipe of items) {
           const link = document.createElement("a");

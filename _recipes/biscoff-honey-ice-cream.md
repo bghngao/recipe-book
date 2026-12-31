@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-10-17"
 title: Creamy Biscoff Honey Ice Cream
 title_en: Creamy Biscoff Honey Ice Cream
 title_ja: クリーミーなビスコフはちみつアイスクリーム
@@ -54,15 +55,19 @@ cookies_crushed: 3
 cookies_broken: 5
 steps:
   - step_id: crush-cookies
+    ingredients: [biscoff-cookies]
     en: "Finely crush [[page.cookies_crushed]] cookies into powder. Break the remaining [[page.cookies_broken]] cookies into small chunks."
     ja: "クッキー[[page.cookies_crushed]]枚を細かく砕いて粉状にする。残りの[[page.cookies_broken]]枚は小さなかけらに割る。"
   - step_id: mix-mascarpone
+    ingredients: [mascarpone-cheese, white-cloudy-honey, vanilla-extract, salt, biscoff-cookies]
     en: "Mix [[mascarpone-cheese.quantity]]g mascarpone, [[white-cloudy-honey.quantity]]g honey, the optional vanilla, salt, and the [[page.cookies_crushed]] finely crushed cookies in a bowl until smooth. If the honey is crystallized, gently warm it first and allow it to cool."
     ja: "ボウルにマスカルポーネ[[mascarpone-cheese.quantity]]g、はちみつ[[white-cloudy-honey.quantity]]g、お好みでバニラ、塩、粉状にしたクッキー[[page.cookies_crushed]]枚分を入れ、なめらかになるまで混ぜる。はちみつが結晶化している場合は、軽く温めてから冷まして使う。"
   - step_id: whip-cream
+    ingredients: [heavy-whipping-cream]
     en: "In a separate cold bowl, whip [[heavy-whipping-cream.quantity]]mL heavy cream until soft-to-medium peaks form. The cream should hold its shape but remain smooth, not stiff or grainy."
     ja: "別の冷たいボウルで生クリーム[[heavy-whipping-cream.quantity]]mLを、柔らかい〜ややしっかりした角が立つまで泡立てる。形を保ちながらもなめらかな状態にし、固くなったり粒状になったりするまで泡立てない。"
   - step_id: fold-cream
+    ingredients: [biscoff-cookies]
     en: "Fold one-third of the whipped cream into the mascarpone mixture to lighten it. Gently fold in the remaining cream, followed by the [[page.cookies_broken]] cookies broken into chunks. Avoid vigorous mixing to preserve the air."
     ja: "泡立てた生クリームの1/3をマスカルポーネの生地に加え、折り込むように混ぜて軽くする。残りの生クリームを優しく混ぜ、続いて小さく割ったクッキー[[page.cookies_broken]]枚分を加える。空気をつぶさないよう、強く混ぜすぎない。"
   - step_id: freeze

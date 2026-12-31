@@ -84,7 +84,7 @@ def exercise_submissions(page):
         # A cancelled navigation must leave a usable draft and retry link.
         link.evaluate("a => a.addEventListener('click', e => e.preventDefault(), {once:true})")
         link.tap()
-        expect(page.locator("#submission-body")).to_be_visible()
+        expect(page.locator("#submission-preview")).to_be_visible()
         with page.context.expect_page() as popup:
             link.tap()
         tab = popup.value
@@ -111,7 +111,13 @@ def exercise_submissions(page):
     modal = page.locator("#submission")
     assert modal.evaluate("d => d.scrollWidth <= d.clientWidth && d.clientWidth <= innerWidth")
     page.locator("#submission-editor button[type=submit]").tap()
-    expect(page.locator("#submission-name")).to_be_focused()
+    expect(page.locator("#submission-text")).to_be_focused()
+    page.fill("#submission-text", "Cake\n1 egg\nMix and bake")
+    page.locator("#submission-editor button[type=submit]").tap()
+    expect(page.locator("#submission-preview-title")).to_have_text("Cake")
+    expect(page.locator("#submission-preview-text")).to_contain_text("1 egg")
+    page.locator("#submission-back").tap()
+    expect(page.locator("#submission-text")).to_have_value("Cake\n1 egg\nMix and bake")
     page.fill("#submission-name", "Peach & cream")
     page.select_option("#submission-category", "dessert")
     notes = page.locator("#submission-text")
@@ -171,7 +177,7 @@ def exercise_submissions(page):
     expect(photos).to_have_text("写真を追加")
     assert photos.get_attribute("href") is None
     photos.tap()
-    expect(password).to_have_accessible_name("家族用パスワード")
+    expect(password).to_have_accessible_name("パスワード")
     unlock()
     expect(page.locator("#submission-recipe")).to_have_text("バナナブレッド")
     query = open_issue()
@@ -264,7 +270,11 @@ def exercise(site, browser):
     expect(summary).to_contain_text("1.5×")
     page.locator("#scale-more").click()
     expect(summary).to_contain_text("2×")
-    page.locator("#wake-lock-toggle").check()
+    page.locator("#cook-start").click()
+    page.locator("#cook-awake").click()
+    expect(page.locator("#cook-awake")).to_have_attribute("aria-pressed", "true")
+    page.locator("#cook-close").click()
+    expect(page.locator("#wake-lock-toggle")).to_be_checked()
     summary.click()
     expect(summary.locator(".wake-indicator")).to_be_visible()
     expect(page.locator("#reset-progress-btn")).to_be_hidden()
@@ -315,6 +325,7 @@ def exercise(site, browser):
     page.once("dialog", lambda d: d.accept())
     page.locator("#reset-progress-btn").click()
     expect(page.locator(".recipe-progress-checkbox:checked")).to_have_count(0)
+    page.locator("#search-toggle").click()
     page.fill("#header-search", "Bananas")
     expect(page.locator("#header-search-results a").first).to_contain_text("Banana Bread")
 

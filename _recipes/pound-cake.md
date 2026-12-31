@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-09-23"
 title: Pound Cake (Sara Lee Copycat)
 title_en: Pound Cake (Sara Lee Copycat)
 title_ja: パウンドケーキ（サラ・リー風）
@@ -68,21 +69,27 @@ steps:
     en: "Preheat the oven to 160°C. Line a loaf pan with parchment paper."
     ja: "オーブンを160℃に予熱する。パウンド型にクッキングシートを敷く。"
   - step_id: sift
+    ingredients: [cake-flour, potato-starch, baking-powder]
     en: "Combine and sift the cake flour, potato starch, and baking powder."
     ja: "薄力粉、片栗粉、ベーキングパウダーを合わせてふるう。"
   - step_id: cream-butter
+    ingredients: [salted-butter]
     en: "Cream the butter for 1 minute."
     ja: "バターを1分間クリーム状になるまで混ぜる。"
   - step_id: add-sugar
+    ingredients: [granulated-sugar, brown-sugar]
     en: "Gradually add the granulated sugar and brown sugar while beating for 4–5 minutes. The mixture should become lighter and fluffier and increase in volume."
     ja: "グラニュー糖とブラウンシュガーを少しずつ加えながら、4〜5分泡立てる。色が明るくなり、ふんわりとして、かさが増すまで混ぜる。"
   - step_id: mix
+    ingredients: [neutral-vegetable-oil]
     en: "Slowly mix in the vegetable oil."
     ja: "植物油を少しずつ加えて混ぜる。"
   - step_id: crack-eggs
+    ingredients: [eggs]
     en: "Crack the eggs into a separate bowl and beat lightly. They should weigh about [[eggs.quantity]]g. Gradually add the eggs to the butter mixture in 5–6 additions."
     ja: "別のボウルに卵を割り入れ、軽く溶きほぐす。重さは約[[eggs.quantity]]gを目安にする。卵を5〜6回に分けてバター生地に少しずつ加える。"
   - step_id: add-milk
+    ingredients: [whole-milk, vanilla-extract]
     en: "Mix in the milk and vanilla extract."
     ja: "牛乳とバニラエッセンスを加えて混ぜる。"
   - step_id: fold-dry

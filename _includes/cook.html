@@ -1,0 +1,28 @@
+<dialog id="cook" aria-labelledby="cook-name">
+  <header>
+    <button id="cook-close" class="nav-action" aria-label="Close">{% include icon.html name="close" %}</button>
+    <strong id="cook-name"></strong>
+    <button id="cook-language"></button>
+    <button id="cook-awake" class="nav-action" aria-label="Keep screen awake">{% include icon.html name="sun" %}</button>
+  </header>
+  <div id="cook-content">
+    <div class="cook-meta">
+      <strong id="cook-count"></strong>
+      <div class="cook-scale">
+        <button id="cook-less" aria-label="Decrease">−</button><b id="cook-factor"></b><button id="cook-more" aria-label="Increase">+</button>
+      </div>
+    </div>
+    <progress id="cook-progress" aria-labelledby="cook-count"></progress>
+    <p id="cook-step" aria-live="polite" aria-atomic="true"></p>
+    <section id="cook-items">
+      <h2 id="cook-label"></h2>
+      <dl id="cook-list"></dl>
+    </section>
+    <button id="cook-all"></button>
+  </div>
+  <footer>
+    <button id="cook-prev">{% include icon.html name="prev" %}<span></span></button>
+    <button id="cook-check" aria-pressed="false"></button>
+    <button id="cook-next"><span></span>{% include icon.html name="next" %}</button>
+  </footer>
+</dialog>

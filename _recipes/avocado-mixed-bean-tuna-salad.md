@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-10-10"
 title: Avocado, Mixed Bean and Tuna Salad
 title_en: Avocado, Mixed Bean and Tuna Salad
 title_ja: アボカドとミックスビーンズのツナ和えサラダ

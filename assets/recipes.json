@@ -7,6 +7,9 @@ layout: null
     "title_en": {{ recipe.title_en | default: recipe.title | jsonify }},
     "title_ja": {{ recipe.title_ja | default: recipe.title | jsonify }},
     "url": {{ recipe.url | relative_url | jsonify }},
+    "added": {{ recipe.added | jsonify }},
+    "prep": {{ recipe.timing.prep_minutes | jsonify }},
+    "photo": {% if recipe.photos.size > 0 %}true{% else %}false{% endif %},
     "genre": {{ recipe.genre | jsonify }},
     {% assign names = recipe.ingredients | map: "name_en" %}
     {% if recipe.aliases_en %}{% assign names = names | concat: recipe.aliases_en %}{% endif %}

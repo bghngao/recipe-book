@@ -5,9 +5,9 @@ title: Home
 
 <!-- ================= ENGLISH ================= -->
 <div class="lang" data-lang="en">
-  <h1 class="title-recipe">🍲 Recipe Book</h1>
+  <h1 class="title-recipe visually-hidden">Recipe Book</h1>
   <div class="submission-actions">
-    <button type="button" data-submit-recipe="new-recipe" aria-haspopup="dialog" hidden>＋ Add recipe</button>
+    <button type="button" data-submit-recipe="new-recipe" aria-haspopup="dialog" hidden>{% include icon.html name="add" %} Add recipe</button>
   </div>
 
   <div class="library" hidden></div>
@@ -18,7 +18,7 @@ title: Home
     {% if recipes.size > 0 %}
       <details class="container" data-genre="{{ genre }}">
         <summary class="title-ingredient">
-          {{ entry[1].icon }} {{ entry[1].en | escape }}
+          {% include icon.html name=genre %} {{ entry[1].en | escape }}
         </summary>
 
         <ul>
@@ -37,9 +37,9 @@ title: Home
 
 <!-- ================= JAPANESE ================= -->
 <div class="lang" data-lang="ja">
-  <h1 class="title-recipe">🍲 料理本</h1>
+  <h1 class="title-recipe visually-hidden">料理本</h1>
   <div class="submission-actions">
-    <button type="button" data-submit-recipe="new-recipe" aria-haspopup="dialog" hidden>＋ レシピを追加</button>
+    <button type="button" data-submit-recipe="new-recipe" aria-haspopup="dialog" hidden>{% include icon.html name="add" %} レシピを追加</button>
   </div>
 
   <div class="library" hidden></div>
@@ -50,7 +50,7 @@ title: Home
     {% if recipes.size > 0 %}
       <details class="container" data-genre="{{ genre }}">
         <summary class="title-ingredient">
-          {{ entry[1].icon }} {{ entry[1].ja | escape }}
+          {% include icon.html name=genre %} {{ entry[1].ja | escape }}
         </summary>
 
         <ul>

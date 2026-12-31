@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-05-12"
 title: Greek Yogurt Cheesecake
 title_en: Greek Yogurt Cheesecake
 title_ja: ギリシャヨーグルトチーズケーキ
@@ -73,6 +74,7 @@ steps:
     en: "Preheat the oven to 180°C."
     ja: "オーブンを180℃に予熱する。"
   - step_id: mix-crumbs
+    ingredients: [graham-cracker-crumbs, unsalted-butter, granulated-sugar]
     en: "Combine graham cracker crumbs, melted butter, and sugar."
     ja: "グラハムクラッカーの粉、溶かしバター、グラニュー糖を混ぜる。"
   - step_id: press-crust
@@ -85,12 +87,15 @@ steps:
     en: "Reduce the oven temperature to 160°C."
     ja: "オーブンの温度を160℃に下げる。"
   - step_id: beat-cheese
+    ingredients: [cream-cheese]
     en: "Cream the cream cheese with a hand mixer until smooth, about 2 minutes."
     ja: "クリームチーズをハンドミキサーでなめらかになるまで約2分混ぜる。"
   - step_id: mix-yogurt
+    ingredients: [granulated-sugar-filling, greek-yogurt, vanilla-extract, lime-or-lemon-juice]
     en: "Add sugar, Greek yogurt, vanilla, and lime or lemon juice. Mix until smooth."
     ja: "グラニュー糖、ギリシャヨーグルト、バニラ、ライム果汁またはレモン果汁を加え、なめらかになるまで混ぜる。"
   - step_id: add-egg
+    ingredients: [medium-large-egg]
     en: "Add the egg slowly on low speed. Do not overmix."
     ja: "卵を低速で少しずつ加える。混ぜすぎない。"
   - step_id: fill-molds

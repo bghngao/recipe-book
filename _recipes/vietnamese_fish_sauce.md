@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-03-02"
 title: Fresh Vietnamese Fish Sauce
 title_en: Vietnamese Fish Sauce (Nước Chấm)
 title_ja: ベトナム風ヌクチャム
@@ -46,12 +47,15 @@ yield:
   max_servings: 4
 steps:
   - step_id: combine
+    ingredients: [hot-water, granulated-sugar]
     en: "In a bowl, combine the hot water and sugar. Stir until the sugar dissolves completely."
     ja: "ボウルにお湯と砂糖を入れ、砂糖が完全に溶けるまでよく混ぜる。"
   - step_id: add-garlic
+    ingredients: [garlic, bird-s-eye-chili, fish-sauce, lime-or-lemon-juice]
     en: "Add the garlic and chili, then stir in the fish sauce and lime or lemon juice."
     ja: "にんにくと鷹の爪を加え、続けてナンプラーとライム（またはレモン）汁を加えて混ぜる。"
   - step_id: adjust
+    ingredients: [fish-sauce, granulated-sugar, lime-or-lemon-juice]
     en: "Taste and adjust — add more fish sauce for saltiness, sugar for sweetness, or lime juice for acidity."
     ja: "味見をして調整する。塩気はナンプラー、甘みは砂糖、酸味はライム汁を足してお好みに合わせる。"
   - step_id: serve

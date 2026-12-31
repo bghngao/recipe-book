@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-10-10"
 title: Tomato and Shio Kombu Salad
 title_en: Tomato and Shio Kombu Salad
 title_ja: トマトと塩昆布のサラダ

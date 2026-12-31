@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-10-09"
 title: Shrimp and Edamame Ankake
 title_en: Shrimp and Edamame Ankake
 title_ja: えびと枝豆のあんかけ
@@ -50,9 +51,11 @@ yield:
   count: 1
 steps:
   - step_id: fry-shrimp
+    ingredients: [shrimp, garlic, edamame]
     en: "Stir-fry the shrimp, garlic, and edamame."
     ja: "えび、にんにく、枝豆を炒める。"
   - step_id: mix-sauce
+    ingredients: [soy-sauce, potato-starch, chicken-stock-powder, water]
     en: "Mix the soy sauce, potato starch, chicken stock powder, and water together. Once the shrimp changes color, add the mixture and stir until the sauce thickens."
     ja: "しょうゆ、片栗粉、鶏がらスープの素、水を混ぜておく。えびの色が変わったら加え、とろみがつくまで混ぜる。"
 ---

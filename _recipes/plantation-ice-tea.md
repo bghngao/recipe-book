@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-05-12"
 title: Plantation Ice Tea
 title_en: Plantation Ice Tea
 title_ja: プランテーションアイスティー
@@ -23,6 +24,7 @@ ingredients:
     unit: mL
 steps:
   - step_id: combine
+    ingredients: [black-tea, pineapple-juice, simple-syrup]
     en: "Combine black tea, pineapple juice, and simple syrup."
     ja: "紅茶、パイナップルジュース、シンプルシロップを混ぜ合わせる。"
   - step_id: stir

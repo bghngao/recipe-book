@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-10-18"
 title: Chinese Fish Cakes
 title_en: Chinese Fish Cakes
 title_ja: 中華風フィッシュケーキ
@@ -97,15 +98,19 @@ ingredients:
     amount_ja: 小さじ{qty}
 steps:
   - step_id: prepare-scallops
+    ingredients: [dried-scallops]
     en: "Prepare scallops: Soak dried scallops in warm water until softened, then finely chop."
     ja: "貝柱の下準備：干し貝柱をぬるま湯に浸してやわらかく戻し、細かく刻む。"
   - step_id: make-paste
+    ingredients: [white-fish, raw-shrimp]
     en: "Make seafood paste: Pat fish and shrimp dry, then process separately until sticky."
     ja: "すり身を作る：白身魚とえびの水気を拭き取り、それぞれ別々にフードプロセッサーにかけ、粘りが出るまですりつぶす。"
   - step_id: combine
+    ingredients: [dried-scallops, cilantro, green-onions]
     en: "Combine: Mix seafood paste, scallops, chopped cilantro, and green onions."
     ja: "混ぜ合わせる：魚とえびのすり身、貝柱、刻んだパクチーと青ねぎを混ぜる。"
   - step_id: season
+    ingredients: [egg, sugar, salt, chicken-bouillon-powder, white-pepper, cornstarch, water, sesame-oil]
     en: "Season: Gradually add all seasonings, water, and beaten egg."
     ja: "味付け：調味料、水、溶き卵を少しずつ加える。"
   - step_id: develop-texture

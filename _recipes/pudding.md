@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-05-12"
 title: Pudding
 title_en: Pudding
 title_ja: プリン
@@ -47,6 +48,7 @@ ingredients:
     unit: g
 steps:
   - step_id: heat-sugar
+    ingredients: [granulated-sugar, water]
     group: caramel
     en: "Add sugar and water to a pan, then heat over medium heat."
     ja: "鍋に砂糖と水を入れ、中火にかける。"
@@ -59,6 +61,7 @@ steps:
     en: "Caramelize the sugar until it turns brownish and the amount of bubbles usually reduces."
     ja: "砂糖が茶色くなり、泡の量が少なくなるまでカラメル化する。"
   - step_id: add-hot-water
+    ingredients: [hot-water]
     group: caramel
     en: "Add hot water in 2-3 additions while swirling the pan."
     ja: "お湯を2〜3回に分けて加え、その都度鍋をゆする。"
@@ -67,9 +70,11 @@ steps:
     en: "Pour the caramel evenly into custard cups."
     ja: "カスタードカップにカラメルを均等に注ぐ。"
   - step_id: beat-eggs
+    ingredients: [eggs]
     en: "Beat the eggs together while keeping the whisk at the bottom of the bowl. Avoid creating too many bubbles."
     ja: "泡立て器をボウルの底につけたまま卵を溶きほぐす。泡立てすぎないようにする。"
   - step_id: heat-milk
+    ingredients: [milk, granulated-sugar-filling]
     en: "Heat the milk and sugar in a pot until the sugar is fully dissolved. Do not boil."
     ja: "鍋で牛乳と砂糖を温め、砂糖を完全に溶かす。沸騰させない。"
   - step_id: combine

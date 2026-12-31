@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-10-18"
 title: The Very Best Granola
 title_en: The Very Best Granola
 title_ja: とびきりおいしいグラノーラ
@@ -68,12 +69,14 @@ steps:
     en: "Preheat the oven to 170°C."
     ja: "オーブンを170℃に予熱する。"
   - step_id: mix
+    ingredients: [old-fashioned-rolled-oats, raw-nuts-and-or-seeds, fine-grain-sea-salt, ground-cinnamon, coconut-oil-or-olive-oil, maple-syrup-or-honey, vanilla-extract]
     en: "In a bowl, mix the oats, nuts and/or seeds, salt, and cinnamon. Add the oil, maple syrup or honey, and vanilla extract, then mix well."
     ja: "ボウルにオーツ、ナッツ・種子、塩、シナモンを入れる。オイル、メープルシロップまたははちみつ、バニラエクストラクトを加え、よく混ぜる。"
   - step_id: bake
     en: "Spread the mixture on a baking sheet and bake for 21–24 minutes."
     ja: "天板に広げ、170℃のオーブンで21〜24分焼く。"
   - step_id: cool
+    ingredients: [dried-fruit, chocolate-chips, coconut-flakes]
     en: "Let cool for at least 45 minutes. Add any optional dried fruit, chocolate chips, or coconut flakes as desired."
     ja: "45分以上冷ます。お好みでドライフルーツ、チョコチップ、ココナッツフレークを加える。"
 ---

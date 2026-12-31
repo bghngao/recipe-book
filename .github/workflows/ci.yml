@@ -43,6 +43,8 @@ jobs:
         run: bundle exec github-pages versions
       - name: Build complete site
         run: bundle exec jekyll build --trace
+      - name: Test recipe quality checks
+        run: bundle exec ruby tests/recipe-quality.rb
       - name: Test site verifier
         run: bundle exec ruby tests/verify-site.rb
       - name: Verify recipe pages and assets

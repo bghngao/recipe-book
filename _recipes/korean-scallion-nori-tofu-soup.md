@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-10-09"
 title: Korean-Style Scallion, Nori & Tofu Soup
 title_en: Korean-Style Scallion, Nori & Tofu Soup
 title_ja: 小ねぎとのり、豆腐の韓国風スープ
@@ -55,12 +56,15 @@ yield:
   count: 2
 steps:
   - step_id: slice-scallion
+    ingredients: [scallion, silken-tofu]
     en: "Thinly slice the scallion into rounds. Cut the tofu into 1cm cubes and place it in a pot."
     ja: "小ねぎを小口切りにする。豆腐を1cm角に切り、鍋に入れる。"
   - step_id: start-broth
+    ingredients: [water, chicken-stock-powder, seasoned-nori]
     en: "Add the water and chicken stock powder. Tear the nori into small pieces and add it to the pot, then heat over medium heat."
     ja: "水、鶏がらスープの素、小さくちぎった味のりを加え、中火にかける。"
   - step_id: finish-soup
+    ingredients: [scallion, soy-sauce, sesame-oil]
     en: "Once the soup comes to a boil, reduce the heat to low. Add the scallion and soy sauce, then add a little sesame oil."
     ja: "沸騰したら弱火にし、小ねぎとしょうゆを入れ、ごま油を加える。"
 ---

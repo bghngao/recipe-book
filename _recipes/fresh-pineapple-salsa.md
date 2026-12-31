@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-01-10"
 title: Fresh Pineapple Salsa
 title_en: Fresh Pineapple Salsa
 title_ja: パイナップルサルサ
@@ -51,18 +52,23 @@ ingredients:
     amount_ja: '{qty}個（中）'
 steps:
   - step_id: grill
+    ingredients: [fresh-pineapple, red-bell-pepper, optional-jalapeno]
     en: "Grill pineapple, pepper, and jalapeño. Remove from grill."
     ja: "パイナップル、パプリカ、ハラペーニョをグリルで焼き、取り出す。"
   - step_id: chop-pineapple
+    ingredients: [fresh-pineapple]
     en: "Chop pineapple into medium pieces and place in a medium bowl."
     ja: "パイナップルを5mmくらいの大きさに切り、ボウルに入れる。"
   - step_id: remove-skins
+    ingredients: [red-bell-pepper, optional-jalapeno]
     en: "Remove skin and seeds from the pepper. Chop pepper medium, jalapeño finely, and add to bowl."
     ja: "パプリカの皮と種を取り除き、3mmくらいに刻む。ハラペーニョは細かく刻み、ボウルに加える。"
   - step_id: add-onion
+    ingredients: [red-onion, optional-fresh-cilantro, lime-juice]
     en: "Add onion, cilantro, and lime juice. Mix well."
     ja: "玉ねぎ、パクチー、ライム果汁を加え、よく混ぜる。"
   - step_id: season
+    ingredients: [sea-salt]
     en: "Season with salt to taste."
     ja: "塩で味を調える。"
 ---

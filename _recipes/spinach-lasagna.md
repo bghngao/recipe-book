@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-10-18"
 title: Spinach Lasagna
 title_en: Spinach Lasagna
 title_ja: ほうれん草のラザニア
@@ -82,18 +83,23 @@ steps:
     en: "Preheat the oven to 175°C. Have aluminum foil ready to cover the baking dish."
     ja: "オーブンを175℃に予熱する。焼き型を覆うアルミホイルを用意する。"
   - step_id: soak-noodles
+    ingredients: [lasagna-noodles]
     en: "Soak the lasagna noodles in hot water for 15 minutes. Rinse with cold water and drain."
     ja: "ラザニアシートを15分ほど熱湯につけ、冷水で洗って水気を切る。"
   - step_id: heat-oil
+    ingredients: [olive-oil, onion, garlic, pasta-sauce, italian-seasoning]
     en: "Heat the olive oil in a frying pan. Finely chop the onion and garlic and sauté for 5 minutes. Add the pasta sauce and Italian seasoning and simmer for 5–10 minutes, until slightly thickened."
     ja: "フライパンにオリーブオイルを熱し、みじん切りにした玉ねぎとにんにくを5分ほど炒める。パスタソースとイタリアンシーズニングを加え、少し煮詰まるまで5〜10分煮る。"
   - step_id: thaw-spinach
+    ingredients: [frozen-spinach, ricotta-cheese, mozzarella, parmesan, egg, salt]
     en: "Thaw the spinach and squeeze out the excess water. Mix with the ricotta, mozzarella, Parmesan, egg, and salt."
     ja: "ほうれん草を解凍して水気をしぼり、リコッタ、モッツァレラ、パルメザン、卵、塩と混ぜる。"
   - step_id: spread
+    ingredients: [pasta-sauce]
     en: "Spread one-quarter of the sauce in the baking dish."
     ja: "焼き型にソースの¼量を入れる。"
   - step_id: arrange-sheets
+    ingredients: [lasagna-noodles]
     en: "Arrange 3 lasagna sheets over the sauce. Spread a layer of the cheese mixture on top, then add another layer of sauce. Repeat with the remaining noodles, cheese mixture, and sauce."
     ja: "ラザニアシートを3枚置き、その上にチーズの混合物、さらにソースを重ねる。残りのラザニアシート、チーズの混合物、ソースも同様に重ねる。"
   - step_id: bake

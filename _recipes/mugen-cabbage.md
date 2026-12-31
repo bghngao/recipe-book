@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-10-09"
 title: Yamitsuki Cabbage
 title_en: Yamitsuki Cabbage
 title_ja: 無限キャベツ
@@ -48,15 +49,18 @@ yield:
   count: 2
 steps:
   - step_id: shred-cabbage
+    ingredients: [cabbage]
     en: "Finely shred the cabbage."
     ja: "キャベツを千切りにする。"
   - step_id: combine
+    ingredients: [cabbage, canned-tuna, mayonnaise, sesame-oil, chicken-bouillon-powder]
     en: "Put all ingredients except the pepper in a microwave-safe bowl and mix."
     ja: "耐熱ボウルにこしょう以外の材料をすべて入れ、混ぜる。"
   - step_id: cover
     en: "Cover loosely with plastic wrap and microwave at 600W for 2 minutes."
     ja: "ふんわりとラップをして、600Wの電子レンジで2分加熱する。"
   - step_id: season
+    ingredients: [pepper]
     en: "Stir, sprinkle with pepper, and serve."
     ja: "混ぜて、こしょうをふって完成。"
 ---

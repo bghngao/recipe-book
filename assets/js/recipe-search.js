@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const genreLabel = (genre, lang) => genres[genre]?.[lang] || genre || "";
 
   const normalise = value =>
-    String(value || "")
+    String(value || "").normalize("NFKC")
       .toLowerCase()
       .replace(/\(.*?\)/g, "")
       .replace(/（.*?）/g, "")
@@ -34,43 +34,50 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const unique = values => Array.from(new Set(values.filter(Boolean)));
 
-  const matchingIngredients = (recipe, query, normalisedQuery) => {
-    const ingredients = unique([
-      ...(recipe.ingredients_en || []),
-      ...(recipe.ingredients_ja || [])
-    ]);
-
-    return ingredients.filter(ingredient => {
-      const raw = String(ingredient || "");
-      return normalise(raw).includes(normalisedQuery) || raw.includes(query);
-    });
-  };
-
+  const filters = document.getElementById("filters");
+  const button = document.getElementById("filters-toggle");
+  const toggle = document.getElementById("search-toggle");
+  const row = document.getElementById("search-row");
+  let options = {};
+  let browsing = false;
+  const active = () => Object.values(options).some(Boolean);
   const recipeMatches = query => {
-    const trimmedQuery = query.trim();
-    const normalisedQuery = normalise(trimmedQuery);
-
-    if (!normalisedQuery) return [];
-
+    const terms = unique(normalise(query).split(/[\s,、]+/).filter(Boolean));
+    if (query.trim() && !terms.length) return [];
+    const favorites = options.favorite && RecipeBook.read("recipeBook:" + document.body.dataset.index + ":favorites", []);
     return recipes
+      .filter(recipe => {
+        if (options.genre && recipe.genre !== options.genre) return false;
+        if (options.photo && !recipe.photo) return false;
+        if (options.favorite && !(Array.isArray(favorites) && favorites.includes(recipe.url))) return false;
+        if (options.prep === "unknown") return recipe.prep == null;
+        return !options.prep || (Number.isFinite(recipe.prep) && recipe.prep <= Number(options.prep));
+      })
       .map(recipe => {
-        const titleEn = normalise(recipe.title_en || recipe.title || "");
-        const titleJa = normalise(recipe.title_ja || recipe.title || "");
-        const titleHit = titleEn.includes(normalisedQuery) || titleJa.includes(normalisedQuery);
-        const ingredientHits = matchingIngredients(recipe, trimmedQuery, normalisedQuery);
-
-        if (!titleHit && ingredientHits.length === 0) return null;
-
-        return {
-          recipe,
-          titleHit,
-          ingredientHits: ingredientHits.slice(0, 3)
-        };
+        const titles = [recipe.title_en || recipe.title, recipe.title_ja].map(normalise);
+        const ingredients = unique([...(recipe.ingredients_en || []), ...(recipe.ingredients_ja || [])]);
+        const hits = new Set();
+        let matched = 0;
+        for (const term of terms) {
+          const match = ingredients.filter(item => normalise(item).includes(term) ||
+            item.normalize("NFKC").toLowerCase().includes(term));
+          if (!match.length && !titles.some(title => title.includes(term))) return null;
+          if (match.length) matched++;
+          match.forEach(item => hits.add(item));
+        }
+        return { recipe, titleHit: terms.length > 0 && titles.some(t => t.includes(normalise(query))),
+          matched, ingredientHits: [...hits].slice(0, 3) };
       })
       .filter(Boolean)
       .sort((a, b) => {
-        /* Put direct title matches before ingredient-only matches, then alphabetise. */
-        if (a.titleHit !== b.titleHit) return a.titleHit ? -1 : 1;
+        if (options.order === "new") {
+          const order = (b.recipe.added || "").localeCompare(a.recipe.added || "");
+          if (order) return order;
+        }
+        if (!options.order) {
+          if (terms.length > 1 && a.matched !== b.matched) return b.matched - a.matched;
+          if (a.titleHit !== b.titleHit) return a.titleHit ? -1 : 1;
+        }
         return titleFor(a.recipe, currentLang).localeCompare(titleFor(b.recipe, currentLang), currentLang);
       });
   };
@@ -146,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const runSearch = query => {
     const q = query.trim();
-    if (!q) {
+    if (!q && !active() && !browsing) {
       hideResults();
       return;
     }
@@ -171,14 +178,67 @@ document.addEventListener("DOMContentLoaded", () => {
   searchInput.addEventListener("input", e => runSearch(e.target.value));
 
   searchInput.addEventListener("focus", () => {
-    if (searchInput.value.trim()) runSearch(searchInput.value);
+    if (searchInput.value.trim() || active()) runSearch(searchInput.value);
   });
+
+  if (filters) {
+    const setPanel = open => {
+      filters.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+      if (open) hideResults();
+    };
+    const translate = () => {
+      const ja = RecipeBook.lang() === "ja";
+      button.setAttribute("aria-label", ja ? "絞り込み" : "Filters");
+      filters.querySelectorAll("[data-en]").forEach(el => el.textContent = ja ? el.dataset.ja : el.dataset.en);
+      if (toggle) {
+        toggle.setAttribute("aria-label", ja ? "検索" : "Search");
+        document.getElementById("go-home").setAttribute("aria-label", ja ? "ホーム" : "Home");
+      } else {
+        document.querySelector(".book-title span").textContent = ja ? "料理本" : "Recipe Book";
+      }
+    };
+    translate();
+    document.addEventListener("languageChanged", translate);
+    toggle?.addEventListener("click", () => {
+      row.hidden = !row.hidden;
+      toggle.setAttribute("aria-expanded", String(!row.hidden));
+      if (!row.hidden) searchInput.focus();
+      else { hideResults(); setPanel(false); }
+    });
+    button.addEventListener("click", () => setPanel(filters.hidden));
+    filters.addEventListener("submit", event => {
+      event.preventDefault();
+      options = Object.fromEntries(new FormData(filters));
+      button.classList.toggle("filtered", active());
+      browsing = true;
+      setPanel(false);
+      runSearch(searchInput.value);
+    });
+    filters.addEventListener("reset", () => {
+      options = {};
+      browsing = false;
+      button.classList.remove("filtered");
+      setPanel(false);
+      runSearch(searchInput.value);
+    });
+    searchInput.addEventListener("focus", () => setPanel(false));
+    document.addEventListener("click", e => {
+      if (!row.contains(e.target)) setPanel(false);
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape" || filters.hidden) return;
+      setPanel(false);
+      button.focus();
+    });
+  }
 
   const handleSearchKeydown = e => {
     if (e.key === "Escape") {
+      browsing = false;
       searchInput.value = "";
-      hideResults();
       searchInput.focus();
+      hideResults();
       return;
     }
 
@@ -209,7 +269,7 @@ document.addEventListener("DOMContentLoaded", () => {
   searchResults.addEventListener("keydown", handleSearchKeydown);
 
   document.addEventListener("click", e => {
-    if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+    if (!toggle?.contains(e.target) && !row?.contains(e.target) && !searchInput.contains(e.target) && !searchResults.contains(e.target)) {
       hideResults();
     }
   });
@@ -221,6 +281,6 @@ document.addEventListener("DOMContentLoaded", () => {
       : "Search recipes or ingredients";
     searchInput.setAttribute("aria-label", searchInput.placeholder);
 
-    if (searchInput.value.trim()) runSearch(searchInput.value);
+    if (searchInput.value.trim() || active()) runSearch(searchInput.value);
   });
 });

@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-10-18"
 title: Best Classic Italian Tiramisu
 title_en: Best Classic Italian Tiramisu
 title_ja: 本格イタリアンティラミス
@@ -66,27 +67,33 @@ yield:
   max_count: 10
 steps:
   - step_id: beat-mascarpone
+    ingredients: [mascarpone-cheese]
     en: "Beat the cold mascarpone at medium speed for 30–60 seconds."
     ja: "冷たいマスカルポーネを中速で30〜60秒混ぜる。"
   - step_id: prepare-yolks
+    ingredients: [egg-yolks, granulated-sugar]
     en: "In a separate bowl, beat the egg yolks and granulated sugar at medium-high speed for about 2 minutes, until pale and fluffy. Do not overmix."
     ja: "別のボウルに卵黄とグラニュー糖を入れ、中高速で2分ほど混ぜる。白っぽくふわふわになったら止め、混ぜすぎないこと。"
   - step_id: combine-yolks
+    ingredients: [vanilla, salt]
     en: "Add the egg yolk mixture to the mascarpone, then add the salt and vanilla. Mix at medium speed just until combined, then use a rubber spatula to mix from the bottom of the bowl."
     ja: "卵黄の生地をマスカルポーネに加え、塩とバニラを入れる。中速で混ざるまで混ぜ、ボウルの底からゴムベラで混ぜる。"
   - step_id: whip-cream
+    ingredients: [heavy-cream]
     en: "In another bowl, whip the heavy cream until stiff peaks form. If it is underwhipped, the tiramisu will not hold its shape."
     ja: "別のボウルで生クリームを角が立つまで泡立てる。泡立てが足りないとティラミスが形を保てないので注意する。"
   - step_id: fold-cream
     en: "Gently fold the whipped cream into the mascarpone mixture with a rubber spatula, taking care not to deflate it."
     ja: "泡立てた生クリームをマスカルポーネの生地に加え、泡をつぶさないようにゴムベラで優しく混ぜる。"
   - step_id: dip
+    ingredients: [ladyfingers, strong-black-coffee]
     en: "Quickly dip both sides of the ladyfingers into the room-temperature coffee and arrange a layer in a serving dish."
     ja: "レディフィンガーの両面を常温のコーヒーにさっと浸し、器に並べる。"
   - step_id: first-layer
     en: "Spread half of the cream mixture over the ladyfingers."
     ja: "クリームの半量を広げる。"
   - step_id: second-layer
+    ingredients: [ladyfingers, strong-black-coffee]
     en: "Add another layer of ladyfingers quickly dipped in coffee on both sides."
     ja: "レディフィンガーの両面をコーヒーにさっと浸し、もう一段並べる。"
   - step_id: spread-cream
@@ -96,6 +103,7 @@ steps:
     en: "Refrigerate overnight."
     ja: "冷蔵庫で一晩冷やす。"
   - step_id: dust-cocoa
+    ingredients: [cocoa-powder]
     en: "Dust with cocoa powder just before serving."
     ja: "食べる直前にココアパウダーをかける。"
 ---

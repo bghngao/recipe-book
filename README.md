@@ -7,12 +7,13 @@ A bilingual static recipe blog built with Jekyll Markdown collections and ready 
 - Recipes live in the `_recipes` collection.
 - Recipe pages are generated as static pages at `/recipes/<recipe-name>/`.
 - English/Japanese language toggle is stored in `localStorage`.
-- One shared search bar finds recipes by recipe name or by ingredient names and optional search aliases.
+- Search by title, ingredients or aliases. Combine English and Japanese words with spaces or commas. Every term must match. Filters cover category, favorites, photos and known prep times. Choose Unspecified to find recipes without prep times. Sort by relevance, name or date added.
+- On a recipe, tap the magnifier for search. Choose **Cook** to see one step at a time. Swipe horizontally or use Back and Next. Ingredient amounts are scaled recipe totals, even when an ingredient is divided between steps. Mark done updates the recipe checklist. Closing saves the current step on this device for up to 24 hours. Finish clears the position. Recipes without instructions omit this mode.
 - Open **Recipe tools** above the ingredients to adjust quantities, keep the screen awake or reset the checklist. The collapsed row shows the current multiplier and a sun when the wake option is selected.
 - Type a multiplier or use − and + to adjust quantities in 0.5× steps starting at 0.5×. Press Enter or leave the field to apply a typed value. Quick presets offer ½×, 1×, 2× and 3×. The selection is remembered per recipe for 24 hours. Changing it preserves checklist progress after confirmation.
 
 ## Your device
-Use the star in the recipe breadcrumbs to add or remove a favorite. The homepage shows collapsible favorites and the last five distinct recipes on this browser. Clear history from Recently viewed. No sign-in or cross-device sync is involved.
+Use the star in the recipe header to add or remove a favorite. The homepage shows collapsible favorites and the last five distinct recipes on this browser. Clear history from Recently viewed. No sign-in or cross-device sync is involved.
 
 After one successful online installation, the service worker stores the book's text, shared index and controls. Viewed photos are cached separately on demand. Unseen photos, external fonts and GitHub submission may need connectivity. Private browsing and storage limits may prevent caching. Use Add to Home Screen or Install in a supporting browser. Close all tabs of the book and reopen online to activate a pending release.
 
@@ -24,7 +25,7 @@ Choose **Add recipe** on the homepage and enter the family passphrase. The same 
 
 This prompt discourages casual use. GitHub Pages serves public files, so the browser check can be bypassed and the verifier in `_config.yml` is public. Use a unique passphrase. The site never includes it in the issue or saves it with drafts. Drafts in session storage remain unencrypted. Public GitHub Issues can still be opened directly. Treat all submissions as untrusted, verify the contributor independently and keep publication subject to maintainer approval.
 
-Select a category and paste the ingredients and steps in English or Japanese. Existing recipes have **Add photos**, **Suggest an edit** and **Report a correction** below the instructions. Choose **Review draft**, then **Open GitHub**. Sign in if prompted, check the issue description, attach photos and submit on GitHub. Photos do not upload through the recipe website.
+Paste a whole recipe in English or Japanese. The first line supplies the title unless you enter one. Category is optional. Existing recipes have **Add photos**, **Suggest an edit** and **Report a correction** below the instructions. Choose **Review draft** to preview and copy it. To submit publicly, choose **Open GitHub**. Sign in if prompted, check the issue description, attach photos and submit on GitHub. Photos do not upload through the recipe website.
 
 Issues are public immediately upon submission. Anyone with a photo link may be able to access the file as soon as it uploads. Use photos you can share and remove private information and location metadata first. Short drafts travel in a GitHub URL and can appear in browser history. Long drafts use a copy-and-paste step. Replace the issue description with the full copied draft before submitting. If clipboard access is blocked, select and copy the displayed text manually. If the new tab fails to open or the text is missing after sign-in, the review screen retains the full draft and a retry link.
 
@@ -49,6 +50,7 @@ title: Example Recipe
 title_en: Example Recipe
 title_ja: 例のレシピ
 genre: main
+added: "2026-01-10"
 order: 1
 ingredients:
   - id: butter
@@ -69,6 +71,7 @@ ingredients:
     amount_ja: 適量
 steps:
   - step_id: melt-butter
+    ingredients: [butter]
     en: "Melt [[butter.quantity]]g of butter."
     ja: "バター[[butter.quantity]]gを溶かす。"
 ---
@@ -79,6 +82,7 @@ Start with an existing bilingual recipe body. Inside each language section, unde
 Jekyll generates the rows and search index from the same list. Use optional top-level
 `aliases_en` and `aliases_ja` lists for additional search terms.
 
+- Set `added` to the first publication date as a quoted YYYY-MM-DD string. Keep it unchanged for edits. In each step, list the IDs of ingredients used there under `ingredients`. Omit the list for steps like preheating. The verifier rejects broken references and flags possible translation, scaling, duplication and ingredient coverage issues for review.
 - Give each row a unique, stable ID. For separate groups, add a `group` to each row and pass the matching `group="crust"` etc. to the include in both languages. Keep the groups in source order for the checklist.
 - Use integers, decimals, fractions such as `"1/2"`, or common eighth-fraction glyphs. A shared `unit` is appended verbatim, including any leading space.
 - For English count nouns, set `unit_en` and `plural_en` (for example, `can` and `cans`) with `amount_ja`. For localized amounts, use `{qty}` for `quantity` and `{extra}` for a second value such as a range endpoint or equivalent weight. See banana bread and tiramisu. Leave qualitative amounts as plain text.

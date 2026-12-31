@@ -156,3 +156,12 @@ test("continues keyboard navigation after focus moves into search results", asyn
   assert.equal(input.value, "");
   assert.equal(results.hidden, true);
 });
+
+test("requires all mixed-language terms, including Japanese comma separators", async () => {
+  const { input, results } = await loadSearch("en");
+  for (const [query, count] of [["plantation、紅茶", 1], ["black tea", 2], ["black、coffee", 0]]) {
+    input.value = query;
+    input.listeners.get("input")({ target: input });
+    assert.equal(results.querySelectorAll("a").length, count);
+  }
+});

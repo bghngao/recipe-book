@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-11-13"
 title: Rich Black Sesame Panna Cotta
 title_en: Rich Black Sesame Panna Cotta
 title_ja: 濃厚黒胡麻パンナコッタ
@@ -49,15 +50,18 @@ yield:
   ramekins: 4
 steps:
   - step_id: combine-cream
+    ingredients: [heavy-cream, whole-milk, granulated-sugar, salt]
     en: "Combine the cream, milk, sugar, and salt in a small saucepan."
     ja: "小鍋に生クリーム、牛乳、グラニュー糖、塩を入れる。"
   - step_id: heat-mixture
     en: "Heat over medium-low heat, stirring gently until the sugar dissolves and the mixture reaches about 80°C. Do not boil."
     ja: "弱めの中火にかけ、やさしく混ぜながらグラニュー糖を溶かし、沸騰させずに約80°Cまで温める。"
   - step_id: remove-from-heat
+    ingredients: [zelice-powdered-gelatin]
     en: "Remove from the heat. Gradually sprinkle in the gelatin, stirring until completely dissolved. Zelice needs no blooming."
     ja: "火から下ろし、粉ゼラチンを少しずつ振り入れ、完全に溶けるまで混ぜる。ゼライスは水でふやかす必要はない。"
   - step_id: stir-sesame
+    ingredients: [roasted-ground-black-sesame]
     en: "Stir in the ground black sesame gently for 30–60 seconds. Do not blend or strain."
     ja: "黒すりごまを加え、30〜60秒ほどやさしく混ぜる。ミキサーにかけたり、こしたりしない。"
   - step_id: fill-cups

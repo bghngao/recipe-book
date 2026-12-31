@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-01-10"
 title: Kalua Pig
 title_en: Kalua Pig (Hawaiian Pulled Pork)
 title_ja: カルアポーク
@@ -26,6 +27,7 @@ steps:
     en: "Preheat the oven to 165°C."
     ja: "オーブンを165℃に予熱する。"
   - step_id: rub-pork
+    ingredients: [pork-butt, sea-salt, liquid-smoke]
     en: "Rub the pork with liquid smoke and sea salt."
     ja: "豚肉にリキッドスモークと岩塩をすり込む。"
   - step_id: wrap-pork

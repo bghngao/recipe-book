@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-01-15"
 title: Baked Pork Tenderloin
 title_en: Baked Pork Tenderloin
 title_ja: オーブン焼き豚ヒレ
@@ -73,6 +74,7 @@ ingredients:
     amount_ja: 小さじ{qty}
 steps:
   - step_id: marinate
+    ingredients: [pork-tenderloin, sea-salt, black-pepper]
     en: "Marinate pork with salt and pepper for 12-24 hours."
     ja: "豚肉に塩とこしょうをまぶし、12〜24時間マリネする。"
   - step_id: preheat-oven
@@ -82,15 +84,18 @@ steps:
     en: "Line baking sheet with aluminium foil."
     ja: "天板にアルミホイルを敷く。"
   - step_id: mix-herbs
+    ingredients: [garlic-powder, dried-basil, dried-oregano, dried-thyme, dried-parsley, dried-sage]
     en: "In a bowl, combine garlic, basil, oregano, thyme, parsley, and sage. Set aside."
     ja: "ボウルにガーリック、バジル、オレガノ、タイム、パセリ、セージを合わせておく。"
   - step_id: sear
+    ingredients: [olive-oil]
     en: "In a large frying pan, quickly sear all sides of pork."
     ja: "大きめのフライパンで豚肉の全面を強火で素早く焼き付ける。"
   - step_id: transfer
     en: "Transfer to aluminium foil."
     ja: "アルミホイルの上に移す。"
   - step_id: coat-herbs
+    ingredients: [butter]
     en: "Coat with herb mix. Add butter on top."
     ja: "ハーブミックスをまぶし、上にバターをのせる。"
   - step_id: bake

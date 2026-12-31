@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-05-12"
 title: Vietnamese Steamed Egg Meatloaf
 title_en: Vietnamese Steamed Egg Meatloaf
 title_ja: ベトナム風蒸し卵ミートローフ
@@ -89,18 +90,22 @@ aliases_en:
   - Ground chicken
 steps:
   - step_id: rehydrate-mushrooms
+    ingredients: [dried-woodear-mushroom, dried-shiitake-mushroom, mung-bean-noodle]
     en: "Rehydrate the dried mushrooms and mung bean noodle."
     ja: "乾燥きのこと緑豆春雨を水で戻す。"
   - step_id: slice-mushrooms
+    ingredients: [dried-woodear-mushroom, dried-shiitake-mushroom]
     en: "Thinly slice the woodear mushroom, and mince the shiitake mushroom."
     ja: "きくらげは細切りにし、干ししいたけはみじん切りにする。"
   - step_id: coat-dish
+    ingredients: [cooking-oil]
     en: "Coat a steaming dish with cooking oil."
     ja: "蒸し皿に油を薄く塗る。"
   - step_id: dish-depth
     en: "Note: Shallower dishes will cook faster."
     ja: "メモ：浅い皿を使うと火が通りやすい。"
   - step_id: mix
+    ingredients: [ground-pork-or-chicken, dried-woodear-mushroom, dried-shiitake-mushroom, mung-bean-noodle, eggs, small-onion, garlic, white-pepper, fish-sauce, soy-sauce, salt, sugar]
     en: "Mix together all ingredients except the egg yolks in a large bowl."
     ja: "卵黄以外の材料を大きなボウルでよく混ぜる。"
   - step_id: fill-dish
@@ -110,6 +115,7 @@ steps:
     en: "Steam on high heat for 20 minutes."
     ja: "強火で20分蒸す。"
   - step_id: brush-top
+    ingredients: [egg-yolks]
     en: "Brush the top with egg yolk and steam for another 5 minutes, or until the yolk is set."
     ja: "表面に卵黄を塗り、卵黄が固まるまでさらに5分蒸す。"
   - step_id: turn-off-heat

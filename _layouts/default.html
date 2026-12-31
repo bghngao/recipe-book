@@ -20,15 +20,25 @@
 
     <!-- Language Toggle Row (top, centered) -->
     <div class="header-toggle-row">
+      {% if page.collection == "recipes" %}
+        <a href="{{ '/' | relative_url }}" class="nav-action" id="go-home" aria-label="Home">{% include icon.html name="back" %}</a>
+        <button id="search-toggle" class="nav-action" aria-expanded="false" aria-controls="search-row" aria-label="Search">{% include icon.html name="search" %}</button>
+        <button id="favorite" type="button" class="nav-action" hidden aria-label="Favorite" aria-pressed="false">{% include icon.html name="star" %}</button>
+        {% if page.steps.size > 0 %}
+          <button id="cook-start" hidden>{% include icon.html name="cook" %}<span>Cook</span></button>
+        {% endif %}
+      {% else %}
+        <span class="book-title">{% include icon.html name="book" %}<span>Recipe Book</span></span>
+      {% endif %}
       <button id="toggle-btn" aria-label="Toggle language">
-        <span class="lang-badge" data-lang="en">🇺🇸 EN</span>
+        <span class="lang-badge" data-lang="en">EN</span>
         <span class="divider">|</span>
-        <span class="lang-badge" data-lang="ja">🇯🇵 日本語</span>
+        <span class="lang-badge" data-lang="ja">日本語</span>
       </button>
     </div>
 
     <!-- Centered Search Row -->
-    <div class="header-search-row">
+    <div class="header-search-row" id="search-row"{% if page.collection == "recipes" %} hidden{% endif %}>
       <div class="header-search-wrap" role="search">
         <label for="header-search" class="visually-hidden header-search-label">Search recipes by name or ingredient</label>
         <input
@@ -41,6 +51,7 @@
           aria-expanded="false">
         <ul id="header-search-results" class="header-search-results" role="listbox" aria-labelledby="header-search" hidden></ul>
       </div>
+      {% include filters.html %}
     </div>
   </header>
 
@@ -68,7 +79,7 @@
   {% endif %}
 
   {% if page.collection == "recipes" %}
-  <button id="favorite" type="button" hidden aria-pressed="false"></button>
+  {% if page.steps.size > 0 %}{% include cook.html %}{% endif %}
   <section class="recipe-tools" aria-label="Recipe tools" hidden>
     <details>
       <summary>
@@ -125,6 +136,7 @@
   <script src="{{ '/assets/js/lang-toggle.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/recipe-search.js' | relative_url }}"></script>
   {% if page.collection == "recipes" %}
+  <script src="{{ '/assets/js/cook.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/recipe-tools.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/recipe-scaling.js' | relative_url }}"></script>
   {% if page.photos.size > 0 %}

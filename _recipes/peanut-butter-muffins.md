@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-10-18"
 title: Peanut Butter Muffins
 title_en: Peanut Butter Muffins
 title_ja: ピーナッツバターマフィン
@@ -60,9 +61,11 @@ steps:
     en: "Preheat the oven to 180°C and prepare [[page.yield.count]]–[[page.yield.max_count]] muffin cups."
     ja: "オーブンを180℃に予熱し、マフィン型を[[page.yield.count]]〜[[page.yield.max_count]]個用意する。"
   - step_id: mix-wet
+    ingredients: [peanut-butter, egg, milk, vanilla, sugar]
     en: "Mix the peanut butter, egg, milk, vanilla, and sugar together."
     ja: "ピーナッツバター、卵、牛乳、バニラ、砂糖を混ぜ合わせる。"
   - step_id: mix-dry
+    ingredients: [flour, baking-powder, salt]
     en: "Combine the flour, baking powder, and salt, then mix into the wet ingredients just until combined."
     ja: "小麦粉、ベーキングパウダー、塩を合わせ、液体の材料に加えて粉気がなくなるまで混ぜる。"
   - step_id: bake

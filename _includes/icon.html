@@ -1,0 +1,21 @@
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+{% case include.name %}
+{% when 'back' %}<path d="M20 12H4m7-7-7 7 7 7"/>
+{% when 'search' %}<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+{% when 'filter' %}<path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/>
+{% when 'star' %}<path d="m12 2 3 6.5 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1z"/>
+{% when 'close' %}<path d="M6 6l12 12M6 18 18 6"/>
+{% when 'add' %}<path d="M12 4v16M4 12h16"/>
+{% when 'next' %}<path d="m9 5 7 7-7 7"/>
+{% when 'prev' %}<path d="m15 5-7 7 7 7"/>
+{% when 'cook' %}<path d="M6 16V11a4 4 0 0 1 1-8 6 6 0 0 1 10 0 4 4 0 0 1 1 8v5zM6 20h12"/>
+{% when 'book' %}<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+{% when 'sun' %}<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>
+{% when 'starters' %}<path d="M5 19C-1 7 11 8 20 3c1 11-3 19-15 16Zm-2 3 12-11"/>
+{% when 'soup' %}<path d="M2 12h20a10 9 0 0 1-20 0ZM8 8Q6 6 8 3m5 5q-2-2 0-5m5 5q-2-2 0-5"/>
+{% when 'main' %}<circle cx="12" cy="12" r="6"/><path d="M2 3v7l2 2v9M5 3v6m17-6q-5 5-2 10h2m0-10v18"/>
+{% when 'dessert' %}<path d="m3 11 12-7q5 1 6 7v9H3Zm0 0h18M3 15h18"/>
+{% when 'sauce' %}<path d="M4 10h16l-3 10H7zM7 10l-4-7m14 7 4-6"/>
+{% when 'drink' %}<path d="M5 7h14l-2 14H7zM11 13l4-10h5M6 13h12"/>
+{% endcase %}
+</svg>

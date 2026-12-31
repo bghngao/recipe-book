@@ -13,7 +13,7 @@
         data-en="{{ page.title_en | escape }}" data-ja="{{ page.title_ja | escape }}">
   <header>
     <h2 id="submission-title"></h2>
-    <button type="button" id="submission-close">×</button>
+    <button type="button" id="submission-close">{% include icon.html name="close" %}</button>
   </header>
   <form id="submission-access" data-salt="{{ site.submission_salt }}" data-verifier="{{ site.submission_verifier }}">
     <label>
@@ -27,16 +27,20 @@
   <div id="submission-editor" hidden>
     <p class="submission-note" data-label="note"></p>
     <form>
+      <label>
+        <span id="submission-prompt"></span>
+        <textarea id="submission-text" rows="6"></textarea>
+      </label>
       {% if page.collection == "recipes" %}
         <strong id="submission-recipe"></strong>
       {% else %}
         <label>
           <span data-label="name"></span>
-          <input id="submission-name" maxlength="100" required>
+          <input id="submission-name" maxlength="100">
         </label>
         <label>
           <span data-label="category"></span>
-          <select id="submission-category" required>
+          <select id="submission-category">
             <option value="" data-label="choose"></option>
             {% for entry in site.data.genres %}
               <option value="{{ entry[0] }}" data-en="{{ entry[1].en | escape }}" data-ja="{{ entry[1].ja | escape }}"></option>
@@ -44,17 +48,18 @@
           </select>
         </label>
       {% endif %}
-      <label>
-        <span id="submission-prompt"></span>
-        <textarea id="submission-text" rows="6"></textarea>
-      </label>
       <button class="submission-primary" type="submit" data-label="continue"></button>
       <p class="submission-note" id="submission-storage" role="status"></p>
       <button type="button" id="submission-clear" data-label="clear"></button>
     </form>
     <div id="submission-review" hidden>
+      <article id="submission-preview">
+        <h3 id="submission-preview-title"></h3>
+        <small id="submission-preview-category"></small>
+        <p id="submission-preview-text"></p>
+      </article>
       <p id="submission-instructions" tabindex="-1"></p>
-      <textarea id="submission-body" rows="6" readonly aria-labelledby="submission-title" aria-describedby="submission-instructions"></textarea>
+      <textarea hidden id="submission-body" rows="6" readonly aria-labelledby="submission-title" aria-describedby="submission-instructions"></textarea>
       <button type="button" id="submission-copy" data-label="copy"></button>
       <p id="submission-status" role="status"></p>
       <a class="submission-primary" id="submission-link" target="_blank" rel="noopener noreferrer" data-label="open"></a>

@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-01-10"
 title: Butter Mochi
 title_en: Butter Mochi
 title_ja: バター餅
@@ -60,12 +61,15 @@ steps:
     en: "Preheat oven to 180°C"
     ja: "オーブンを180°Cに予熱する。"
   - step_id: butter-pan
+    ingredients: [butter]
     en: "Butter a 9×13-inch (22×33cm) baking pan and line with parchment paper."
     ja: "9×13インチ（22×33cm）のベーキングパンにバターを塗り、クッキングシートを敷く。"
   - step_id: mix-dry
+    ingredients: [granulated-sugar, baking-powder, salt, mochiko-flour]
     en: "Mix together sugar, baking powder, and salt. Sift in mochiko flour."
     ja: "砂糖、ベーキングパウダー、塩を混ぜ合わせ、もち粉をふるい入れる。"
   - step_id: add-eggs
+    ingredients: [eggs, whole-milk, coconut-milk, butter, vanilla-extract]
     en: "Add in eggs, milk, coconut milk, butter, vanilla extract. Mix until smooth, then pour into pan."
     ja: "卵、牛乳、ココナッツミルク、バター、バニラエッセンスを加え、なめらかになるまで混ぜたらパンに流し込む。"
   - step_id: bake
