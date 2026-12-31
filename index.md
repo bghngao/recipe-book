@@ -8,6 +8,9 @@ title: Home
 <!-- ================= ENGLISH ================= -->
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">🍲 Recipe Book</h1>
+  <div class="submission-actions">
+    <a data-submit-recipe="new-recipe" href="https://github.com/{{ site.repository }}/issues/new?template=new-recipe.md">＋ Add recipe</a>
+  </div>
 
   {% for genre in genres %}
     {% assign recipes = site.recipes | where: "genre", genre | sort: "order" %}
@@ -41,6 +44,9 @@ title: Home
 <!-- ================= JAPANESE ================= -->
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">🍲 料理本</h1>
+  <div class="submission-actions">
+    <a data-submit-recipe="new-recipe" href="https://github.com/{{ site.repository }}/issues/new?template=new-recipe.md">＋ レシピを追加</a>
+  </div>
 
   {% for genre in genres %}
     {% assign recipes = site.recipes | where: "genre", genre | sort: "order" %}

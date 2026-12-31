@@ -6,6 +6,7 @@ import shutil
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import sync_playwright, expect
 
@@ -50,6 +51,81 @@ def verify(site, error=None):
         assert not result.returncode, result.stderr
 
 
+def exercise_submissions(page):
+    # Capture the real popup URL without sending recipe data to GitHub.
+    page.context.route("https://github.com/**", lambda route: route.fulfill(body="Issue editor"))
+
+    def open_issue():
+        with page.context.expect_page() as popup:
+            page.locator("#submission button[type=submit]").tap()
+        tab = popup.value
+        tab.wait_for_load_state()
+        url = urlsplit(tab.url)
+        tab.close()
+        assert url.netloc == "github.com" and url.path == "/bghngao/recipe-book/issues/new"
+        return parse_qs(url.query)
+
+    page.goto(BASE + "?lang=en")
+    add = page.locator(".lang.active [data-submit-recipe=new-recipe]")
+    add.tap()
+    modal = page.locator("#submission")
+    assert modal.evaluate("d => d.scrollWidth <= d.clientWidth && d.clientWidth <= innerWidth")
+    page.locator("#submission button[type=submit]").tap()
+    expect(page.locator("#submission-name")).to_be_focused()
+    page.fill("#submission-name", "Peach & cream")
+    page.select_option("#submission-category", "dessert")
+    notes = page.locator("#submission-text")
+    notes.fill("1 peach\nAdd cream.")
+    query = open_issue()
+    assert query["title"] == ["Add recipe — Peach & cream"]
+    assert "Category: dessert" in query["body"][0]
+    page.keyboard.press("Escape")
+    page.locator("#toggle-btn").tap()
+    add.tap()
+    expect(page.locator("#submission-title")).to_have_text("レシピを追加")
+    expect(notes).to_have_value("1 peach\nAdd cream.")
+    long_text = "材料と作り方" * 100
+    notes.fill(long_text)
+    page.locator("#submission button[type=submit]").tap()
+    body = page.input_value("#submission-body")
+    assert body.endswith(long_text)
+    assert "body=" not in page.get_attribute("#submission-link", "href")
+    page.evaluate("""Object.defineProperty(navigator, "clipboard", {
+        value: {writeText: async text => {window.copied = text}}
+    })""")
+    page.locator("#submission-copy").tap()
+    assert page.evaluate("window.copied") == body
+    page.evaluate("() => { navigator.clipboard.writeText = async () => {throw Error()} }")
+    page.locator("#submission-copy").tap()
+    expect(page.locator("#submission-body")).to_be_focused()
+    assert page.locator("#submission-body").evaluate("t => t.selectionEnd === t.value.length")
+    page.locator("#submission-back").tap()
+    expect(notes).to_have_value(long_text)
+    page.locator("#submission-close").tap()
+    expect(modal).to_be_hidden()
+
+    page.goto(BASE + "recipes/banana-bread/?lang=ja")
+    photos = page.locator("[data-submit-recipe=add-photos]")
+    expect(photos).to_have_text("写真を追加")
+    photos.tap()
+    expect(page.locator("#submission-recipe")).to_have_text("バナナブレッド")
+    query = open_issue()
+    assert query["template"] == ["add-photos.md"]
+    assert "Recipe: /recipes/banana-bread/" in query["body"][0]
+    page.locator("#submission-close").tap()
+    page.locator("#toggle-btn").tap()
+    expect(photos).to_have_text("Add photos")
+    for action in ["edit-recipe", "correction"]:
+        page.locator(f"[data-submit-recipe={action}]").tap()
+        expect(notes).to_have_value("")
+        notes.fill("   ")
+        page.locator("#submission button[type=submit]").tap()
+        assert not notes.evaluate("t => t.validity.valid")
+        notes.fill("Use two bananas")
+        assert open_issue()["template"] == [action + ".md"]
+        page.locator("#submission-close").tap()
+
+
 def exercise(site, browser):
     missed = set()
     errors = []
@@ -73,6 +149,7 @@ def exercise(site, browser):
     })""")
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(8000)
+    exercise_submissions(page)
     page.goto(BASE + "recipes/butter-mochi/")
     expect(page.locator(".recipe-photos, script[src$='recipe-photos.js']")).to_have_count(0)
     page.goto(BASE + "recipes/pudding/")

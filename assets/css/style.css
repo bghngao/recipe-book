@@ -758,3 +758,115 @@ body:has(.recipe-photos dialog[open]) {
   outline: 3px solid var(--accent-pink);
   outline-offset: 2px;
 }
+
+/* Public GitHub submissions */
+.submission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1rem;
+  margin: 0 auto;
+  max-width: 512px;
+}
+
+.submission-actions a,
+#submission button,
+#submission .submission-primary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.submission-actions a[data-submit-recipe="new-recipe"],
+#submission .submission-primary {
+  border-radius: 24px;
+  padding: 0 1.25rem;
+  color: #fffef2;
+  background: var(--text-primary);
+  text-decoration: none;
+}
+
+#submission {
+  box-sizing: border-box;
+  width: min(31rem, 94vw);
+  max-height: 90dvh;
+  padding: 1.25rem;
+  color: var(--text-primary);
+  background: #fffef2;
+  border: 0;
+  border-radius: 18px;
+  overscroll-behavior: contain;
+}
+
+#submission::backdrop {
+  background: #101c3299;
+}
+
+body:has(#submission[open]) {
+  overflow: hidden;
+}
+
+#submission header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+#submission h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+#submission button {
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
+
+#submission #submission-close {
+  width: 44px;
+  font-size: 1.75rem;
+}
+
+#submission label {
+  display: block;
+  margin: 0.85rem 0;
+  font-weight: 600;
+}
+
+#submission :is(input, textarea, select) {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 0.35rem;
+  min-height: 44px;
+  padding: 0.65rem;
+  font: inherit;
+  font-weight: 400;
+  border: 1px solid var(--accent-border);
+  border-radius: 9px;
+  background: white;
+  color: inherit;
+}
+
+#submission .submission-primary {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+#submission .submission-note {
+  margin-bottom: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+#submission :focus-visible,
+.submission-actions a:focus-visible {
+  outline: 3px solid var(--accent-pink);
+  outline-offset: 2px;
+}

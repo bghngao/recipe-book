@@ -1,0 +1,51 @@
+{% assign issue_url = "https://github.com/" | append: site.repository | append: "/issues/new" %}
+{% if page.collection == "recipes" %}
+  <footer class="submission-actions">
+    <a data-submit-recipe="add-photos" href="{{ issue_url }}?template=add-photos.md">Add photos</a>
+    <a data-submit-recipe="edit-recipe" href="{{ issue_url }}?template=edit-recipe.md">Suggest an edit</a>
+    <a data-submit-recipe="correction" href="{{ issue_url }}?template=correction.md">Report a correction</a>
+  </footer>
+{% endif %}
+
+<dialog id="submission" aria-labelledby="submission-title" data-issue-url="{{ issue_url }}"
+        data-recipe="{{ page.url | escape }}" data-genre="{{ page.genre | escape }}"
+        data-en="{{ page.title_en | escape }}" data-ja="{{ page.title_ja | escape }}">
+  <header>
+    <h2 id="submission-title"></h2>
+    <button type="button" id="submission-close">×</button>
+  </header>
+  <p class="submission-note" data-label="note"></p>
+  <form>
+    {% if page.collection == "recipes" %}
+      <strong id="submission-recipe"></strong>
+    {% else %}
+      <label>
+        <span data-label="name"></span>
+        <input id="submission-name" maxlength="100" required>
+      </label>
+      <label>
+        <span data-label="category"></span>
+        <select id="submission-category" required>
+          <option value="" data-label="choose"></option>
+          {% assign genres = "starters,soup,main,dessert,sauce,drink" | split: "," %}
+          {% for genre in genres %}
+            <option value="{{ genre }}" data-label="{{ genre }}"></option>
+          {% endfor %}
+        </select>
+      </label>
+    {% endif %}
+    <label>
+      <span id="submission-prompt"></span>
+      <textarea id="submission-text" rows="6"></textarea>
+    </label>
+    <button class="submission-primary" type="submit" data-label="continue"></button>
+  </form>
+  <div id="submission-long" hidden>
+    <p data-label="long"></p>
+    <textarea id="submission-body" rows="6" readonly aria-labelledby="submission-title"></textarea>
+    <button type="button" id="submission-copy" data-label="copy"></button>
+    <p id="submission-status" role="status"></p>
+    <a class="submission-primary" id="submission-link" target="_blank" rel="noopener noreferrer" data-label="open"></a>
+    <button type="button" id="submission-back" data-label="back"></button>
+  </div>
+</dialog>

@@ -11,6 +11,18 @@ A bilingual static recipe blog built with Jekyll Markdown collections and ready 
 - Open **Recipe tools** above the ingredients to adjust quantities, keep the screen awake or reset the checklist. The collapsed row shows the current multiplier and a sun when the wake option is selected.
 - Type a multiplier or use − and + to adjust quantities in 0.5× steps starting at 0.5×. Press Enter or leave the field to apply a typed value. Quick presets offer ½×, 1×, 2× and 3×. The selection is remembered per recipe for 24 hours. Changing it preserves checklist progress after confirmation.
 
+## Submit from a phone
+
+Choose **Add recipe** on the homepage, select a category, and paste the ingredients and steps in English or Japanese. Existing recipes have **Add photos**, **Suggest an edit** and **Report a correction** below the instructions. Continue to GitHub, sign in if prompted, attach your photos in the issue editor, review the draft and submit it there. Photos do not upload through the recipe website.
+
+Issues and attachments are public. Use photos you can share and remove private information and location metadata first. Short drafts travel in a GitHub URL and can appear in browser history. Long drafts use a copy-and-paste step. Replace the issue description with the full copied draft before submitting. If clipboard access is blocked, select and copy the displayed text manually. Keep the original tab open until GitHub has your complete draft. The form keeps text only while the page stays open.
+
+### Process a submission with Codex
+
+A maintainer reviews the issue and explicitly requests the repository skill in Codex. For example, use `$recipe-management Process issue #123 and prepare a pull request` with the actual issue number. You can also provide a recipe and photos directly in Codex. The skill lives in `.agents/skills/recipe-management/SKILL.md`. Open a new Codex session in this repository after merging if it is not yet listed.
+
+Creating an issue does not run Codex, grant write access or publish anything. The maintainer checks the bilingual PR and test results before merging. GitHub Pages publishes after merge. The Markdown templates are available from GitHub's issue chooser once merged into the default branch.
+
 ## Add a recipe
 
 Create a Markdown file in `_recipes/` with front matter like:
