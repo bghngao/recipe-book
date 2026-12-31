@@ -1,5 +1,6 @@
 """Build isolated photo fixtures and exercise actual Jekyll pages in Chromium."""
 import base64
+import hashlib
 import os
 import re
 import shutil
@@ -12,6 +13,7 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "http://localhost/recipe-book/"
+TEST_PASS = "fixture-passphrase"
 # Small 4:3 PNG for testing image decoding, independent of the family's photos.
 PNG = base64.b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAAEElEQVR4nGMwTJoIRww4OQAGng2xjRxlDAAAAABJRU5ErkJggg=="
@@ -21,6 +23,13 @@ PNG = base64.b64decode(
 def build(site):
     for name in ["_config.yml", "index.md", "robots.txt"]:
         shutil.copy(ROOT / name, site)
+    # Exercise the real browser check without publishing the family passphrase.
+    config = site / "_config.yml"
+    salt = "fixture-salt"
+    digest = hashlib.pbkdf2_hmac("sha256", TEST_PASS.encode(), salt.encode(), 600000)
+    verifier = base64.b64encode(digest).decode()
+    settings = re.sub(r"^submission_salt:.*$", f'submission_salt: "{salt}"', config.read_text(), flags=re.M)
+    config.write_text(re.sub(r"^submission_verifier:.*$", f'submission_verifier: "{verifier}"', settings, flags=re.M))
     for name in ["_data", "_layouts", "_includes", "scripts", "assets"]:
         shutil.copytree(ROOT / name, site / name, ignore=shutil.ignore_patterns("recipes"))
     (site / "_recipes").mkdir()
@@ -55,8 +64,21 @@ def exercise_submissions(page):
     # Capture the real popup URL without sending recipe data to GitHub.
     page.context.route("https://github.com/**", lambda route: route.fulfill(body="Issue editor"))
 
+    password = page.locator("#submission-passphrase")
+    editor = page.locator("#submission-editor")
+
+    def unlock():
+        expect(password).to_be_visible()
+        expect(password).to_have_value("")
+        expect(editor).to_be_hidden()
+        expect(page.locator("#submission-link")).not_to_have_attribute("href", re.compile(".+"))
+        password.fill(TEST_PASS)
+        password.press("Enter")
+        expect(editor).to_be_visible()
+        expect(password).to_have_value("")
+
     def open_issue():
-        page.locator("#submission button[type=submit]").tap()
+        page.locator("#submission-editor button[type=submit]").tap()
         expect(page.locator("#submission-copy")).to_be_visible()
         link = page.locator("#submission-link")
         # A cancelled navigation must leave a usable draft and retry link.
@@ -70,14 +92,25 @@ def exercise_submissions(page):
         url = urlsplit(tab.url)
         tab.close()
         assert url.netloc == "github.com" and url.path == "/bghngao/recipe-book/issues/new"
+        assert TEST_PASS not in url.query
         return parse_qs(url.query)
 
     page.goto(BASE + "?lang=en")
     add = page.locator(".lang.active [data-submit-recipe=new-recipe]")
+    expect(page.locator("[data-submit-recipe][href]")).to_have_count(0)
     add.tap()
+    expect(password).to_be_focused()
+    expect(page.locator("#submission input:visible")).to_have_count(1)
+    password.press("Enter")
+    expect(editor).to_be_hidden()
+    password.fill("wrong")
+    page.locator("#submission-access button").tap()
+    expect(page.locator("#submission-error")).to_contain_text("Incorrect")
+    expect(editor).to_be_hidden()
+    unlock()
     modal = page.locator("#submission")
     assert modal.evaluate("d => d.scrollWidth <= d.clientWidth && d.clientWidth <= innerWidth")
-    page.locator("#submission button[type=submit]").tap()
+    page.locator("#submission-editor button[type=submit]").tap()
     expect(page.locator("#submission-name")).to_be_focused()
     page.fill("#submission-name", "Peach & cream")
     page.select_option("#submission-category", "dessert")
@@ -86,9 +119,11 @@ def exercise_submissions(page):
     expect(page.locator("#submission .submission-note").first).to_contain_text("public as soon")
     page.reload()
     add.tap()
+    unlock()
     expect(page.locator("#submission-name")).to_have_value("Peach & cream")
     expect(page.locator("#submission-category")).to_have_value("dessert")
     expect(notes).to_have_value("1 peach\nAdd cream.")
+    assert TEST_PASS not in page.evaluate("JSON.stringify(sessionStorage)")
     query = open_issue()
     assert query["body"] == [page.input_value("#submission-body")]
     assert query["title"] == ["Add recipe — Peach & cream"]
@@ -96,11 +131,12 @@ def exercise_submissions(page):
     page.keyboard.press("Escape")
     page.locator("#toggle-btn").tap()
     add.tap()
+    unlock()
     expect(page.locator("#submission-title")).to_have_text("レシピを追加")
     expect(notes).to_have_value("1 peach\nAdd cream.")
     long_text = "材料と作り方" * 100
     notes.fill(long_text)
-    page.locator("#submission button[type=submit]").tap()
+    page.locator("#submission-editor button[type=submit]").tap()
     body = page.input_value("#submission-body")
     assert body.startswith("## レシピを追加") and body.endswith(long_text)
     assert "body=" not in page.get_attribute("#submission-link", "href")
@@ -123,6 +159,7 @@ def exercise_submissions(page):
     expect(page.locator("#submission-clear")).to_be_hidden()
     page.reload()
     add.tap()
+    unlock()
     expect(notes).to_have_value("")
     expect(page.locator("#submission-name")).to_have_value("")
     expect(page.locator("#submission-category")).to_have_value("")
@@ -132,10 +169,10 @@ def exercise_submissions(page):
     page.goto(BASE + "recipes/banana-bread/?lang=ja")
     photos = page.locator("[data-submit-recipe=add-photos]")
     expect(photos).to_have_text("写真を追加")
-    fallback = parse_qs(urlsplit(photos.get_attribute("href")).query)
-    assert "バナナブレッド" in fallback["title"][0]
-    assert "/recipe-book/recipes/banana-bread/" in fallback["body"][0]
+    assert photos.get_attribute("href") is None
     photos.tap()
+    expect(password).to_have_accessible_name("家族用パスワード")
+    unlock()
     expect(page.locator("#submission-recipe")).to_have_text("バナナブレッド")
     query = open_issue()
     assert query["template"] == ["add-photos.md"]
@@ -146,9 +183,10 @@ def exercise_submissions(page):
     expect(photos).to_have_text("Add photos")
     for action in ["edit-recipe", "correction"]:
         page.locator(f"[data-submit-recipe={action}]").tap()
+        unlock()
         expect(notes).to_have_value("")
         notes.fill("   ")
-        page.locator("#submission button[type=submit]").tap()
+        page.locator("#submission-editor button[type=submit]").tap()
         assert not notes.evaluate("t => t.validity.valid")
         notes.fill("Use two bananas")
         assert open_issue()["template"] == [action + ".md"]
@@ -160,14 +198,17 @@ def exercise_submissions(page):
         get() { throw new Error('Storage disabled') }
     })""")
     edit.tap()
+    unlock()
     expect(notes).to_have_value("")
     notes.fill("Try less sugar")
     expect(page.locator("#submission-storage")).to_contain_text("Keep this page open")
     page.locator("#submission-close").tap()
     edit.tap()
+    unlock()
     expect(notes).to_have_value("Try less sugar")
     page.goto(BASE + "recipes/banana-bread/?lang=en")
     edit.tap()
+    unlock()
     expect(notes).to_have_value("Use two bananas")
 
 

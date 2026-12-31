@@ -6,6 +6,10 @@
     correction: ["Report a correction", "誤りを報告", "What is incorrect and how should it read?", "誤りと修正内容"]
   };
   const labels = {
+    passphrase: ["Family passphrase", "家族用パスワード"],
+    unlock: ["Unlock", "ロックを解除"],
+    wrong: ["Incorrect passphrase. Try again.", "パスワードが違います。もう一度入力してください。"],
+    unsupported: ["Use a secure browser connection to unlock.", "安全な接続（HTTPS）で開いてください。"],
     name: ["Recipe name", "レシピ名"], category: ["Category", "カテゴリー"],
     choose: ["Choose a category", "選択してください"],
     close: ["Close", "閉じる"], continue: ["Review draft", "下書きを確認"],
@@ -56,7 +60,9 @@
 
   const dialog = document.getElementById("submission");
   if (!dialog?.showModal) return;
-  const form = dialog.querySelector("form");
+  const access = dialog.querySelector("#submission-access");
+  const editor = dialog.querySelector("#submission-editor");
+  const form = editor.querySelector("form");
   const field = id => dialog.querySelector("#submission-" + id);
   const name = field("name");
   const text = field("text");
@@ -109,24 +115,69 @@
     field("status").textContent = "";
   }
 
-  document.querySelectorAll("[data-submit-recipe]").forEach(link => {
-    const kind = link.dataset.submitRecipe;
+  // A convenience prompt on public static pages. GitHub controls publishing.
+  const password = field("passphrase");
+  const unlock = access.querySelector("button");
+  let attempt = 0;
+
+  function lock() {
+    attempt++;
+    access.reset();
+    password.value = "";
+    unlock.disabled = false;
+    field("error").textContent = "";
+    access.hidden = false;
+    editor.hidden = true;
+    form.reset();
+    edit();
+  }
+
+  dialog.addEventListener("close", lock);
+  access.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (unlock.disabled || access.hidden) return;
+    const current = ++attempt;
+    unlock.disabled = true;
+    field("error").textContent = "";
+    const encode = new TextEncoder();
+    const bytes = encode.encode(password.value);
+    password.value = "";
+    try {
+      const key = await crypto.subtle.importKey("raw", bytes, "PBKDF2", false, ["deriveBits"]);
+      const bits = await crypto.subtle.deriveBits({
+        name: "PBKDF2", hash: "SHA-256", iterations: 600000,
+        salt: encode.encode(access.dataset.salt)
+      }, key, 256);
+      if (current !== attempt || !dialog.open) return;
+      if (btoa(String.fromCharCode(...new Uint8Array(bits))) !== access.dataset.verifier) {
+        field("error").textContent = label("wrong");
+        password.focus();
+        return;
+      }
+    } catch {
+      if (current === attempt) field("error").textContent = label("unsupported");
+      return;
+    } finally {
+      bytes.fill(0);
+      if (current === attempt) unlock.disabled = false;
+    }
+    access.hidden = true;
+    editor.hidden = false;
+    restore();
+    (name || text).focus();
+  });
+
+  document.querySelectorAll("[data-submit-recipe]").forEach(button => {
+    const kind = button.dataset.submitRecipe;
     if (!name) {
-      const translate = () => {
-        link.textContent = actions[kind][language()];
-        const url = new URL(link.href);
-        url.searchParams.set("title", link.textContent + " — " + recipeName());
-        url.searchParams.set("body", recipeName() + "\n" + dialog.dataset.recipe);
-        link.href = url.href;
-      };
+      const translate = () => { button.textContent = actions[kind][language()]; };
       translate();
       document.addEventListener("languageChanged", translate);
     }
-    link.addEventListener("click", event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-      event.preventDefault();
+    button.hidden = false;
+    button.addEventListener("click", () => {
       action = kind;
-      edit();
+      lock();
       dialog.querySelectorAll("[data-label]").forEach(node => {
         node.textContent = label(node.dataset.label);
       });
@@ -138,8 +189,8 @@
       dialog.querySelectorAll("option[data-en]").forEach(option => {
         option.textContent = language() ? option.dataset.ja : option.dataset.en;
       });
-      restore();
       dialog.showModal();
+      password.focus();
     });
   });
 
@@ -159,6 +210,7 @@
   });
   form.addEventListener("submit", event => {
     event.preventDefault();
+    if (editor.hidden || !dialog.open) return;
     for (const input of [name, text]) {
       if (input?.required && !input.value.trim()) {
         input.setCustomValidity(label("required"));

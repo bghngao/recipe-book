@@ -7,7 +7,7 @@ title: Home
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">🍲 Recipe Book</h1>
   <div class="submission-actions">
-    <a data-submit-recipe="new-recipe" href="https://github.com/{{ site.repository }}/issues/new?template=new-recipe.md">＋ Add recipe</a>
+    <button type="button" data-submit-recipe="new-recipe" aria-haspopup="dialog" hidden>＋ Add recipe</button>
   </div>
 
   {% for entry in site.data.genres %}
@@ -37,7 +37,7 @@ title: Home
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">🍲 料理本</h1>
   <div class="submission-actions">
-    <a data-submit-recipe="new-recipe" href="https://github.com/{{ site.repository }}/issues/new?template=new-recipe.md">＋ レシピを追加</a>
+    <button type="button" data-submit-recipe="new-recipe" aria-haspopup="dialog" hidden>＋ レシピを追加</button>
   </div>
 
   {% for entry in site.data.genres %}
