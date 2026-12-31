@@ -340,6 +340,14 @@ li {
   text-align: right;
 }
 
+/* Give compound amounts room for a second quantity and its unit. */
+.ingredient-quantity:has([data-qty] ~ [data-qty]) .column-left-ingredient {
+  flex-basis: 42%;
+}
+.column-right-amount:has([data-qty] ~ [data-qty]) {
+  flex-basis: 58%;
+}
+
 /* =========================================================
    Sticky Header (Two-Row)
    ========================================================= */
