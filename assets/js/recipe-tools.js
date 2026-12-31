@@ -188,7 +188,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const labels = LABELS[lang];
     wakeLabel.textContent = "wakeLock" in navigator ? labels.wake : labels.wakeUnavailable;
     resetButton.textContent = labels.reset;
-    if (tools) tools.setAttribute("aria-label", labels.tools);
+    if (tools) {
+      tools.setAttribute("aria-label", labels.tools);
+      const title = document.getElementById("tools-label");
+      if (title) title.textContent = labels.tools;
+      document.querySelector(".wake-indicator")?.setAttribute("aria-label", labels.wake);
+
+      // Move the same controls with the active translation to retain their state.
+      const ingredients = document.querySelector(".lang.active .title-ingredient");
+      ingredients?.closest(".container")?.before(tools);
+      tools.hidden = false;
+    }
   };
 
   const requestWakeLock = async () => {

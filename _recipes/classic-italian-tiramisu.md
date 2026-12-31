@@ -68,6 +68,7 @@ yield:
 
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">Best Classic Italian Tiramisu</h1>
+  {% include recipe-photos.html lang="en" %}
 
   <div class="container">
     <p>{% include quantity.html value=page.yield.count %}–{% include quantity.html value=page.yield.max_count %} servings</p>
@@ -99,6 +100,7 @@ yield:
 
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">本格イタリアンティラミス</h1>
+  {% include recipe-photos.html lang="ja" %}
 
   <div class="container">
     <p>{% include quantity.html value=page.yield.count %}〜{% include quantity.html value=page.yield.max_count %}人分</p>

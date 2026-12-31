@@ -99,6 +99,7 @@ ingredients:
 
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">🐟 Chinese Fish Cakes</h1>
+  {% include recipe-photos.html lang="en" %}
 
   <div class="container">
     <h2 class="title-ingredient">Fish Cake Ingredients</h2>
@@ -134,6 +135,7 @@ ingredients:
 
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">🐟 中華風フィッシュケーキ</h1>
+  {% include recipe-photos.html lang="ja" %}
 
   <div class="container">
     <h2 class="title-ingredient">フィッシュケーキの材料</h2>

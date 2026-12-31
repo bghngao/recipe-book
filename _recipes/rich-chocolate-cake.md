@@ -49,6 +49,7 @@ ingredients:
 
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">🍫 Rich Chocolate Cake (Nama Chocolate Style)</h1>
+  {% include recipe-photos.html lang="en" %}
 
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
@@ -68,6 +69,7 @@ ingredients:
 
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">🍫 生チョコ風 濃厚チョコケーキ</h1>
+  {% include recipe-photos.html lang="ja" %}
 
   <div class="container">
     <h2 class="title-ingredient">材料</h2>

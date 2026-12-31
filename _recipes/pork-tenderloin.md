@@ -78,6 +78,7 @@ ingredients:
 <!-- ===================== -->
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">🐖 Baked Pork Tenderloin</h1>
+  {% include recipe-photos.html lang="en" %}
 
   <!-- Ingredients -->
   <div class="container">
@@ -107,6 +108,7 @@ ingredients:
 <!-- ===================== -->
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">🐖 豚ヒレ肉のオーブン焼き</h1>
+  {% include recipe-photos.html lang="ja" %}
   <!-- Ingredients -->
   <div class="container">
     <h2 class="title-ingredient">材料</h2>

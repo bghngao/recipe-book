@@ -47,3 +47,10 @@ jobs:
         run: bundle exec ruby tests/verify-site.rb
       - name: Verify recipe pages and assets
         run: bundle exec ruby scripts/verify-site.rb
+      - name: Test recipe gallery and cooking controls in Chromium
+        run: |
+          python3 -m venv "$RUNNER_TEMP/gallery"
+          source "$RUNNER_TEMP/gallery/bin/activate"
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium --only-shell
+          python tests/gallery.py

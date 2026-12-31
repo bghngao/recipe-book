@@ -7,6 +7,10 @@ genre: dessert
 genre_en: Dessert
 genre_ja: デザート
 order: 12
+photos:
+  - file: finished.png
+    alt_en: Nine cups of black sesame panna cotta on a wooden table beside a spoon and folded napkin
+    alt_ja: 木のテーブルに並んだ9個の黒胡麻パンナコッタと、折りたたんだナプキンの上のスプーン
 ingredients:
   - id: heavy-cream
     name_en: Heavy cream (35% fat)
@@ -45,6 +49,7 @@ yield:
 
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">Rich Black Sesame Panna Cotta</h1>
+  {% include recipe-photos.html lang="en" %}
 
   <div class="container">
     <h2 class="title-ingredient">Ingredients</h2>
@@ -67,6 +72,7 @@ yield:
 
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">濃厚黒胡麻パンナコッタ</h1>
+  {% include recipe-photos.html lang="ja" %}
 
   <div class="container">
     <h2 class="title-ingredient">材料</h2>

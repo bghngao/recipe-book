@@ -66,6 +66,7 @@ yield:
 
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">🐙 Octopus Rice</h1>
+  {% include recipe-photos.html lang="en" %}
   <div class="container">
     <p><strong>Yield:</strong> Serves {% include quantity.html value=page.yield.count %}</p>
   </div>
@@ -89,6 +90,7 @@ yield:
 
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">🐙 たこ炊き込み飯</h1>
+  {% include recipe-photos.html lang="ja" %}
   <div class="container">
     <p><strong>分量：</strong>{% include quantity.html value=page.yield.count %}人分</p>
   </div>

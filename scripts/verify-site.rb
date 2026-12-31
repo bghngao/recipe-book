@@ -1,3 +1,4 @@
+require "cgi"
 require "json"
 require "github-pages"
 
@@ -70,6 +71,10 @@ pages.each do |path|
   if path != pages.first
     factors = nodes.select { |n| n.value == "input" && n.attr["name"] == "scale" }
     script = nodes.find { |n| n.value == "script" && n.attr["src"] == "/recipe-book/assets/js/recipe-scaling.js" }
+    multiplier = nodes.find { |n| n.value == "input" && n.attr["id"] == "scale-value" }
+    unless multiplier && multiplier.attr.values_at("type", "min", "step") == %w[number 0.5 0.5]
+      abort "Invalid recipe multiplier input in #{path}"
+    end
     unless script && factors.map { |n| n.attr["value"] } == %w[0.5 1 2 3]
       abort "Missing recipe scaling controls or script in #{path}"
     end
@@ -117,6 +122,21 @@ pages.each do |path|
   end
 end
 recipes.each do |recipe|
+  photos = recipe.data.fetch("photos", [])
+  abort "Invalid photo list: #{recipe.path}" unless photos.is_a?(Array)
+  sources = photos.map do |photo|
+    unless photo.is_a?(Hash) && photo["file"].is_a?(String) &&
+           photo["file"].match?(/\A[a-zA-Z0-9][a-zA-Z0-9_-]*\.(?:webp|jpe?g|png|avif)\z/i)
+      abort "Invalid photo filename: #{recipe.path}"
+    end
+    %w[alt_en alt_ja].each do |key|
+      abort "Missing #{key}: #{recipe.path}" unless valid_field.call(key, photo[key])
+    end
+    file = "assets/images/recipes/#{File.basename(recipe.url)}/#{photo['file']}"
+    read_output.call(File.join(site.dest, file))
+    "/recipe-book/#{file}"
+  end
+  abort "Duplicate photo: #{recipe.path}" unless sources.uniq == sources
   body = bodies.fetch(recipe.destination(site.dest))
 
   %w[en ja].each do |language|
@@ -138,6 +158,24 @@ recipes.each do |recipe|
     end
     abort "Empty #{language} recipe content: #{recipe.path}" unless nonempty
     nodes = descendants.call(sections.first)
+    galleries = nodes.select { |node| node.attr["class"] == "recipe-photos" }
+    unless galleries.size == (photos.empty? ? 0 : 1)
+      abort "Unexpected photo section: #{recipe.path} #{language}"
+    end
+    unless photos.empty?
+      gallery = descendants.call(galleries.first)
+      links = gallery.select { |node| node.attr["class"] == "photo-link" }
+      cover = gallery.find { |node| node.type == :img || node.value == "img" }
+      nav = gallery.count { |node| node.attr["class"] == "photo-nav" }
+      descriptions = photos.map { |photo| photo.fetch("alt_#{language}") }
+      unless links.map { |node| node.attr["href"] } == sources &&
+             links.map { |node| CGI.unescapeHTML(node.attr["data-alt"].to_s) } == descriptions &&
+             cover && cover.attr["src"] == sources.first &&
+             CGI.unescapeHTML(cover.attr["alt"].to_s) == descriptions.first &&
+             nav == (photos.size > 1 ? 1 : 0)
+        abort "Incorrect photo gallery: #{recipe.path} #{language}"
+      end
+    end
     quantities = nodes.select { |node| node.attr.key?("data-qty") }
     quantities.each do |node|
       value = node.attr["data-qty"]
@@ -174,7 +212,7 @@ recipes.each do |recipe|
   end
 end
 
-assets = %w[assets/css/style.css assets/js/lang-toggle.js assets/js/recipe-search.js assets/js/recipe-tools.js assets/js/recipe-scaling.js assets/images/temp.png robots.txt]
+assets = %w[assets/css/style.css assets/js/lang-toggle.js assets/js/recipe-search.js assets/js/recipe-tools.js assets/js/recipe-scaling.js assets/js/recipe-photos.js assets/images/temp.png robots.txt]
 assets.each do |asset|
   output = File.join(site.dest, asset)
   read_output.call(output)

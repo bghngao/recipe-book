@@ -94,6 +94,7 @@ aliases_en:
 <!-- ===================== -->
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">🍖 Vietnamese Steamed Egg Meatloaf (Chả Trứng Hấp)</h1>
+  {% include recipe-photos.html lang="en" %}
 
   <!-- Ingredients -->
   <div class="container">
@@ -125,6 +126,7 @@ aliases_en:
 <!-- ===================== -->
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">🍖 ベトナム風蒸し卵ミートローフ（Chả Trứng Hấp）</h1>
+  {% include recipe-photos.html lang="ja" %}
 
   <!-- 材料 -->
   <div class="container">

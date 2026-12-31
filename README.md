@@ -8,7 +8,8 @@ A bilingual static recipe blog built with Jekyll Markdown collections and ready 
 - Recipe pages are generated as static pages at `/recipes/<recipe-name>/`.
 - English/Japanese language toggle is stored in `localStorage`.
 - One shared search bar finds recipes by recipe name or by ingredient names and optional search aliases.
-- Recipe pages offer ½×, 1×, 2× and 3× quantities. The selection is remembered per recipe for 24 hours. Changing it preserves checklist progress after confirmation.
+- Open **Recipe tools** above the ingredients to adjust quantities, keep the screen awake or reset the checklist. The collapsed row shows the current multiplier and a sun when the wake option is selected.
+- Type a multiplier or use − and + to adjust quantities in 0.5× steps starting at 0.5×. Press Enter or leave the field to apply a typed value. Quick presets offer ½×, 1×, 2× and 3×. The selection is remembered per recipe for 24 hours. Changing it preserves checklist progress after confirmation.
 
 ## Add a recipe
 
@@ -52,6 +53,47 @@ Jekyll generates the rows and search index from the same list. Use optional top-
 - For English count nouns, set `unit_en` and `plural_en` (for example, `can` and `cans`) with `amount_ja`. For localized amounts, use `{qty}` for `quantity` and `{extra}` for a second value such as a range endpoint or equivalent weight. See banana bread and tiramisu. Leave qualitative amounts as plain text.
 - Reuse a quantity in a step with `{% include quantity.html id="butter" field="quantity" %}g`. For a yield stored in front matter, use `{% include quantity.html value=page.yield.count %}`. Keep temperatures, pan sizes, times and proportions outside these tags.
 - Run `npm test`, `bundle exec jekyll build`, `bundle exec ruby tests/verify-site.rb` and `bundle exec ruby scripts/verify-site.rb` before publishing.
+
+## Add recipe photos
+
+The gallery is optional. Put your files in `assets/images/recipes/<recipe-url-name>/`.
+For example, use `assets/images/recipes/banana-bread/` for the banana bread recipe.
+Use the last part of the published URL, including hyphens. In the recipe front
+matter, add a top-level list in display order.
+
+```yaml
+photos:
+  - file: finished.webp
+    alt_en: Golden banana loaf topped with a sliced banana
+    alt_ja: スライスしたバナナをのせて焼いたバナナブレッド
+  - file: sliced.webp
+    alt_en: A slice showing the moist crumb
+    alt_ja: しっとりした生地が見えるバナナブレッドの断面
+```
+
+Use letters A–Z, digits, hyphens and underscores in filenames, starting with
+a letter or digit. WebP, JPEG, PNG and AVIF are supported. A compressed
+1200 × 900 WebP suits the 4:3 preview. Fullscreen shows the uncropped image.
+Keep the `recipe-photos.html` include below each translated title in new recipes.
+
+The first photo appears immediately. Additional photos load on selection.
+Tap a photo to enlarge, use the arrows or swipe to browse, and press Escape
+or the close button to return. A single photo needs no navigation. Omit
+`photos` or use `photos: []` to keep the section hidden.
+
+### Browser regression tests
+
+After installing the Ruby dependencies, run the following in a Python virtual
+environment. The tests create temporary recipe copies and images outside the
+published site. Playwright is only required for this test.
+
+```sh
+python -m pip install playwright==1.55.0
+python -m playwright install chromium --only-shell
+python tests/gallery.py
+```
+
+Set `CHROMIUM_PATH` to use a local Chromium executable instead of downloading one.
 
 ## Run locally
 

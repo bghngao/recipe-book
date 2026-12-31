@@ -52,6 +52,7 @@ cookies_broken: 5
 
 <div class="lang" data-lang="en">
   <h1 class="title-recipe">🍨 Creamy Biscoff Honey Ice Cream</h1>
+  {% include recipe-photos.html lang="en" %}
   <div class="container">
     <p><strong>Yield:</strong> Serves {% include quantity.html value=page.yield.servings %}–{% include quantity.html value=page.yield.max_servings %}<br><strong>Prep:</strong> 15 minutes<br><strong>Freezing:</strong> 6–8 hours<br><strong>Estimated volume:</strong> Approximately {% include quantity.html value=page.yield.volume_ml %}–{% include quantity.html value=page.yield.max_volume_ml %}mL, depending on whipping volume.</p>
   </div>
@@ -77,6 +78,7 @@ cookies_broken: 5
 
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">🍨 クリーミーなビスコフはちみつアイスクリーム</h1>
+  {% include recipe-photos.html lang="ja" %}
   <div class="container">
     <p><strong>分量：</strong>{% include quantity.html value=page.yield.servings %}〜{% include quantity.html value=page.yield.max_servings %}人分<br><strong>準備時間：</strong>15分<br><strong>冷凍時間：</strong>6〜8時間<br><strong>出来上がり量の目安：</strong>約{% include quantity.html value=page.yield.volume_ml %}〜{% include quantity.html value=page.yield.max_volume_ml %}mL（泡立て具合によって変わります）。</p>
   </div>
