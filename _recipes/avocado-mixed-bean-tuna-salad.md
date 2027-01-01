@@ -39,12 +39,15 @@ ingredients:
     amount_en: '{qty} tbsp'
     amount_ja: 大さじ{qty}
   - id: white-pepper
+    swap_en: "Finely ground black pepper works too. Start with a pinch and adjust to taste."
+    swap_ja: "細びきの黒こしょうでも代用できます。少量からお好みで調整してください。"
     name_en: White pepper
     name_ja: ホワイトペッパー
     amount_en: A little
     amount_ja: 少々
 yield:
   count: 2
+ingredients_only: true
 steps: []
 ---
 
@@ -63,7 +66,7 @@ steps: []
 
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <p>Preparation instructions are not included in the source recipe.</p>
+    <p>Ingredients only. The original recipe has no preparation steps.</p>
   </div>
 </div>
 
@@ -82,6 +85,6 @@ steps: []
 
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <p>元のレシピには作り方の記載がありません。</p>
+    <p>材料のみ。元のレシピには作り方の記載がありません。</p>
   </div>
 </div>

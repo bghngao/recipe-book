@@ -28,6 +28,7 @@ ingredients:
     amount_ja: 大さじ{qty}
 yield:
   count: 2
+ingredients_only: true
 steps: []
 ---
 
@@ -46,7 +47,7 @@ steps: []
 
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <p>Preparation instructions are not included in the source recipe.</p>
+    <p>Ingredients only. The original recipe has no preparation steps.</p>
   </div>
 </div>
 
@@ -65,6 +66,6 @@ steps: []
 
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <p>元のレシピには作り方の記載がありません。</p>
+    <p>材料のみ。元のレシピには作り方の記載がありません。</p>
   </div>
 </div>

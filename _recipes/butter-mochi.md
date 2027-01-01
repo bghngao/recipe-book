@@ -73,8 +73,9 @@ steps:
     en: "Add in eggs, milk, coconut milk, butter, vanilla extract. Mix until smooth, then pour into pan."
     ja: "卵、牛乳、ココナッツミルク、バター、バニラエッセンスを加え、なめらかになるまで混ぜたらパンに流し込む。"
   - step_id: bake
-    en: "Bake 50-60 minutes or until top is golden brown."
-    ja: "表面がきつね色になるまで50〜60分焼く。"
+    ingredients: [optional-coconut-shred]
+    en: "If using shredded coconut, sprinkle it on top. Bake 50–60 minutes or until top is golden brown."
+    ja: "お好みでココナッツファインを表面に散らす。表面がきつね色になるまで50〜60分焼く。"
   - step_id: cool
     en: "Remove from oven and allow to cool for 15-20 minutes."
     ja: "オーブンから取り出し、15〜20分冷ます。"

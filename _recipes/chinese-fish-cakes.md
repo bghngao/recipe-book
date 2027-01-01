@@ -69,6 +69,8 @@ ingredients:
     amount_en: '{qty} tsp'
     amount_ja: 小さじ{qty}
   - id: white-pepper
+    swap_en: "Finely ground black pepper works too. Start with a pinch and adjust to taste."
+    swap_ja: "細びきの黒こしょうでも代用できます。少量からお好みで調整してください。"
     name_en: White pepper
     name_ja: 白こしょう
     group: seasoning

@@ -18,4 +18,12 @@ end
     raise unless error.message.include?("example mix")
   end
 end
+list = source.merge("steps" => [], "ingredients_only" => true)
+abort "Intentional ingredient list rejected" unless RecipeQuality.validate(list, "example").empty?
+begin
+  RecipeQuality.validate(list.merge("ingredients" => [{ "id" => "milk", "swap_en" => "Oat milk" }]), "example")
+  abort "Accepted untranslated substitution"
+rescue ArgumentError => error
+  raise unless error.message.include?("Missing substitution translation")
+end
 puts "Recipe quality checks passed"

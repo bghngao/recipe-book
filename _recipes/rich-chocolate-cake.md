@@ -56,8 +56,9 @@ steps:
     en: "Add the heavy cream, flour, and eggs in that order, mixing after each addition."
     ja: "生クリーム、小麦粉、卵の順で加えて混ぜる。"
   - step_id: fill-pan
-    en: "Pour into a loaf pan and tap gently to release air bubbles. Bake at 180°C for 30 minutes. The cake is ready when a toothpick inserted into it comes out without batter sticking to it."
-    ja: "空気を抜くようにパウンドケーキ型に入れ、180℃で30分焼く。楊枝に生地がつかなければOK。"
+    ingredients: [powdered-sugar]
+    en: "Pour into a loaf pan and tap gently to release air bubbles. Bake at 180°C for 30 minutes. The cake is ready when a toothpick inserted into it comes out without batter sticking to it. If desired, cool the cake and dust with powdered sugar."
+    ja: "空気を抜くようにパウンドケーキ型に入れ、180℃で30分焼く。楊枝に生地がつかなければOK。お好みで、冷やしてから粉砂糖をかける。"
 ---
 
 <div class="lang" data-lang="en">
@@ -72,7 +73,6 @@ steps:
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
     {% include steps.html lang="en" group="main" %}
-    <p>Optional: Cool the cake and dust with powdered sugar.</p>
   </div>
 </div>
 
@@ -88,6 +88,5 @@ steps:
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
     {% include steps.html lang="ja" group="main" %}
-    <p>お好みで、冷やしてから粉砂糖をかけてもよい。</p>
   </div>
 </div>

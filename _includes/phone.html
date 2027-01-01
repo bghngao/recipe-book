@@ -1,0 +1,37 @@
+<nav id="quick" hidden>
+  {% if page.collection == "recipes" %}
+    <button id="jump-ingredients">{% include icon.html name="starters" %}<span data-en="Ingredients" data-ja="材料"></span></button>
+    <button id="jump-steps">{% include icon.html name="list" %}<span data-en="Instructions" data-ja="作り方"></span></button>
+  {% else %}
+    <button id="jump-search">{% include icon.html name="search" %}<span data-en="Search" data-ja="検索"></span></button>
+    <button id="jump-favorites">{% include icon.html name="star" %}<span data-en="Favorites" data-ja="お気に入り"></span></button>
+  {% endif %}
+  <button id="open-display" aria-haspopup="dialog">{% include icon.html name="sun" %}<span data-en="Display" data-ja="表示"></span><small id="notice"></small></button>
+</nav>
+<dialog id="display" aria-labelledby="display-title">
+  <form method="dialog">
+    <header>
+      <h2 id="display-title" data-en="Display &amp; cooking" data-ja="表示と調理"></h2>
+      <button class="nav-action" id="close-display">{% include icon.html name="close" %}</button>
+    </header>
+    <label><span data-en="Appearance" data-ja="外観"></span>
+      <select id="appearance">
+        <option value="system" data-en="System" data-ja="端末に合わせる"></option>
+        <option value="light" data-en="Light" data-ja="ライト"></option>
+        <option value="dark" data-en="Dark" data-ja="ダーク"></option>
+      </select>
+    </label>
+    <label><span data-en="Cooking text" data-ja="調理の文字"></span>
+      <select id="reading">
+        <option value="small" data-en="Small" data-ja="小"></option>
+        <option value="medium" data-en="Medium" data-ja="中"></option>
+        <option value="large" data-en="Large" data-ja="大"></option>
+        <option value="xl" data-en="Extra large" data-ja="特大"></option>
+      </select>
+    </label>
+    <label><span data-en="Advance after marking done" data-ja="完了時に次の手順へ進む"></span><input id="advance" type="checkbox"></label>
+    <p id="availability" role="status"></p>
+    <small data-en="Only previously viewed photos may be available offline." data-ja="オフラインでは閲覧済みの写真のみ表示できる場合があります。"></small>
+    <p id="update-hint" hidden data-en="Update ready. Close all recipe book tabs and reopen to update." data-ja="更新の準備ができました。料理本のタブをすべて閉じて開き直してください。"></p>
+  </form>
+</dialog>

@@ -44,6 +44,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const amount = document.createElement("dd");
       name.textContent = row.querySelector(".column-left-ingredient").textContent.trim();
       amount.textContent = row.querySelector(".column-right-amount")?.textContent.trim() || "";
+      const swap = document.querySelector('.lang.active .swap[data-for="' + row.dataset.ingredient + '"]');
+      if (swap) {
+        const note = swap.cloneNode(true);
+        note.querySelector("summary").textContent = label("Substitute", "代用品");
+        name.append(note);
+      }
       get("list").append(name, amount);
     }
     get("all").textContent = all ? label("Back to step", "手順に戻る") : label("All ingredients", "材料一覧");
@@ -79,7 +85,16 @@ document.addEventListener("DOMContentLoaded", () => {
     dialog.close();
   };
   get("close").onclick = () => dialog.close();
-  get("check").onclick = () => { steps()[position].querySelector("input").click(); render(); };
+  get("check").onclick = () => {
+    const items = steps();
+    const box = items[position].querySelector("input");
+    box.click();
+    if (box.checked && document.getElementById("advance").checked && position + 1 < items.length) {
+      move(position + 1);
+    } else {
+      render();
+    }
+  };
   get("all").onclick = () => { all = !all; render(); };
   get("language").onclick = () => document.getElementById("toggle-btn").click();
   get("awake").onclick = () => { wake.click(); render(); };

@@ -15,6 +15,16 @@ module RecipeQuality
       raise ArgumentError, "Invalid duration #{field}: #{path}" unless value.is_a?(Numeric) && value.positive? && value.finite?
     end
     steps = data.fetch("steps")
+    data.fetch("ingredients").each do |row|
+      next unless row.key?("swap_en") || row.key?("swap_ja")
+      unless %w[swap_en swap_ja].all? { |key| row[key].is_a?(String) && !row[key].strip.empty? }
+        raise ArgumentError, "Missing substitution translation: #{path} #{row['id']}"
+      end
+    end
+    if data["ingredients_only"] == true
+      raise ArgumentError, "Unexpected instructions: #{path}" unless steps.empty?
+      return []
+    end
     return ["No preparation instructions in source"] if steps.empty?
 
     ids = data.fetch("ingredients").map { |row| row.fetch("id") }

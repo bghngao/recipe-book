@@ -107,6 +107,19 @@ def visuals(browser):
         page.locator("#cook-start").tap()
         page.locator("#cook-next").tap()
         snapshot(page, lang + "-cook")
+        page.emulate_media(color_scheme="dark")
+        expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+        snapshot(page, lang + "-dark-cook")
+        page.locator("#cook-size").tap()
+        page.locator("#reading").select_option("xl")
+        snapshot(page, lang + "-display")
+        page.locator("#close-display").tap()
+        page.locator("#cook-close").tap()
+        snapshot(page, lang + "-dark-recipe")
+        page.locator("#search-toggle").tap()
+        page.fill("#header-search", "banana" if lang == "en" else "バナナ")
+        expect(page.locator("#header-search-results a").first).to_be_visible()
+        snapshot(page, lang + "-dark-search")
         page.close()
 
 
@@ -114,6 +127,13 @@ def discovery(page):
     visit(page, "")
     results = page.locator("#header-search-results a")
     search = page.locator("#header-search")
+    page.locator("#jump-favorites").tap()
+    expect(results).to_have_count(1)
+    expect(results.first).to_contain_text("Banana Bread")
+    page.locator("#filters-toggle").tap()
+    page.locator("#filters [type=reset]").tap()
+    page.locator("#jump-search").tap()
+    expect(search).to_be_focused()
     search.fill("bananas バター")
     expect(results.first).to_contain_text("Banana Bread")
     search.fill("banana garlic")
@@ -170,9 +190,23 @@ def cooking(page):
     page.locator("#cook-all").tap()
     assert page.locator("#cook-list dt").count() > 2
     page.locator("#cook-check").tap()
+    expect(page.locator("#cook-count")).to_contain_text("3 / 5")
+    page.locator("#cook-size").tap()
+    page.locator("#reading").select_option("xl")
+    page.locator("#appearance").select_option("dark")
+    page.locator("#advance").uncheck()
+    page.locator("#close-display").tap()
+    assert page.locator("#cook-step").evaluate("el => parseFloat(getComputedStyle(el).fontSize) > 30")
+    page.locator("#cook-check").tap()
+    expect(page.locator("#cook-count")).to_contain_text("3 / 5")
+    page.locator("#cook-check").tap()
+    page.locator("#cook-prev").tap()
     page.locator("#cook-close").tap()
     expect(page.locator(".lang.active [data-step=melt-butter] input")).to_be_checked()
     page.reload()
+    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    expect(page.locator("html")).to_have_attribute("data-reading", "xl")
+    expect(page.locator("#advance")).not_to_be_checked()
     page.locator("#cook-start").tap()
     expect(page.locator("#cook-count")).to_contain_text("2 / 5")
     expect(page.locator("#cook-check")).to_have_attribute("aria-pressed", "true")
@@ -188,6 +222,12 @@ def mobile(browser, width):
     page.route("https://**", lambda route: route.abort())
     path = "recipes/banana-bread/"
     visit(page, path)
+    page.locator("#jump-steps").tap()
+    expect(page.locator(".lang.active .title-instruction").first).to_be_focused()
+    page.locator("#jump-ingredients").tap()
+    expect(page.locator(".lang.active .title-ingredient").first).to_be_focused()
+    page.locator(".lang.active .swap summary").tap()
+    expect(page.locator(".lang.active .swap p")).to_contain_text("pecans")
     cooking(page)
     page.locator("#favorite").tap()
     expect(page.locator("#favorite")).to_have_attribute("aria-pressed", "true")
@@ -237,6 +277,30 @@ def verify_photos():
             image.verify()
 
 
+def pending_update(browser):
+    page = browser.new_page(has_touch=True)
+    page.add_init_script("""
+      const worker = new EventTarget();
+      const reg = Object.assign(new EventTarget(), { active: {}, installing: worker });
+      const sw = Object.assign(new EventTarget(), {
+        controller: {}, register: async () => reg, ready: Promise.resolve(reg)
+      });
+      Object.defineProperty(navigator, 'serviceWorker', {value: sw});
+      window.finishUpdate = () => {
+        reg.waiting = worker;
+        worker.state = 'installed';
+        worker.dispatchEvent(new Event('statechange'));
+      };
+    """)
+    visit(page, "")
+    expect(page.locator("#update-hint")).to_be_hidden()
+    page.evaluate("finishUpdate()")
+    expect(page.locator("#notice")).to_have_text("Update")
+    page.locator("#open-display").tap()
+    expect(page.locator("#update-hint")).to_be_visible()
+    page.close()
+
+
 def offline(browser):
     page = browser.new_page()
     path = "recipes/black-sesame-panna-cotta/"
@@ -251,7 +315,9 @@ def offline(browser):
       }
       throw Error('Preview was not cached');
     }""")
+    expect(page.locator("#availability")).to_contain_text("saved for offline use")
     page.context.set_offline(True)
+    expect(page.locator("#notice")).to_have_text("Offline")
     visit(page, "", "ja")
     page.fill("#header-search", "バナナ")
     expect(page.locator("#header-search-results a").first).to_be_visible()
@@ -280,6 +346,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
         verify_photos()
         if "--visual-only" not in sys.argv:
             mobile(browser, 360)
+            pending_update(browser)
             offline(browser)
         visuals(browser)
     browser.close()

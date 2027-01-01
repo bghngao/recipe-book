@@ -71,15 +71,3 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("storage", render);
   render();
 });
-
-if ("serviceWorker" in navigator && window.isSecureContext) {
-  const worker = new URL("../../sw.js", document.currentScript.src);
-  navigator.serviceWorker.register(worker).then(() => navigator.serviceWorker.ready)
-    .then(registration => {
-      // Cache the first visit's displayed images, before the worker took control.
-      if (performance.getEntriesByType("navigation")[0]?.workerStart) return;
-      const urls = new Set(Array.from(document.querySelectorAll(".photo-link img"),
-        image => image.currentSrc || image.src));
-      if (urls.size) registration.active.postMessage([...urls]);
-    }).catch(() => { /* Browsing remains available when service workers are disabled. */ });
-}

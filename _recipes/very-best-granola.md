@@ -32,11 +32,15 @@ ingredients:
     amount_en: '{qty} tsp'
     amount_ja: 小さじ{qty}
   - id: coconut-oil-or-olive-oil
+    swap_en: "Use the same amount of neutral canola oil for a milder flavor."
+    swap_ja: "同量の菜種油に替えると、あっさりした風味になります。"
     name_en: Coconut oil or olive oil
     name_ja: ココナッツオイルまたはオリーブオイル
     quantity: 60
     unit: ' ml'
   - id: maple-syrup-or-honey
+    swap_en: "Use the same amount of agave syrup. Check early for browning."
+    swap_ja: "同量のアガベシロップでも代用できます。焼き色を早めに確認してください。"
     name_en: Maple syrup or honey
     name_ja: メープルシロップまたははちみつ
     quantity: 120
@@ -73,7 +77,7 @@ steps:
     en: "In a bowl, mix the oats, nuts and/or seeds, salt, and cinnamon. Add the oil, maple syrup or honey, and vanilla extract, then mix well."
     ja: "ボウルにオーツ、ナッツ・種子、塩、シナモンを入れる。オイル、メープルシロップまたははちみつ、バニラエクストラクトを加え、よく混ぜる。"
   - step_id: bake
-    en: "Spread the mixture on a baking sheet and bake for 21–24 minutes."
+    en: "Spread the mixture on a baking sheet and bake at 170°C for 21–24 minutes."
     ja: "天板に広げ、170℃のオーブンで21〜24分焼く。"
   - step_id: cool
     ingredients: [dried-fruit, chocolate-chips, coconut-flakes]

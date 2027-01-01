@@ -206,6 +206,13 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!row.hidden) searchInput.focus();
       else { hideResults(); setPanel(false); }
     });
+    document.getElementById("jump-search")?.addEventListener("click", () => searchInput.focus());
+    document.getElementById("jump-favorites")?.addEventListener("click", () => {
+      searchInput.value = "";
+      filters.reset();
+      filters.elements.favorite.checked = true;
+      filters.requestSubmit();
+    });
     button.addEventListener("click", () => setPanel(filters.hidden));
     filters.addEventListener("submit", event => {
       event.preventDefault();
@@ -269,7 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
   searchResults.addEventListener("keydown", handleSearchKeydown);
 
   document.addEventListener("click", e => {
-    if (!toggle?.contains(e.target) && !row?.contains(e.target) && !searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+    if (!document.getElementById("quick")?.contains(e.target) && !toggle?.contains(e.target) && !row?.contains(e.target) && !searchInput.contains(e.target) && !searchResults.contains(e.target)) {
       hideResults();
     }
   });

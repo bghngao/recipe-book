@@ -57,6 +57,8 @@ ingredients:
     plural_en: cloves
     amount_ja: '{qty}片'
   - id: white-pepper
+    swap_en: "Finely ground black pepper works too. Start with a pinch and adjust to taste."
+    swap_ja: "細びきの黒こしょうでも代用できます。少量からお好みで調整してください。"
     name_en: White pepper
     name_ja: 白こしょう
     quantity: 2.5

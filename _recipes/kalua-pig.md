@@ -34,7 +34,7 @@ steps:
     en: "Wrap pork in foil and seal tightly."
     ja: "豚肉をアルミホイルで包み、しっかり密閉する。"
   - step_id: roast
-    en: "Place foil packet in baking pan (to prevent drippings from getting on your oven) and bake for 5 hours."
+    en: "Place foil packet in baking pan (to prevent drippings from getting on your oven) and bake at 165°C for 5 hours."
     ja: "アルミホイルで包んだ豚肉を天板にのせ、165℃のオーブンで5時間焼く。"
   - step_id: shred
     en: "Shred the pork and serve."

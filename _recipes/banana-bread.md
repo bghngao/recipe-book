@@ -48,6 +48,8 @@ ingredients:
     quantity: 2
     unit: ' g'
   - id: walnuts
+    swap_en: "Try chopped pecans to taste for a sweeter, buttery crunch."
+    swap_ja: "ピーカンナッツを刻んで適量加えると、甘みとコクが出ます。"
     name_en: Walnuts
     name_ja: くるみ
     amount_en: To taste

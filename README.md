@@ -12,6 +12,15 @@ A bilingual static recipe blog built with Jekyll Markdown collections and ready 
 - Open **Recipe tools** above the ingredients to adjust quantities, keep the screen awake or reset the checklist. The collapsed row shows the current multiplier and a sun when the wake option is selected.
 - Type a multiplier or use − and + to adjust quantities in 0.5× steps starting at 0.5×. Press Enter or leave the field to apply a typed value. Quick presets offer ½×, 1×, 2× and 3×. The selection is remembered per recipe for 24 hours. Changing it preserves checklist progress after confirmation.
 
+## Phone controls
+
+The bottom bar opens search and favorites on the home page. On a recipe it jumps to ingredients or instructions. **Display** opens the appearance and cooking preferences. Tap **Aa** during cooking to change the same settings without losing your place.
+
+- Appearance follows your system unless you choose light or dark. Four text sizes are available in cooking mode. These choices are stored in this browser.
+- **Mark done** moves forward one step by default. Undo stays on the current step. The last step stays visible until you choose **Finish**. Turn off automatic advancement in **Display** to use manual navigation.
+- **Display** shows offline availability. The bottom bar signals disconnection or a waiting update. A new version waits until all tabs of the book close so an update cannot interrupt cooking.
+- Open a substitution under the ingredient list or in cooking mode for an alternative. It does not change the original recipe or its scaling.
+
 ## Your device
 Use the star in the recipe header to add or remove a favorite. The homepage shows collapsible favorites and the last five distinct recipes on this browser. Clear history from Recently viewed. No sign-in or cross-device sync is involved.
 
@@ -83,10 +92,11 @@ Jekyll generates the rows and search index from the same list. Use optional top-
 `aliases_en` and `aliases_ja` lists for additional search terms.
 
 - Set `added` to the first publication date as a quoted YYYY-MM-DD string. Keep it unchanged for edits. In each step, list the IDs of ingredients used there under `ingredients`. Omit the list for steps like preheating. The verifier rejects broken references and flags possible translation, scaling, duplication and ingredient coverage issues for review.
+- Optional `swap_en` and `swap_ja` fields on an ingredient provide paired substitution advice. Use relative amounts so the advice still applies when scaled.
 - Give each row a unique, stable ID. For separate groups, add a `group` to each row and pass the matching `group="crust"` etc. to the include in both languages. Keep the groups in source order for the checklist.
 - Use integers, decimals, fractions such as `"1/2"`, or common eighth-fraction glyphs. A shared `unit` is appended verbatim, including any leading space.
 - For English count nouns, set `unit_en` and `plural_en` (for example, `can` and `cans`) with `amount_ja`. For localized amounts, use `{qty}` for `quantity` and `{extra}` for a second value such as a range endpoint or equivalent weight. See banana bread and tiramisu. Leave qualitative amounts as plain text.
-- Use `{% include steps.html lang="en" group="main" %}` under the instructions heading and the equivalent with `lang="ja"`. Each step has one permanent `step_id`, two plain text translations, and an optional group (see pudding). Use `steps: []` only when the original lacks instructions. Keep notes separate.
+- Use `{% include steps.html lang="en" group="main" %}` under the instructions heading and the equivalent with `lang="ja"`. Each step has one permanent `step_id`, two plain text translations, and an optional group (see pudding). Use `steps: []` only when the original lacks instructions. Add `ingredients_only: true` once you have confirmed the omission is intentional. Keep notes separate.
 - Reference scalable values in steps using `[[butter.quantity]]`, `[[bananas.extra]]` or `[[page.yield.count]]`. Keep temperature, time, equipment sizes and proportions fixed. Inside HTML outside the steps, use `{% include quantity.html value=page.yield.count %}`.
 - Use numeric `timing.prep_minutes` and `timing.cook_minutes` when the source provides them. Reference fixed values with Liquid, as in the ice cream recipe. Optional equipment can be listed as paired English and Japanese names under `equipment`. Omit unknown durations and difficulty.
 - Run `npm test`, `bundle exec jekyll build`, `bundle exec ruby tests/verify-site.rb` and `bundle exec ruby scripts/verify-site.rb` before publishing.

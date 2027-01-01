@@ -5,6 +5,7 @@
   <title>{{ page.title }} | {{ site.title }}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
+  <script src="{{ '/assets/js/appearance.js' | relative_url }}"></script>
 
   <link rel="manifest" href="{{ '/manifest.webmanifest' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/images/icon-192.png' | relative_url }}">
@@ -128,6 +129,7 @@
   </main>
 
   {% include recipe-submission.html %}
+  {% include phone.html %}
 
   <script src="{{ '/assets/js/recipe-core.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/recipe-library.js' | relative_url }}"></script>

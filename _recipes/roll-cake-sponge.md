@@ -53,7 +53,7 @@ steps:
     en: "In a separate bowl, melt butter and milk over a hot water bath. Pour into the batter and fold quickly in the same lift-and-cut motion."
     ja: "ボールにバター、牛乳を入れ、湯煎で溶かす。3に回し入れ。手早くそこから持ち上げて切るように混ぜる。"
   - step_id: fill-pan
-    en: "Pour the batter into the lined tray and smooth the surface. Drop the tray from a 5cm height 3 times to release air bubbles. Bake for 10–15 minutes."
+    en: "Pour the batter into the lined tray and smooth the surface. Drop the tray from a 5cm height 3 times to release air bubbles. Bake at 180°C for 10–15 minutes."
     ja: "クッキングシートを敷いた天板に生地を流しいれ、平らにならす。5cmの高さから3度落として空気を抜き、180°Cに予熱したオーブンで10~15分焼く。"
   - step_id: cool
     en: "Remove from oven and drop from a 10cm height once. Transfer to a cooling rack. Once cooled, peel off the parchment paper and wrap the sponge in plastic wrap to keep moist."
