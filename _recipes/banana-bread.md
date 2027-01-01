@@ -100,16 +100,7 @@ steps:
     <p><strong>Yield:</strong> {% include quantity.html value=page.yield.count %} <span data-singular="loaf" data-plural="loaves">loaf</span>, plus extra batter</p>
   </div>
 
-  <div class="container">
-    <h2 class="title-ingredient">Ingredients</h2>
-
-    {% include ingredients.html lang="en" %}
-  </div>
-
-  <div class="container">
-    <h2 class="title-instruction">Instructions</h2>
-    {% include steps.html lang="en" group="main" %}
-  </div>
+  {% include recipe-sections.html lang="en" %}
 
 </div>
 
@@ -121,15 +112,6 @@ steps:
     <p><strong>分量：</strong> パウンド型{% include quantity.html value=page.yield.count %}本分＋余り</p>
   </div>
 
-  <div class="container">
-    <h2 class="title-ingredient">材料</h2>
-
-    {% include ingredients.html lang="ja" %}
-  </div>
-
-  <div class="container">
-    <h2 class="title-instruction">作り方</h2>
-    {% include steps.html lang="ja" group="main" %}
-  </div>
+  {% include recipe-sections.html lang="ja" %}
 
 </div>

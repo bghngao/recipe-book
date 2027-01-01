@@ -72,18 +72,7 @@ steps:
     <p><strong>Yield:</strong> Makes {% include quantity.html value=page.yield.count %} <span data-singular="roll cake" data-plural="roll cakes">roll cake</span> (27cm square tray per cake)</p>
   </div>
 
-  <!-- Ingredients -->
-<div class="container">
-  <h2 class="title-ingredient">Ingredients</h2>
-
-  {% include ingredients.html lang="en" %}
-</div>
-
-  <!-- Instructions -->
-  <div class="container">
-    <h2 class="title-instruction">Instructions</h2>
-    {% include steps.html lang="en" group="main" %}
-  </div>
+  {% include recipe-sections.html lang="en" %}
 </div>
 
 <!-- ===================== -->
@@ -98,16 +87,5 @@ steps:
     <p><strong>仕上がり量：</strong> 27cm角ロールケーキ天板{% include quantity.html value=page.yield.count %}台分</p>
   </div>
 
-  <!-- 材料 -->
-<div class="container">
-  <h2 class="title-ingredient">材料</h2>
-
-  {% include ingredients.html lang="ja" %}
-</div>
-
-  <!-- 作り方 -->
-  <div class="container">
-    <h2 class="title-instruction">作り方</h2>
-    {% include steps.html lang="ja" group="main" %}
-  </div>
+  {% include recipe-sections.html lang="ja" %}
 </div>

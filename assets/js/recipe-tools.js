@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  const session = RecipeBook.session("recipeProgress", () => expireProgress());
+  const session = RecipeBook.session("recipeProgress", () => clearProgress("expired"));
   const saved = session.load();
   const revision = document.body?.dataset.revision || "1";
   const empty = () => ({ ingredient: {}, step: {}, revision });
@@ -53,13 +53,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (status) status.textContent = message;
   };
 
-  const expireProgress = () => {
+  const clearProgress = message => {
     progress = empty();
     document.querySelectorAll(".recipe-progress-checkbox").forEach(input => {
       input.checked = false;
       input.parentElement.classList.remove("recipe-progress-complete");
     });
-    announce(LABELS[currentLanguage()].expired);
+    announce(LABELS[currentLanguage()][message]);
   };
 
   const syncChecklistItem = (type, id, checked) => {
@@ -211,13 +211,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const labels = LABELS[currentLanguage()];
     if (!window.confirm(labels.resetConfirm)) return;
 
-    progress = empty();
     session.reset();
-    document.querySelectorAll(".recipe-progress-checkbox").forEach(input => {
-      input.checked = false;
-      input.parentElement.classList.remove("recipe-progress-complete");
-    });
-    announce(labels.resetDone);
+    clearProgress("resetDone");
   });
 
   document.addEventListener("languageChanged", event => updateLabels(event.detail.lang));

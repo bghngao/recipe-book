@@ -1,14 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const { read, write, lang, catalog } = RecipeBook;
-  const key = name => "recipeBook:" + document.body.dataset.index + ":" + name;
-  function list(name) {
-    const stored = read(key(name), []);
-    return Array.isArray(stored) ? stored.filter(v => typeof v === "string") : [];
-  }
+  const { list, saveList, lang, catalog } = RecipeBook;
   const current = location.pathname;
   const star = document.getElementById("favorite");
   if (star) {
-    write(key("recent"), [current, ...list("recent").filter(url => url !== current)].slice(0, 5));
+    saveList("recent", [current, ...list("recent").filter(url => url !== current)].slice(0, 5));
     const update = () => {
       const saved = list("favorites").includes(current);
       star.setAttribute("aria-pressed", String(saved));
@@ -17,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     star.addEventListener("click", () => {
       const urls = list("favorites");
       const next = urls.includes(current) ? urls.filter(url => url !== current) : [current, ...urls];
-      if (!write(key("favorites"), next)) {
+      if (!saveList("favorites", next)) {
         window.alert(lang() === "ja" ? "保存できませんでした。" : "Unable to save on this device.");
       }
       update();
@@ -32,8 +27,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function render() {
+    const favorites = list("favorites");
+    const recent = list("recent");
     let recipes = [];
-    if (list("recent").length || list("favorites").length) {
+    if (recent.length || favorites.length) {
       try { recipes = await catalog(); } catch { return; }
     }
     const byUrl = new Map(recipes.map(recipe => [recipe.url, recipe]));
@@ -41,8 +38,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const language = box.closest(".lang").dataset.lang;
       const ja = language === "ja";
       box.replaceChildren();
-      for (const name of ["favorites", "recent"]) {
-        const items = list(name).map(url => byUrl.get(url)).filter(Boolean);
+      for (const [name, urls] of Object.entries({ favorites, recent })) {
+        const items = urls.map(url => byUrl.get(url)).filter(Boolean);
         if (!items.length) continue;
         const details = document.createElement("details");
         const summary = document.createElement("summary");
@@ -59,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const clear = document.createElement("button");
           clear.type = "button";
           clear.textContent = ja ? "履歴を消去" : "Clear history";
-          clear.onclick = () => { write(key("recent"), []); render(); };
+          clear.onclick = () => { saveList("recent", []); render(); };
           details.append(clear);
         }
         box.append(details);
@@ -67,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
       box.hidden = !box.childElementCount;
     });
   }
-  window.addEventListener("pageshow", render);
+  window.addEventListener("pageshow", event => { if (event.persisted) render(); });
   window.addEventListener("storage", render);
   render();
 });

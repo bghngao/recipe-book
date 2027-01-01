@@ -14,6 +14,17 @@ const RecipeBook = (() => {
     } catch { return false; }
   }
 
+  const listKey = name => "recipeBook:" + document.body.dataset.index + ":" + name;
+  function list(name) {
+    const stored = read(listKey(name));
+    return Array.isArray(stored) ? stored.filter(url => typeof url === "string") : [];
+  }
+  const saveList = (name, urls) => write(listKey(name), urls);
+  const fresh = time => {
+    const age = Date.now() - time;
+    return Number.isFinite(time) && age >= 0 && age < day;
+  };
+
   // Keep timers local to this tab. Never delete a fresher save from another tab.
   const sessions = [];
   function session(prefix, onExpire) {
@@ -21,8 +32,7 @@ const RecipeBook = (() => {
     let timer, timestamp;
     function check() {
       if (!timestamp) return;
-      const remaining = timestamp + day - Date.now();
-      if (remaining > 0 && remaining <= day) return;
+      if (fresh(timestamp)) return;
       if (read(key)?.updatedAt === timestamp) write(key, null);
       timestamp = null;
       onExpire();
@@ -33,8 +43,8 @@ const RecipeBook = (() => {
       if (time && window.setTimeout) timer = window.setTimeout(check, Math.max(0, time + day - Date.now()));
     }
     document.addEventListener("visibilitychange", check);
-    sessions.push(time => {
-      if (!timestamp) return;
+    sessions.push((time, changedKey) => {
+      if (!timestamp || key === changedKey) return;
       const stored = read(key);
       if (stored?.updatedAt === timestamp) write(key, { ...stored, updatedAt: time });
       schedule(time);
@@ -43,8 +53,7 @@ const RecipeBook = (() => {
       load() {
         const value = read(key);
         if (!value) return null;
-        const age = Date.now() - value.updatedAt;
-        if (!Number.isFinite(value.updatedAt) || age < 0 || age >= day) {
+        if (!fresh(value.updatedAt)) {
           write(key, null);
           return null;
         }
@@ -53,7 +62,7 @@ const RecipeBook = (() => {
       },
       save(data) {
         const updatedAt = Date.now();
-        sessions.forEach(refresh => refresh(updatedAt));
+        sessions.forEach(refresh => refresh(updatedAt, key));
         schedule(updatedAt);
         write(key, { ...data, updatedAt });
       },
@@ -71,5 +80,5 @@ const RecipeBook = (() => {
     });
     return request;
   }
-  return { read, write, session, lang, catalog };
+  return { read, write, list, saveList, fresh, session, lang, catalog };
 })();

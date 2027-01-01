@@ -75,17 +75,7 @@ steps:
     <p><strong>Yield:</strong> Makes about {% include quantity.html value=page.yield.volume_ml %}mL &nbsp;|&nbsp; Serves {% include quantity.html value=page.yield.servings %}–{% include quantity.html value=page.yield.max_servings %} as a dipping sauce</p>
   </div>
 
-  <!-- Ingredients -->
-  <div class="container">
-    <h2 class="title-ingredient">Ingredients</h2>
-    {% include ingredients.html lang="en" %}
-  </div>
-
-  <!-- Instructions -->
-  <div class="container">
-    <h2 class="title-instruction">Instructions</h2>
-    {% include steps.html lang="en" group="main" %}
-  </div>
+  {% include recipe-sections.html lang="en" %}
 </div>
 
 <!-- ===================== -->
@@ -100,15 +90,5 @@ steps:
     <p><strong>仕上がり量：</strong> 約{% include quantity.html value=page.yield.volume_ml %}mL &nbsp;|&nbsp; つけダレとして{% include quantity.html value=page.yield.servings %}〜{% include quantity.html value=page.yield.max_servings %}人分</p>
   </div>
 
-  <!-- 材料 -->
-  <div class="container">
-    <h2 class="title-ingredient">材料</h2>
-    {% include ingredients.html lang="ja" %}
-  </div>
-
-  <!-- 作り方 -->
-  <div class="container">
-    <h2 class="title-instruction">作り方</h2>
-    {% include steps.html lang="ja" group="main" %}
-  </div>
+  {% include recipe-sections.html lang="ja" %}
 </div>

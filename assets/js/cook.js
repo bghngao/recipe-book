@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
   get("start").hidden = false;
   get("start").onclick = () => {
     const saved = RecipeBook.read(key);
-    const index = saved?.revision === document.body.dataset.revision && Date.now() - saved.time < 86400000
+    const index = saved?.revision === document.body.dataset.revision && RecipeBook.fresh(saved.time)
       ? steps().findIndex(el => el.dataset.step === saved.id) : -1;
     dialog.showModal();
     move(Math.max(index, 0));
@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
   get("language").onclick = () => document.getElementById("toggle-btn").click();
   get("awake").onclick = () => { wake.click(); render(); };
   for (const action of ["less", "more"]) {
-    get(action).onclick = () => { document.getElementById("scale-" + action).click(); render(); };
+    get(action).onclick = () => document.getElementById("scale-" + action).click();
   }
   dialog.addEventListener("keydown", event => {
     if (event.key === "ArrowLeft") move(position - 1);

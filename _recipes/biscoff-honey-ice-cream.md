@@ -85,15 +85,7 @@ steps:
     <p><strong>Yield:</strong> Serves {% include quantity.html value=page.yield.servings %}–{% include quantity.html value=page.yield.max_servings %}<br><strong>Prep:</strong> {{ page.timing.prep_minutes }} minutes<br><strong>Freezing:</strong> {{ page.timing.freeze_hours_min }}–{{ page.timing.freeze_hours_max }} hours<br><strong>Estimated volume:</strong> Approximately {% include quantity.html value=page.yield.volume_ml %}–{% include quantity.html value=page.yield.max_volume_ml %}mL, depending on whipping volume.</p>
   </div>
 
-  <div class="container">
-    <h2 class="title-ingredient">Ingredients</h2>
-    {% include ingredients.html lang="en" %}
-  </div>
-
-  <div class="container">
-    <h2 class="title-instruction">Instructions</h2>
-    {% include steps.html lang="en" group="main" %}
-  </div>
+  {% include recipe-sections.html lang="en" %}
 
 </div>
 
@@ -104,14 +96,6 @@ steps:
     <p><strong>分量：</strong>{% include quantity.html value=page.yield.servings %}〜{% include quantity.html value=page.yield.max_servings %}人分<br><strong>準備時間：</strong>{{ page.timing.prep_minutes }}分<br><strong>冷凍時間：</strong>{{ page.timing.freeze_hours_min }}〜{{ page.timing.freeze_hours_max }}時間<br><strong>出来上がり量の目安：</strong>約{% include quantity.html value=page.yield.volume_ml %}〜{% include quantity.html value=page.yield.max_volume_ml %}mL（泡立て具合によって変わります）。</p>
   </div>
 
-  <div class="container">
-    <h2 class="title-ingredient">材料</h2>
-    {% include ingredients.html lang="ja" %}
-  </div>
-
-  <div class="container">
-    <h2 class="title-instruction">作り方</h2>
-    {% include steps.html lang="ja" group="main" %}
-  </div>
+  {% include recipe-sections.html lang="ja" %}
 
 </div>

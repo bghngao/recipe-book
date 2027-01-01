@@ -86,8 +86,7 @@ steps:
 ---
 ```
 
-Start with an existing bilingual recipe body. Inside each language section, under the ingredients heading, use
-`{% include ingredients.html lang="en" %}` or `{% include ingredients.html lang="ja" %}`.
+Start with an existing bilingual recipe body. Use `{% include recipe-sections.html lang="en" %}` and its Japanese counterpart inside the respective language sections. This renders both headings, ingredients, substitutions and instructions. For custom groups, use the individual `ingredients.html` and `steps.html` includes as in pudding.
 Jekyll generates the rows and search index from the same list. Use optional top-level
 `aliases_en` and `aliases_ja` lists for additional search terms.
 
@@ -96,7 +95,7 @@ Jekyll generates the rows and search index from the same list. Use optional top-
 - Give each row a unique, stable ID. For separate groups, add a `group` to each row and pass the matching `group="crust"` etc. to the include in both languages. Keep the groups in source order for the checklist.
 - Use integers, decimals, fractions such as `"1/2"`, or common eighth-fraction glyphs. A shared `unit` is appended verbatim, including any leading space.
 - For English count nouns, set `unit_en` and `plural_en` (for example, `can` and `cans`) with `amount_ja`. For localized amounts, use `{qty}` for `quantity` and `{extra}` for a second value such as a range endpoint or equivalent weight. See banana bread and tiramisu. Leave qualitative amounts as plain text.
-- Use `{% include steps.html lang="en" group="main" %}` under the instructions heading and the equivalent with `lang="ja"`. Each step has one permanent `step_id`, two plain text translations, and an optional group (see pudding). Use `steps: []` only when the original lacks instructions. Add `ingredients_only: true` once you have confirmed the omission is intentional. Keep notes separate.
+- For custom layouts use `{% include steps.html lang="en" group="main" %}` under the instructions heading and the equivalent with `lang="ja"`. Each step has one permanent `step_id`, two plain text translations, and an optional group (see pudding). Use `steps: []` only when the original lacks instructions. Add `ingredients_only: true` once you have confirmed the omission is intentional. Keep notes separate.
 - Reference scalable values in steps using `[[butter.quantity]]`, `[[bananas.extra]]` or `[[page.yield.count]]`. Keep temperature, time, equipment sizes and proportions fixed. Inside HTML outside the steps, use `{% include quantity.html value=page.yield.count %}`.
 - Use numeric `timing.prep_minutes` and `timing.cook_minutes` when the source provides them. Reference fixed values with Liquid, as in the ice cream recipe. Optional equipment can be listed as paired English and Japanese names under `equipment`. Omit unknown durations and difficulty.
 - Run `npm test`, `bundle exec jekyll build`, `bundle exec ruby tests/verify-site.rb` and `bundle exec ruby scripts/verify-site.rb` before publishing.

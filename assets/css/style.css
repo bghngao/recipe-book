@@ -361,24 +361,16 @@ li {
   border-bottom: 2px solid var(--accent-border);
 }
 
-/* --- Language Toggle Row --- */
-.header-toggle-row {
+.header-toggle-row, .header-search-row {
   display: flex;
-  justify-content: center;
   align-items: center;
-  padding: 6px 0;
-  background-color: var(--bg-page);
+  max-width: 512px;
+  margin: auto;
+  gap: 4px;
+  padding: 3px 0;
+  justify-content: space-between;
 }
-
-/* --- Centered Search Row --- */
-.header-search-row {
-  max-width: 1028px;
-  margin: 0 auto;
-  padding: 10px 16px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
+.header-search-row { position: relative; padding-bottom: 9px; }
 
 /* =========================================================
    Language Toggle (Badge Pill)
@@ -386,16 +378,16 @@ li {
 #toggle-btn {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 40px; 
+  gap: 5px;
+  min-height: 44px;
   min-width: 40px;
-  padding: 8px 20px;
+  padding: 0 9px;
   background-color: var(--text-primary);
   color: var(--bg-page);
   border: none;
   border-radius: 999px;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: .875rem;
   font-weight: bold;
   cursor: pointer;
   transition:
@@ -450,8 +442,8 @@ li {
 
 .header-search-wrap {
   position: relative;
-  justify-self: center;
-  width: min(420px, 100%);
+  flex: 1;
+  min-width: 0;
 }
 
 .header-search-input {
@@ -473,12 +465,11 @@ li {
 .header-search-results {
   position: absolute;
   top: calc(100% + 6px);
-  left: 50%;
-  right: auto;
-  transform: translateX(-50%);
+  left: 0;
   z-index: 1001;
-  width: min(420px, 90vw);
-  max-height: 320px;
+  box-sizing: border-box;
+  width: calc(100% + 48px);
+  max-height: min(49dvh, 380px);
   overflow: auto;
   margin: 0;
   padding: 6px;
@@ -490,6 +481,7 @@ li {
 }
 
 .header-search-results a {
+  overflow-wrap: anywhere;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -533,23 +525,8 @@ li {
 
 
 @media (max-width: 760px) {
-  .header-search-row {
-    padding: 10px 12px;
-  }
-
-  .header-search-wrap {
-    width: 100%;
-    text-align: center;
-  }
-
-  .header-search-results {
-    left: 0;
-    right: 0;
-    transform: none;
-    width: auto;
-  }
+  .header-search-wrap { text-align: center; }
 }
-
 
 /* Single combined recipe / ingredient search */
 .search-result-main {
@@ -918,7 +895,6 @@ body:has(#submission[open]) {
   background: transparent;
   cursor: pointer;
 }
-#favorite { margin-left: auto; font-weight: 600; }
 #favorite[aria-pressed=true] { color: #99365b; }
 .library { max-width: 512px; margin: 1rem auto; }
 .library details { border-bottom: 1px solid var(--accent-border); }
@@ -934,23 +910,6 @@ body:has(#submission[open]) {
 /* Compact personal navigation */
 .icon { width: 21px; height: 21px; flex: none; vertical-align: middle; }
 .site-header [hidden], #cook [hidden], #search-row[hidden] { display: none; }
-.header-toggle-row, .header-search-row {
-  max-width: 512px;
-  margin: auto;
-  gap: 4px;
-  padding: 3px 0;
-  justify-content: space-between;
-}
-.header-search-row { position: relative; padding-bottom: 9px; }
-.header-search-wrap { flex: 1; min-width: 0; width: auto; }
-.header-search-results {
-  box-sizing: border-box;
-  width: calc(100% + 48px);
-  left: 0;
-  transform: none;
-  max-height: min(49dvh, 380px);
-}
-.header-search-results a { overflow-wrap: anywhere; }
 .site-header button, .nav-action, #cook button {
   min-height: 44px;
   padding: 0 10px;
@@ -971,9 +930,7 @@ body:has(#submission[open]) {
   min-width: 44px;
   box-sizing: border-box;
 }
-#favorite { margin: 0; }
 #favorite[aria-pressed=true] svg { fill: currentColor; }
-#toggle-btn { gap: 5px; min-height: 44px; font-size: .875rem; padding: 0 9px; }
 #toggle-btn .lang-badge { opacity: .8; }
 #toggle-btn .active { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
 .book-title { font-size: 1.17rem; font-weight: 700; }
@@ -1023,7 +980,6 @@ body:has(#submission[open]) {
   .breadcrumb-nav { display: none; }
   .header-toggle-row { min-height: 48px; }
   .page-container { padding-top: 6px; }
-  .header-search-row { padding-inline: 0; }
   .header-search-input { min-height: 44px; }
   .title-ingredient { font-size: 1.25rem; }
   .page-container .container { margin: .7rem auto; }

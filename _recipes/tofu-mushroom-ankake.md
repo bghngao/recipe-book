@@ -77,16 +77,7 @@ steps:
     <p><strong>Yield:</strong> Serves {% include quantity.html value=page.yield.count %}–{% include quantity.html value=page.yield.max_count %}</p>
   </div>
 
-  <div class="container">
-    <h2 class="title-ingredient">Ingredients</h2>
-
-    {% include ingredients.html lang="en" %}
-  </div>
-
-  <div class="container">
-    <h2 class="title-instruction">Instructions</h2>
-    {% include steps.html lang="en" group="main" %}
-  </div>
+  {% include recipe-sections.html lang="en" %}
 </div>
 
 <div class="lang" data-lang="ja">
@@ -96,14 +87,5 @@ steps:
     <p><strong>分量：</strong>{% include quantity.html value=page.yield.count %}〜{% include quantity.html value=page.yield.max_count %}人分</p>
   </div>
 
-  <div class="container">
-    <h2 class="title-ingredient">材料</h2>
-
-    {% include ingredients.html lang="ja" %}
-  </div>
-
-  <div class="container">
-    <h2 class="title-instruction">作り方</h2>
-    {% include steps.html lang="ja" group="main" %}
-  </div>
+  {% include recipe-sections.html lang="ja" %}
 </div>
