@@ -1,3 +1,4 @@
+const core = require("node:fs").readFileSync(require.resolve("../assets/js/recipe-core"), "utf8") + "\n";
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -73,11 +74,11 @@ class FakeElement {
 
 function makeSection(lang, ingredientName) {
   const section = new FakeElement({ dataset: { lang } });
-  const row = new FakeElement();
+  const row = new FakeElement({ dataset: { ingredient: "flour" } });
   const name = new FakeElement({ textContent: ingredientName });
   const heading = new FakeElement();
   const instructionContainer = new FakeElement();
-  const step = new FakeElement({ textContent: "Mix well." });
+  const step = new FakeElement({ dataset: { step: "mix" }, textContent: "Mix well." });
 
   row.selectorMap.set(".column-left-ingredient", [name]);
   instructionContainer.selectorMap.set("ol > li", [step]);
@@ -91,7 +92,7 @@ function makeSection(lang, ingredientName) {
 function loadRecipeTools({
   deferWakeLock = false,
   wakeLockSupported = false,
-  savedProgress = { ingredient: { 0: true }, step: {} }
+  savedProgress = { revision: "1", ingredient: { flour: true }, step: {}, updatedAt: Date.now() }
 } = {}) {
   const en = makeSection("en", "Salt");
   const ja = makeSection("ja", "塩");
@@ -141,10 +142,10 @@ function loadRecipeTools({
       if (selector === ".lang") return [en.section, ja.section];
       if (selector === ".recipe-progress-checkbox") return inputs;
 
-      const match = selector.match(/data-progress-type="(.+?)".*data-progress-index="(.+?)"/);
+      const match = selector.match(/data-progress-type="(.+?)".*data-progress-id="(.+?)"/);
       if (match) {
         return inputs.filter(input =>
-          input.dataset.progressType === match[1] && input.dataset.progressIndex === match[2]
+          input.dataset.progressType === match[1] && input.dataset.progressId === match[2]
         );
       }
       return [];
@@ -178,7 +179,7 @@ function loadRecipeTools({
     setTimeout: () => 1
   };
 
-  vm.runInNewContext(script, {
+  vm.runInNewContext(core + script, {
     console,
     document,
     localStorage: {
@@ -283,4 +284,12 @@ test("discards checklist progress older than 24 hours", () => {
 
   assert.equal(page.inputs.every(input => !input.checked), true);
   assert.equal(page.storage.has("recipeProgress:/recipes/example/"), false);
+});
+
+test("drops positional, mismatched revision and unrelated checklist IDs", () => {
+  for (const saved of [{ ingredient: { 0: true } }, { revision: "old", ingredient: { flour: true } },
+                       { revision: "1", ingredient: { sugar: true } }]) {
+    const page = loadRecipeTools({ savedProgress: { ...saved, step: {}, updatedAt: Date.now() } });
+    assert.ok(page.inputs.every(input => !input.checked));
+  }
 });

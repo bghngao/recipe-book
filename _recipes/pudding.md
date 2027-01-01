@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-05-12"
 title: Pudding
 title_en: Pudding
 title_ja: プリン
@@ -45,6 +46,52 @@ ingredients:
     group: pudding
     quantity: 60
     unit: g
+steps:
+  - step_id: heat-sugar
+    ingredients: [granulated-sugar, water]
+    group: caramel
+    en: "Add sugar and water to a pan, then heat over medium heat."
+    ja: "鍋に砂糖と水を入れ、中火にかける。"
+  - step_id: swirl
+    group: caramel
+    en: "Swirl the pan to mix."
+    ja: "鍋をゆすって混ぜる。"
+  - step_id: caramelize
+    group: caramel
+    en: "Caramelize the sugar until it turns brownish and the amount of bubbles usually reduces."
+    ja: "砂糖が茶色くなり、泡の量が少なくなるまでカラメル化する。"
+  - step_id: add-hot-water
+    ingredients: [hot-water]
+    group: caramel
+    en: "Add hot water in 2-3 additions while swirling the pan."
+    ja: "お湯を2〜3回に分けて加え、その都度鍋をゆする。"
+  - step_id: pour-caramel
+    group: caramel
+    en: "Pour the caramel evenly into custard cups."
+    ja: "カスタードカップにカラメルを均等に注ぐ。"
+  - step_id: beat-eggs
+    ingredients: [eggs]
+    en: "Beat the eggs together while keeping the whisk at the bottom of the bowl. Avoid creating too many bubbles."
+    ja: "泡立て器をボウルの底につけたまま卵を溶きほぐす。泡立てすぎないようにする。"
+  - step_id: heat-milk
+    ingredients: [milk, granulated-sugar-filling]
+    en: "Heat the milk and sugar in a pot until the sugar is fully dissolved. Do not boil."
+    ja: "鍋で牛乳と砂糖を温め、砂糖を完全に溶かす。沸騰させない。"
+  - step_id: combine
+    en: "Slowly add the milk mixture to the egg mixture while whisking."
+    ja: "温めた牛乳を卵液に少しずつ加えながら混ぜる。"
+  - step_id: strain
+    en: "Strain the egg mixture through a fine mesh strainer into the custard cups."
+    ja: "プリン液を細かいざるでこしながらカスタードカップに注ぐ。"
+  - step_id: cover
+    en: "Cover each custard cup with aluminum foil."
+    ja: "カスタードカップにアルミホイルをかぶせる。"
+  - step_id: steam
+    en: "Steam at very low heat for 20 minutes."
+    ja: "ごく弱火で20分蒸す。"
+  - step_id: cool
+    en: "Remove from heat, let cool, then transfer to the refrigerator."
+    ja: "火から下ろして冷まし、冷蔵庫に移す。"
 ---
 
 <!-- ===================== -->
@@ -70,24 +117,10 @@ ingredients:
     <h2 class="title-instruction">Instructions</h2>
 
     <h3>Caramel</h3>
-    <ol>
-      <li>Add sugar and water to a pan, then heat over medium heat.</li>
-      <li>Swirl the pan to mix.</li>
-      <li>Caramelize the sugar until it turns brownish and the amount of bubbles usually reduces.</li>
-      <li>Add hot water in 2-3 additions while swirling the pan.</li>
-      <li>Pour the caramel evenly into custard cups.</li>
-    </ol>
+    {% include steps.html lang="en" group="caramel" %}
 
     <h3>Pudding mixture</h3>
-    <ol>
-      <li>Beat the eggs together while keeping the whisk at the bottom of the bowl. Avoid creating too many bubbles.</li>
-      <li>Heat the milk and sugar in a pot until the sugar is fully dissolved. Do not boil.</li>
-      <li>Slowly add the milk mixture to the egg mixture while whisking.</li>
-      <li>Strain the egg mixture through a fine mesh strainer into the custard cups.</li>
-      <li>Cover each custard cup with aluminum foil.</li>
-      <li>Steam at very low heat for 20 minutes.</li>
-      <li>Remove from heat, let cool, then transfer to the refrigerator.</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
   </div>
 </div>
 
@@ -114,23 +147,9 @@ ingredients:
     <h2 class="title-instruction">作り方</h2>
 
     <h3>カラメル</h3>
-    <ol>
-      <li>鍋に砂糖と水を入れ、中火にかける。</li>
-      <li>鍋をゆすって混ぜる。</li>
-      <li>砂糖が茶色くなり、泡の量が少なくなるまでカラメル化する。</li>
-      <li>お湯を2〜3回に分けて加え、その都度鍋をゆする。</li>
-      <li>カスタードカップにカラメルを均等に注ぐ。</li>
-    </ol>
+    {% include steps.html lang="ja" group="caramel" %}
 
     <h3>プリン液</h3>
-    <ol>
-      <li>泡立て器をボウルの底につけたまま卵を溶きほぐす。泡立てすぎないようにする。</li>
-      <li>鍋で牛乳と砂糖を温め、砂糖を完全に溶かす。沸騰させない。</li>
-      <li>温めた牛乳を卵液に少しずつ加えながら混ぜる。</li>
-      <li>プリン液を細かいざるでこしながらカスタードカップに注ぐ。</li>
-      <li>カスタードカップにアルミホイルをかぶせる。</li>
-      <li>ごく弱火で20分蒸す。</li>
-      <li>火から下ろして冷まし、冷蔵庫に移す。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
   </div>
 </div>

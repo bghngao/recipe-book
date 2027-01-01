@@ -3,12 +3,16 @@ layout: default
 title: Home
 ---
 
-<!-- ================= ENGLISH ================= -->
-<div class="lang" data-lang="en">
-  <h1 class="title-recipe">🍲 Recipe Book</h1>
+{% assign languages = "en,ja" | split: "," %}
+{% for lang in languages %}
+{% assign title_key = "title_" | append: lang %}
+<div class="lang" data-lang="{{ lang }}">
+  <h1 class="title-recipe visually-hidden">{% if lang == "ja" %}料理本{% else %}Recipe Book{% endif %}</h1>
   <div class="submission-actions">
-    <a data-submit-recipe="new-recipe" href="https://github.com/{{ site.repository }}/issues/new?template=new-recipe.md">＋ Add recipe</a>
+    <button type="button" data-submit-recipe="new-recipe" aria-haspopup="dialog" hidden>{% include icon.html name="add" %} {% if lang == "ja" %}レシピを追加{% else %}Add recipe{% endif %}</button>
   </div>
+
+  <div class="library" hidden></div>
 
   {% for entry in site.data.genres %}
     {% assign genre = entry[0] %}
@@ -16,14 +20,14 @@ title: Home
     {% if recipes.size > 0 %}
       <details class="container" data-genre="{{ genre }}">
         <summary class="title-ingredient">
-          {{ entry[1].icon }} {{ entry[1].en | escape }}
+          {% include icon.html name=genre %} {{ entry[1][lang] | escape }}
         </summary>
 
         <ul>
           {% for recipe in recipes %}
             <li>
               <a href="{{ recipe.url | relative_url }}">
-                {{ recipe.title_en | default: recipe.title }}
+                {{ recipe[title_key] | default: recipe.title }}
               </a>
             </li>
           {% endfor %}
@@ -32,33 +36,4 @@ title: Home
     {% endif %}
   {% endfor %}
 </div>
-
-<!-- ================= JAPANESE ================= -->
-<div class="lang" data-lang="ja">
-  <h1 class="title-recipe">🍲 料理本</h1>
-  <div class="submission-actions">
-    <a data-submit-recipe="new-recipe" href="https://github.com/{{ site.repository }}/issues/new?template=new-recipe.md">＋ レシピを追加</a>
-  </div>
-
-  {% for entry in site.data.genres %}
-    {% assign genre = entry[0] %}
-    {% assign recipes = site.recipes | where: "genre", genre | sort: "order" %}
-    {% if recipes.size > 0 %}
-      <details class="container" data-genre="{{ genre }}">
-        <summary class="title-ingredient">
-          {{ entry[1].icon }} {{ entry[1].ja | escape }}
-        </summary>
-
-        <ul>
-          {% for recipe in recipes %}
-            <li>
-              <a href="{{ recipe.url | relative_url }}">
-                {{ recipe.title_ja | default: recipe.title }}
-              </a>
-            </li>
-          {% endfor %}
-        </ul>
-      </details>
-    {% endif %}
-  {% endfor %}
-</div>
+{% endfor %}

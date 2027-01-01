@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-10-18"
 title: Chinese Fish Cakes
 title_en: Chinese Fish Cakes
 title_ja: 中華風フィッシュケーキ
@@ -68,6 +69,8 @@ ingredients:
     amount_en: '{qty} tsp'
     amount_ja: 小さじ{qty}
   - id: white-pepper
+    swap_en: "Finely ground black pepper works too. Start with a pinch and adjust to taste."
+    swap_ja: "細びきの黒こしょうでも代用できます。少量からお好みで調整してください。"
     name_en: White pepper
     name_ja: 白こしょう
     group: seasoning
@@ -95,6 +98,35 @@ ingredients:
     quantity: 1
     amount_en: '{qty} tsp'
     amount_ja: 小さじ{qty}
+steps:
+  - step_id: prepare-scallops
+    ingredients: [dried-scallops]
+    en: "Prepare scallops: Soak dried scallops in warm water until softened, then finely chop."
+    ja: "貝柱の下準備：干し貝柱をぬるま湯に浸してやわらかく戻し、細かく刻む。"
+  - step_id: make-paste
+    ingredients: [white-fish, raw-shrimp]
+    en: "Make seafood paste: Pat fish and shrimp dry, then process separately until sticky."
+    ja: "すり身を作る：白身魚とえびの水気を拭き取り、それぞれ別々にフードプロセッサーにかけ、粘りが出るまですりつぶす。"
+  - step_id: combine
+    ingredients: [dried-scallops, cilantro, green-onions]
+    en: "Combine: Mix seafood paste, scallops, chopped cilantro, and green onions."
+    ja: "混ぜ合わせる：魚とえびのすり身、貝柱、刻んだパクチーと青ねぎを混ぜる。"
+  - step_id: season
+    ingredients: [egg, sugar, salt, chicken-bouillon-powder, white-pepper, cornstarch, water, sesame-oil]
+    en: "Season: Gradually add all seasonings, water, and beaten egg."
+    ja: "味付け：調味料、水、溶き卵を少しずつ加える。"
+  - step_id: develop-texture
+    en: "Develop texture: Mix vigorously for 3–5 minutes until thick, sticky, and elastic."
+    ja: "粘りを出す：生地がもったりとして粘りと弾力が出るまで、3〜5分しっかり混ぜる。"
+  - step_id: shape
+    en: "Shape: Form into balls using lightly oiled hands."
+    ja: "成形：手に薄く油を塗り、生地を丸める。"
+  - step_id: heat-oil
+    en: "Pan-fry: Heat oil over medium heat. Add balls and flatten into patties."
+    ja: "焼く：フライパンに油を入れて中火で熱し、丸めた生地を入れて平たく押さえる。"
+  - step_id: fry
+    en: "Cook: Fry approximately 5 minutes per side until golden brown and fully cooked (63°C internal temperature)."
+    ja: "火を通す：片面約5分ずつ、きつね色になり中心まで火が通るまで焼く（中心温度63℃）。"
 ---
 
 <div class="lang" data-lang="en">
@@ -115,16 +147,7 @@ ingredients:
 
   <div class="container">
     <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Prepare scallops: Soak dried scallops in warm water until softened, then finely chop.</li>
-      <li>Make seafood paste: Pat fish and shrimp dry, then process separately until sticky.</li>
-      <li>Combine: Mix seafood paste, scallops, chopped cilantro, and green onions.</li>
-      <li>Season: Gradually add all seasonings, water, and beaten egg.</li>
-      <li>Develop texture: Mix vigorously for 3–5 minutes until thick, sticky, and elastic.</li>
-      <li>Shape: Form into balls using lightly oiled hands.</li>
-      <li>Pan-fry: Heat oil over medium heat. Add balls and flatten into patties.</li>
-      <li>Cook: Fry approximately 5 minutes per side until golden brown and fully cooked (63°C internal temperature).</li>
-    </ol>
+    {% include steps.html lang="en" group="main" %}
   </div>
 
   <div class="container">
@@ -151,16 +174,7 @@ ingredients:
 
   <div class="container">
     <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>貝柱の下準備：干し貝柱をぬるま湯に浸してやわらかく戻し、細かく刻む。</li>
-      <li>すり身を作る：白身魚とえびの水気を拭き取り、それぞれ別々にフードプロセッサーにかけ、粘りが出るまですりつぶす。</li>
-      <li>混ぜ合わせる：魚とえびのすり身、貝柱、刻んだパクチーと青ねぎを混ぜる。</li>
-      <li>味付け：調味料、水、溶き卵を少しずつ加える。</li>
-      <li>粘りを出す：生地がもったりとして粘りと弾力が出るまで、3〜5分しっかり混ぜる。</li>
-      <li>成形：手に薄く油を塗り、生地を丸める。</li>
-      <li>焼く：フライパンに油を入れて中火で熱し、丸めた生地を入れて平たく押さえる。</li>
-      <li>火を通す：片面約5分ずつ、きつね色になり中心まで火が通るまで焼く（中心温度63℃）。</li>
-    </ol>
+    {% include steps.html lang="ja" group="main" %}
   </div>
 
   <div class="container">

@@ -1,4 +1,5 @@
 require "cgi"
+require_relative "recipe-quality"
 require "json"
 require "github-pages"
 
@@ -39,7 +40,15 @@ valid_field = lambda do |field, value|
     nonempty_string.call(value)
   end
 end
+titles = {}
 expected_index = recipes.map do |recipe|
+  RecipeQuality.validate(recipe.data, recipe.path).each { |msg| warn "Review #{recipe.path}: #{msg}" }
+  abort "Unknown category: #{recipe.path}" unless site.data.fetch("genres").key?(recipe.data["genre"])
+  %w[title_en title_ja].each do |field|
+    title = recipe.data[field].to_s.strip.downcase
+    warn "Possible duplicate recipe: #{recipe.path} and #{titles[title]}" if titles[title]
+    titles[title] = recipe.path
+  end
   entry = string_fields.to_h { |field| [field, recipe.data[field]] }
   ingredients = recipe.data.fetch("ingredients")
   ids = ingredients.map { |item| item.fetch("id") }
@@ -57,6 +66,9 @@ expected_index = recipes.map do |recipe|
   entry.each do |field, value|
     abort "Invalid source #{field}: #{recipe.path}" unless valid_field.call(field, value)
   end
+  entry["prep"] = recipe.data.dig("timing", "prep_minutes")
+  entry["added"] = recipe.data["added"]
+  entry["photo"] = !recipe.data.fetch("photos", []).empty?
   entry
 end
 expected_by_url = expected_index.to_h { |entry| [entry.fetch("url"), entry] }
@@ -92,33 +104,41 @@ pages.each do |path|
   end
   abort "Missing or duplicate page layout in #{path}" unless containers.length == 1
   bodies[path] = containers.first
-  scripts = nodes.select do |node|
-    node.type == :html_element && node.value == "script" && node.attr["id"] == "recipe-data"
-  end
-  abort "Missing or duplicate search index in #{path}" unless scripts.length == 1
-  script = scripts.first
-  abort "Invalid search index type in #{path}" unless script.attr["type"] == "application/json"
-  begin
-    index = JSON.parse(script.children.map(&:value).join)
-  rescue JSON::ParserError
-    abort "Invalid search index JSON in #{path}"
-  end
-  abort "Invalid search index array in #{path}" unless index.is_a?(Array)
-  abort "Incomplete recipe search index in #{path}" unless index.length == expected_index.length
-  seen_urls = []
-  index.each do |entry|
-    abort "Invalid search index entry in #{path}" unless entry.is_a?(Hash)
-    (string_fields + array_fields).each do |field|
-      abort "Missing search index #{field} in #{path}" unless entry.key?(field)
-      abort "Invalid search index #{field} in #{path}" unless valid_field.call(field, entry[field])
+  if path == pages.first
+    %w[en ja].each do |language|
+      section = nodes.find { |node| node.attr["data-lang"] == language && node.attr["class"] == "lang" }
+      links = descendants.call(section).filter_map { |node| node.attr["href"] }
+      expected_by_url.each_key do |url|
+        abort "Missing or duplicate homepage link: #{language} #{url}" unless links.count(url) == 1
+      end
     end
-    expected = expected_by_url[entry["url"]]
-    abort "Mismatched search index url in #{path}" unless expected
-    abort "Duplicate search index url in #{path}" if seen_urls.include?(entry["url"])
-    seen_urls << entry["url"]
-    expected.each do |field, value|
-      abort "Mismatched search index #{field} for #{entry['url']} in #{path}" unless entry[field] == value
-    end
+  end
+  unless nodes.count { |n| n.value == "body" && n.attr["data-index"] == "/recipe-book/assets/recipes.json" } == 1
+    abort "Missing or duplicate search index in #{path}"
+  end
+end
+
+path = File.join(site.dest, "assets/recipes.json")
+begin
+  index = JSON.parse(read_output.call(path))
+rescue JSON::ParserError
+  abort "Invalid search index JSON in #{path}"
+end
+abort "Invalid search index array in #{path}" unless index.is_a?(Array)
+abort "Incomplete recipe search index in #{path}" unless index.length == expected_index.length
+seen_urls = []
+index.each do |entry|
+  abort "Invalid search index entry in #{path}" unless entry.is_a?(Hash)
+  (string_fields + array_fields).each do |field|
+    abort "Missing search index #{field} in #{path}" unless entry.key?(field)
+    abort "Invalid search index #{field} in #{path}" unless valid_field.call(field, entry[field])
+  end
+  expected = expected_by_url[entry["url"]]
+  abort "Mismatched search index url in #{path}" unless expected
+  abort "Duplicate search index url in #{path}" if seen_urls.include?(entry["url"])
+  seen_urls << entry["url"]
+  expected.each do |field, value|
+    abort "Mismatched search index #{field} for #{entry['url']} in #{path}" unless entry.key?(field) && entry[field] == value
   end
 end
 recipes.each do |recipe|
@@ -132,7 +152,16 @@ recipes.each do |recipe|
     %w[alt_en alt_ja].each do |key|
       abort "Missing #{key}: #{recipe.path}" unless valid_field.call(key, photo[key])
     end
-    file = "assets/images/recipes/#{File.basename(recipe.url)}/#{photo['file']}"
+    folder = "assets/images/recipes/#{File.basename(recipe.url)}"
+    { "thumb" => 60, "display" => 200, "file" => 500 }.each do |key, limit|
+      next unless photo[key]
+      name = photo[key]
+      abort "Invalid photo filename" unless name.match?(/\A[a-zA-Z0-9_-]+\.(?:webp|jpe?g|png|avif)\z/i)
+      image = File.join(site.dest, folder, name)
+      read_output.call(image)
+      abort "Oversized photo: #{image}" if File.size(image) > limit * 1024
+    end
+    file = "#{folder}/#{photo.fetch("file")}"
     read_output.call(File.join(site.dest, file))
     "/recipe-book/#{file}"
   end
@@ -170,10 +199,31 @@ recipes.each do |recipe|
       descriptions = photos.map { |photo| photo.fetch("alt_#{language}") }
       unless links.map { |node| node.attr["href"] } == sources &&
              links.map { |node| CGI.unescapeHTML(node.attr["data-alt"].to_s) } == descriptions &&
-             cover && cover.attr["src"] == sources.first &&
+             cover && cover.attr["src"] == sources.first.sub(%r{[^/]+$}, photos.first["display"] || photos.first["file"]) &&
              CGI.unescapeHTML(cover.attr["alt"].to_s) == descriptions.first &&
              nav == (photos.size > 1 ? 1 : 0)
         abort "Incorrect photo gallery: #{recipe.path} #{language}"
+      end
+    end
+    steps = recipe.data.fetch("steps")
+    ids = steps.map { |step| step.fetch("step_id") }
+    rendered = nodes.select { |node| node.attr["data-step"] }
+    unless ids.uniq == ids && ids.all? { |id| id.match?(/\A[a-z][a-z0-9-]*\z/) } &&
+           ids == rendered.map { |node| node.attr["data-step"] }
+      abort "Invalid or mismatched step IDs: #{recipe.path} #{language}"
+    end
+    steps.zip(rendered).each do |step, node|
+      unless node.attr["data-items"].to_s.split == step.fetch("ingredients", [])
+        abort "Mismatched step ingredients: #{recipe.path}"
+      end
+      expected = step.fetch(language).gsub(/\[\[([^\]]+)\]\]/) do
+        source, field, sub = Regexp.last_match(1).split(".")
+        item = source == "page" ? recipe.data : recipe.data["ingredients"].find { |i| i["id"] == source }
+        value = item.fetch(field)
+        (sub ? value.fetch(sub) : value).to_s
+      end
+      unless !expected.strip.empty? && text_of.call(node).strip == expected
+        abort "Incorrect step content: #{recipe.path} #{step['step_id']} #{language}"
       end
     end
     quantities = nodes.select { |node| node.attr.key?("data-qty") }
@@ -212,10 +262,10 @@ recipes.each do |recipe|
   end
 end
 
-assets = %w[assets/css/style.css assets/js/lang-toggle.js assets/js/recipe-search.js assets/js/recipe-tools.js assets/js/recipe-scaling.js assets/js/recipe-photos.js assets/js/recipe-submission.js assets/images/temp.png robots.txt]
+assets = %w[assets/css/style.css assets/js/recipe-core.js assets/js/cook.js assets/js/appearance.js assets/js/recipe-library.js assets/js/lang-toggle.js assets/js/recipe-search.js assets/js/recipe-tools.js assets/js/recipe-scaling.js assets/js/recipe-photos.js assets/js/recipe-submission.js assets/images/temp.png robots.txt]
 assets.each do |asset|
   output = File.join(site.dest, asset)
   read_output.call(output)
   abort "Asset differs from source: #{asset}" unless File.binread(output) == File.binread(File.join(root, asset))
 end
-puts "Verified #{recipes.length} recipe pages, homepage, search indexes, and #{assets.length} assets."
+puts "Verified #{recipes.length} recipe pages, homepage, shared search index, and #{assets.length} assets."

@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-10-18"
 title: The Very Best Granola
 title_en: The Very Best Granola
 title_ja: とびきりおいしいグラノーラ
@@ -31,11 +32,15 @@ ingredients:
     amount_en: '{qty} tsp'
     amount_ja: 小さじ{qty}
   - id: coconut-oil-or-olive-oil
+    swap_en: "Use the same amount of neutral canola oil for a milder flavor."
+    swap_ja: "同量の菜種油に替えると、あっさりした風味になります。"
     name_en: Coconut oil or olive oil
     name_ja: ココナッツオイルまたはオリーブオイル
     quantity: 60
     unit: ' ml'
   - id: maple-syrup-or-honey
+    swap_en: "Use the same amount of agave syrup. Check early for browning."
+    swap_ja: "同量のアガベシロップでも代用できます。焼き色を早めに確認してください。"
     name_en: Maple syrup or honey
     name_ja: メープルシロップまたははちみつ
     quantity: 120
@@ -63,6 +68,21 @@ ingredients:
     amount_ja: 適量
 yield:
   count: 16
+steps:
+  - step_id: preheat-oven
+    en: "Preheat the oven to 170°C."
+    ja: "オーブンを170℃に予熱する。"
+  - step_id: mix
+    ingredients: [old-fashioned-rolled-oats, raw-nuts-and-or-seeds, fine-grain-sea-salt, ground-cinnamon, coconut-oil-or-olive-oil, maple-syrup-or-honey, vanilla-extract]
+    en: "In a bowl, mix the oats, nuts and/or seeds, salt, and cinnamon. Add the oil, maple syrup or honey, and vanilla extract, then mix well."
+    ja: "ボウルにオーツ、ナッツ・種子、塩、シナモンを入れる。オイル、メープルシロップまたははちみつ、バニラエクストラクトを加え、よく混ぜる。"
+  - step_id: bake
+    en: "Spread the mixture on a baking sheet and bake at 170°C for 21–24 minutes."
+    ja: "天板に広げ、170℃のオーブンで21〜24分焼く。"
+  - step_id: cool
+    ingredients: [dried-fruit, chocolate-chips, coconut-flakes]
+    en: "Let cool for at least 45 minutes. Add any optional dried fruit, chocolate chips, or coconut flakes as desired."
+    ja: "45分以上冷ます。お好みでドライフルーツ、チョコチップ、ココナッツフレークを加える。"
 ---
 
 <div class="lang" data-lang="en">
@@ -73,21 +93,7 @@ yield:
     <p>{% include quantity.html value=page.yield.count %} servings</p>
   </div>
 
-  <div class="container">
-    <h2 class="title-ingredient">Ingredients</h2>
-
-    {% include ingredients.html lang="en" %}
-  </div>
-
-  <div class="container">
-    <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Preheat the oven to 170°C.</li>
-      <li>In a bowl, mix the oats, nuts and/or seeds, salt, and cinnamon. Add the oil, maple syrup or honey, and vanilla extract, then mix well.</li>
-      <li>Spread the mixture on a baking sheet and bake for 21–24 minutes.</li>
-      <li>Let cool for at least 45 minutes. Add any optional dried fruit, chocolate chips, or coconut flakes as desired.</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="en" %}
 
   <div class="container">
     <h2 class="title-instruction">Notes</h2>
@@ -103,21 +109,7 @@ yield:
     <p>{% include quantity.html value=page.yield.count %}人分</p>
   </div>
 
-  <div class="container">
-    <h2 class="title-ingredient">材料</h2>
-
-    {% include ingredients.html lang="ja" %}
-  </div>
-
-  <div class="container">
-    <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>オーブンを170℃に予熱する。</li>
-      <li>ボウルにオーツ、ナッツ・種子、塩、シナモンを入れる。オイル、メープルシロップまたははちみつ、バニラエクストラクトを加え、よく混ぜる。</li>
-      <li>天板に広げ、170℃のオーブンで21〜24分焼く。</li>
-      <li>45分以上冷ます。お好みでドライフルーツ、チョコチップ、ココナッツフレークを加える。</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="ja" %}
 
   <div class="container">
     <h2 class="title-instruction">メモ</h2>

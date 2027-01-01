@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-01-10"
 title: Kalua Pig
 title_en: Kalua Pig (Hawaiian Pulled Pork)
 title_ja: カルアポーク
@@ -21,6 +22,23 @@ ingredients:
     name_ja: スモークリキッド
     quantity: 3.75
     unit: mL
+steps:
+  - step_id: preheat-oven
+    en: "Preheat the oven to 165°C."
+    ja: "オーブンを165℃に予熱する。"
+  - step_id: rub-pork
+    ingredients: [pork-butt, sea-salt, liquid-smoke]
+    en: "Rub the pork with liquid smoke and sea salt."
+    ja: "豚肉にリキッドスモークと岩塩をすり込む。"
+  - step_id: wrap-pork
+    en: "Wrap pork in foil and seal tightly."
+    ja: "豚肉をアルミホイルで包み、しっかり密閉する。"
+  - step_id: roast
+    en: "Place foil packet in baking pan (to prevent drippings from getting on your oven) and bake at 165°C for 5 hours."
+    ja: "アルミホイルで包んだ豚肉を天板にのせ、165℃のオーブンで5時間焼く。"
+  - step_id: shred
+    en: "Shred the pork and serve."
+    ja: "豚肉をほぐして盛り付ける。"
 ---
 
 <!-- ===================== -->
@@ -30,23 +48,7 @@ ingredients:
   <h1 class="title-recipe">🐖 Kalua Pig</h1>
   {% include recipe-photos.html lang="en" %}
 
-  <!-- Ingredients -->
-  <div class="container">
-    <h2 class="title-ingredient">Ingredients</h2>
-    {% include ingredients.html lang="en" %}
-  </div>
-
-  <!-- Instructions -->
-  <div class="container">
-    <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Preheat the oven to 165°C.</li>
-      <li>Rub the pork with liquid smoke and sea salt.</li>
-      <li>Wrap pork in foil and seal tightly.</li>
-      <li>Place foil packet in baking pan (to prevent drippings from getting on your oven) and bake for 5 hours.</li>
-      <li>Shred the pork and serve.</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="en" %}
 </div>
 
 <!-- ===================== -->
@@ -56,21 +58,5 @@ ingredients:
   <h1 class="title-recipe">🐖 カルアポーク</h1>
   {% include recipe-photos.html lang="ja" %}
 
-  <!-- 材料 -->
-  <div class="container">
-    <h2 class="title-ingredient">材料</h2>
-    {% include ingredients.html lang="ja" %}
-  </div>
-
-  <!-- 作り方 -->
-  <div class="container">
-    <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>オーブンを165℃に予熱する。</li>
-      <li>豚肉にリキッドスモークと岩塩をすり込む。</li>
-      <li>豚肉をアルミホイルで包み、しっかり密閉する。</li>
-      <li>アルミホイルで包んだ豚肉を天板にのせ、165℃のオーブンで5時間焼く。</li>
-      <li>豚肉をほぐして盛り付ける。</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="ja" %}
 </div>

@@ -1,13 +1,17 @@
 (() => {
   const actions = {
-    "new-recipe": ["Add recipe", "レシピを追加", "Ingredients and instructions", "材料と作り方"],
+    "new-recipe": ["Add recipe", "レシピを追加", "Paste or type the whole recipe", "レシピ全文を入力・貼り付け"],
     "add-photos": ["Add photos", "写真を追加", "Photo notes (optional)", "写真の説明（任意）"],
     "edit-recipe": ["Suggest an edit", "変更を提案", "What would you change?", "変更したい内容"],
     correction: ["Report a correction", "誤りを報告", "What is incorrect and how should it read?", "誤りと修正内容"]
   };
   const labels = {
-    name: ["Recipe name", "レシピ名"], category: ["Category", "カテゴリー"],
-    choose: ["Choose a category", "選択してください"],
+    passphrase: ["Passphrase", "パスワード"],
+    unlock: ["Unlock", "ロックを解除"],
+    wrong: ["Incorrect passphrase. Try again.", "パスワードが違います。もう一度入力してください。"],
+    unsupported: ["Use a secure browser connection to unlock.", "安全な接続（HTTPS）で開いてください。"],
+    name: ["Title (defaults to first line)", "タイトル（省略時は先頭行）"], category: ["Category", "カテゴリー"],
+    choose: ["Decide later", "あとで選ぶ"],
     close: ["Close", "閉じる"], continue: ["Review draft", "下書きを確認"],
     clear: ["Clear draft", "下書きを削除"],
     confirm: ["Delete this draft from this tab?", "このタブから下書きを削除しますか？"],
@@ -18,8 +22,8 @@
       "GitHub で送信した内容はすぐに公開されます。写真はアップロード時点からリンクを知る人が閲覧できます。個人情報や位置情報は事前に削除してください。"
     ],
     short: [
-      "Open GitHub, sign in and check the draft. If it’s missing, copy it below and paste it into the issue. Attach photos there before submitting.",
-      "GitHub にログインし、下書きを確認してください。本文が空なら以下をコピーして貼り付け、写真があれば添付して送信してください。"
+      "Copy the draft for personal use. To submit, check the text on GitHub and attach photos there.",
+      "下書きをコピーできます。送信する場合は GitHub で本文を確認し、写真を添付してください。"
     ],
     long: [
       "This draft is too long for a link. Copy it, open GitHub, replace the issue description with the copied text and attach any photos.",
@@ -56,7 +60,9 @@
 
   const dialog = document.getElementById("submission");
   if (!dialog?.showModal) return;
-  const form = dialog.querySelector("form");
+  const access = dialog.querySelector("#submission-access");
+  const editor = dialog.querySelector("#submission-editor");
+  const form = editor.querySelector("form");
   const field = id => dialog.querySelector("#submission-" + id);
   const name = field("name");
   const text = field("text");
@@ -104,29 +110,76 @@
   function edit() {
     field("review").hidden = true;
     field("body").value = "";
+    field("body").hidden = true;
+    for (const id of ["preview-title", "preview-category", "preview-text"]) field(id).textContent = "";
     field("link").removeAttribute("href");
     form.hidden = false;
     field("status").textContent = "";
   }
 
-  document.querySelectorAll("[data-submit-recipe]").forEach(link => {
-    const kind = link.dataset.submitRecipe;
+  // A convenience prompt on public static pages. GitHub controls publishing.
+  const password = field("passphrase");
+  const unlock = access.querySelector("button");
+  let attempt = 0;
+
+  function lock() {
+    attempt++;
+    access.reset();
+    password.value = "";
+    unlock.disabled = false;
+    field("error").textContent = "";
+    access.hidden = false;
+    editor.hidden = true;
+    form.reset();
+    edit();
+  }
+
+  dialog.addEventListener("close", lock);
+  access.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (unlock.disabled || access.hidden) return;
+    const current = ++attempt;
+    unlock.disabled = true;
+    field("error").textContent = "";
+    const encode = new TextEncoder();
+    const bytes = encode.encode(password.value);
+    password.value = "";
+    try {
+      const key = await crypto.subtle.importKey("raw", bytes, "PBKDF2", false, ["deriveBits"]);
+      const bits = await crypto.subtle.deriveBits({
+        name: "PBKDF2", hash: "SHA-256", iterations: 600000,
+        salt: encode.encode(access.dataset.salt)
+      }, key, 256);
+      if (current !== attempt || !dialog.open) return;
+      if (btoa(String.fromCharCode(...new Uint8Array(bits))) !== access.dataset.verifier) {
+        field("error").textContent = label("wrong");
+        password.focus();
+        return;
+      }
+    } catch {
+      if (current === attempt) field("error").textContent = label("unsupported");
+      return;
+    } finally {
+      bytes.fill(0);
+      if (current === attempt) unlock.disabled = false;
+    }
+    access.hidden = true;
+    editor.hidden = false;
+    restore();
+    text.focus();
+  });
+
+  document.querySelectorAll("[data-submit-recipe]").forEach(button => {
+    const kind = button.dataset.submitRecipe;
     if (!name) {
-      const translate = () => {
-        link.textContent = actions[kind][language()];
-        const url = new URL(link.href);
-        url.searchParams.set("title", link.textContent + " — " + recipeName());
-        url.searchParams.set("body", recipeName() + "\n" + dialog.dataset.recipe);
-        link.href = url.href;
-      };
+      const translate = () => { button.textContent = actions[kind][language()]; };
       translate();
       document.addEventListener("languageChanged", translate);
     }
-    link.addEventListener("click", event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-      event.preventDefault();
+    button.hidden = false;
+    button.addEventListener("click", () => {
       action = kind;
-      edit();
+      lock();
       dialog.querySelectorAll("[data-label]").forEach(node => {
         node.textContent = label(node.dataset.label);
       });
@@ -138,8 +191,8 @@
       dialog.querySelectorAll("option[data-en]").forEach(option => {
         option.textContent = language() ? option.dataset.ja : option.dataset.en;
       });
-      restore();
       dialog.showModal();
+      password.focus();
     });
   });
 
@@ -150,7 +203,7 @@
     save();
     name?.setCustomValidity("");
     text.setCustomValidity("");
-    (name || text).focus();
+    text.focus();
   });
   field("close").addEventListener("click", () => dialog.close());
   form.addEventListener("input", event => {
@@ -159,6 +212,7 @@
   });
   form.addEventListener("submit", event => {
     event.preventDefault();
+    if (editor.hidden || !dialog.open) return;
     for (const input of [name, text]) {
       if (input?.required && !input.value.trim()) {
         input.setCustomValidity(label("required"));
@@ -171,11 +225,17 @@
       text.reportValidity();
       return;
     }
+    const raw = text.value.trim();
+    const first = raw.split(/\r?\n/, 1)[0];
+    const title = name ? name.value.trim() || Array.from(first).slice(0, 100).join("") : recipeName();
+    const content = name && title === first && raw.length > first.length ? raw.slice(first.length).trim() : raw;
+    const category = name ? field("category").value || label("choose") : dialog.dataset.genre;
+    field("preview-title").textContent = title;
+    field("preview-category").textContent = name ? field("category").selectedOptions[0].textContent : "";
+    field("preview-text").textContent = content;
     const draft = issueDraft({
       endpoint: dialog.dataset.issueUrl, lang: document.documentElement.lang,
-      action, name: name ? name.value.trim() : recipeName(),
-      category: name ? field("category").value : dialog.dataset.genre,
-      text: text.value.trim(), recipe: name ? null : dialog.dataset.recipe
+      action, name: title, category, text: content, recipe: name ? null : dialog.dataset.recipe
     });
     field("link").href = draft.url;
     field("instructions").textContent = label(draft.long ? "long" : "short");
@@ -195,6 +255,7 @@
       await navigator.clipboard.writeText(field("body").value);
       field("status").textContent = label("copied");
     } catch {
+      field("body").hidden = false;
       field("body").focus();
       field("body").select();
       field("status").textContent = label("manual");

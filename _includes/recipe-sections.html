@@ -1,0 +1,12 @@
+<div class="container">
+  <h2 class="title-ingredient">{% if include.lang == "ja" %}材料{% else %}Ingredients{% endif %}</h2>
+  {% include ingredients.html lang=include.lang %}
+</div>
+<div class="container">
+  <h2 class="title-instruction">{% if include.lang == "ja" %}作り方{% else %}Instructions{% endif %}</h2>
+  {% if page.ingredients_only %}
+    <p>{% if include.lang == "ja" %}材料のみ。元のレシピには作り方の記載がありません。{% else %}Ingredients only. The original recipe has no preparation steps.{% endif %}</p>
+  {% else %}
+    {% include steps.html lang=include.lang group="main" %}
+  {% endif %}
+</div>

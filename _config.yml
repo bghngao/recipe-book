@@ -13,6 +13,13 @@ exclude:
   - Gemfile.lock
   - README.md
   - package.json
+  - package-lock.json
+  - node_modules
+  - AGENTS.md
   - tests
   - scripts
   - vendor
+
+# Public browser-side submission prompt. Never put the passphrase here.
+submission_salt: "ae050ba94e399a4490c5e959887dfb0b"
+submission_verifier: "eX3YrfoyrSR/KAd2rp/rvpH2AiuFSxxjUkS6kjisKR4="

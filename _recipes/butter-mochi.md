@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-01-10"
 title: Butter Mochi
 title_en: Butter Mochi
 title_ja: バター餅
@@ -55,6 +56,32 @@ ingredients:
   - id: optional-coconut-shred
     name_en: (Optional) Coconut shred
     name_ja: （お好みで）ココナッツファイン
+steps:
+  - step_id: preheat-oven
+    en: "Preheat oven to 180°C"
+    ja: "オーブンを180°Cに予熱する。"
+  - step_id: butter-pan
+    ingredients: [butter]
+    en: "Butter a 9×13-inch (22×33cm) baking pan and line with parchment paper."
+    ja: "9×13インチ（22×33cm）のベーキングパンにバターを塗り、クッキングシートを敷く。"
+  - step_id: mix-dry
+    ingredients: [granulated-sugar, baking-powder, salt, mochiko-flour]
+    en: "Mix together sugar, baking powder, and salt. Sift in mochiko flour."
+    ja: "砂糖、ベーキングパウダー、塩を混ぜ合わせ、もち粉をふるい入れる。"
+  - step_id: add-eggs
+    ingredients: [eggs, whole-milk, coconut-milk, butter, vanilla-extract]
+    en: "Add in eggs, milk, coconut milk, butter, vanilla extract. Mix until smooth, then pour into pan."
+    ja: "卵、牛乳、ココナッツミルク、バター、バニラエッセンスを加え、なめらかになるまで混ぜたらパンに流し込む。"
+  - step_id: bake
+    ingredients: [optional-coconut-shred]
+    en: "If using shredded coconut, sprinkle it on top. Bake 50–60 minutes or until top is golden brown."
+    ja: "お好みでココナッツファインを表面に散らす。表面がきつね色になるまで50〜60分焼く。"
+  - step_id: cool
+    en: "Remove from oven and allow to cool for 15-20 minutes."
+    ja: "オーブンから取り出し、15〜20分冷ます。"
+  - step_id: cut-squares
+    en: "Cut into squares and serve"
+    ja: "正方形に切り分けて盛り付ける。"
 ---
 
 <!-- ===================== -->
@@ -64,25 +91,7 @@ ingredients:
   <h1 class="title-recipe">Butter Mochi</h1>
   {% include recipe-photos.html lang="en" %}
 
-  <!-- Ingredients -->
-  <div class="container">
-    <h2 class="title-ingredient">Ingredients</h2>
-    {% include ingredients.html lang="en" %}
-  </div>
-
-  <!-- Instructions -->
-  <div class="container">
-    <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Preheat oven to 180°C</li>
-      <li>Butter a 9×13-inch (22×33cm) baking pan and line with parchment paper.</li>
-      <li>Mix together sugar, baking powder, and salt. Sift in mochiko flour.</li>
-      <li>Add in eggs, milk, coconut milk, butter, vanilla extract. Mix until smooth, then pour into pan.</li>
-      <li>Bake 50-60 minutes or until top is golden brown.</li>
-      <li>Remove from oven and allow to cool for 15-20 minutes.</li>
-      <li>Cut into squares and serve</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="en" %}
 </div>
 
 <!-- ===================== -->
@@ -91,22 +100,5 @@ ingredients:
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">バターモチ</h1>
   {% include recipe-photos.html lang="ja" %}
-  <!-- Ingredients -->
-  <div class="container">
-    <h2 class="title-ingredient">材料</h2>
-    {% include ingredients.html lang="ja" %}
-  </div>
-  <!-- Instructions -->
-  <div class="container">
-    <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>オーブンを180°Cに予熱する。</li>
-      <li>9×13インチ（22×33cm）のベーキングパンにバターを塗り、クッキングシートを敷く。</li>
-      <li>砂糖、ベーキングパウダー、塩を混ぜ合わせ、もち粉をふるい入れる。</li>
-      <li>卵、牛乳、ココナッツミルク、バター、バニラエッセンスを加え、なめらかになるまで混ぜたらパンに流し込む。</li>
-      <li>表面がきつね色になるまで50〜60分焼く。</li>
-      <li>オーブンから取り出し、15〜20分冷ます。</li>
-      <li>正方形に切り分けて盛り付ける。</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="ja" %}
 </div>

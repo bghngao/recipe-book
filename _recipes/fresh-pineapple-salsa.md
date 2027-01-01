@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-01-10"
 title: Fresh Pineapple Salsa
 title_en: Fresh Pineapple Salsa
 title_ja: パイナップルサルサ
@@ -49,6 +50,27 @@ ingredients:
     quantity: 1
     amount_en: '{qty} medium'
     amount_ja: '{qty}個（中）'
+steps:
+  - step_id: grill
+    ingredients: [fresh-pineapple, red-bell-pepper, optional-jalapeno]
+    en: "Grill pineapple, pepper, and jalapeño. Remove from grill."
+    ja: "パイナップル、パプリカ、ハラペーニョをグリルで焼き、取り出す。"
+  - step_id: chop-pineapple
+    ingredients: [fresh-pineapple]
+    en: "Chop pineapple into medium pieces and place in a medium bowl."
+    ja: "パイナップルを5mmくらいの大きさに切り、ボウルに入れる。"
+  - step_id: remove-skins
+    ingredients: [red-bell-pepper, optional-jalapeno]
+    en: "Remove skin and seeds from the pepper. Chop pepper medium, jalapeño finely, and add to bowl."
+    ja: "パプリカの皮と種を取り除き、3mmくらいに刻む。ハラペーニョは細かく刻み、ボウルに加える。"
+  - step_id: add-onion
+    ingredients: [red-onion, optional-fresh-cilantro, lime-juice]
+    en: "Add onion, cilantro, and lime juice. Mix well."
+    ja: "玉ねぎ、パクチー、ライム果汁を加え、よく混ぜる。"
+  - step_id: season
+    ingredients: [sea-salt]
+    en: "Season with salt to taste."
+    ja: "塩で味を調える。"
 ---
 
 <!-- ===================== -->
@@ -58,23 +80,7 @@ ingredients:
   <h1 class="title-recipe">🍍 Fresh Pineapple Salsa</h1>
   {% include recipe-photos.html lang="en" %}
 
-  <!-- Ingredients -->
-  <div class="container">
-    <h2 class="title-ingredient">Ingredients</h2>
-    {% include ingredients.html lang="en" %}
-  </div>
-
-  <!-- Instructions -->
-  <div class="container">
-    <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Grill pineapple, pepper, and jalapeño. Remove from grill.</li>
-      <li>Chop pineapple into medium pieces and place in a medium bowl.</li>
-      <li>Remove skin and seeds from the pepper. Chop pepper medium, jalapeño finely, and add to bowl.</li>
-      <li>Add onion, cilantro, and lime juice. Mix well.</li>
-      <li>Season with salt to taste.</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="en" %}
 </div>
 
 <!-- ===================== -->
@@ -84,21 +90,5 @@ ingredients:
   <h1 class="title-recipe">🍍 パイナップルサルサ</h1>
   {% include recipe-photos.html lang="ja" %}
 
-  <!-- 材料 -->
-  <div class="container">
-    <h2 class="title-ingredient">材料</h2>
-    {% include ingredients.html lang="ja" %}
-  </div>
-
-  <!-- 作り方 -->
-  <div class="container">
-    <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>パイナップル、パプリカ、ハラペーニョをグリルで焼き、取り出す。</li>
-      <li>パイナップルを5mmくらいの大きさに切り、ボウルに入れる。</li>
-      <li>パプリカの皮と種を取り除き、3mmくらいに刻む。ハラペーニョは細かく刻み、ボウルに加える。</li>
-      <li>玉ねぎ、パクチー、ライム果汁を加え、よく混ぜる。</li>
-      <li>塩で味を調える。</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="ja" %}
 </div>

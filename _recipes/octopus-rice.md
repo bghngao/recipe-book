@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-10-09"
 title: Octopus Rice
 title_en: Octopus Rice
 title_ja: たこ炊き込み飯
@@ -62,6 +63,23 @@ ingredients:
     amount_ja: 小さじ{qty}
 yield:
   count: 4
+steps:
+  - step_id: wash-rice
+    ingredients: [japanese-short-grain-rice]
+    en: "Wash the rice and soak for at least 30 minutes (soaking time is excluded from the cooking time). Drain in a sieve."
+    ja: "米は洗って30分以上浸水し（浸水時間は調理時間外）、ざるに上げて水気を切る。"
+  - step_id: cut-octopus
+    ingredients: [boiled-octopus, ginger]
+    en: "Cut the octopus into 1.5cm pieces. Julienne the ginger."
+    ja: "たこは1.5cm幅に切る。しょうがは千切りにする。"
+  - step_id: cook-rice
+    ingredients: [japanese-short-grain-rice, soy-sauce, sake, hondashi, salt, water, boiled-octopus, edamame]
+    en: "Put the drained rice, soy sauce, sake, Hondashi, and salt into the rice cooker. Add water to the [[japanese-short-grain-rice.quantity]]-gō line. Top with the octopus and edamame, then cook."
+    ja: "炊飯器に①の米、しょうゆ、酒、ほんだし、塩を入れ、[[japanese-short-grain-rice.quantity]]合の目盛りまで水を注ぐ。②のたこと枝豆をのせて炊く。"
+  - step_id: finish
+    ingredients: [ginger]
+    en: "Once cooked, add the ginger and mix gently."
+    ja: "炊き上がったら、②のしょうがを加えて軽く混ぜる。"
 ---
 
 <div class="lang" data-lang="en">
@@ -71,21 +89,7 @@ yield:
     <p><strong>Yield:</strong> Serves {% include quantity.html value=page.yield.count %}</p>
   </div>
 
-  <div class="container">
-    <h2 class="title-ingredient">Ingredients</h2>
-
-    {% include ingredients.html lang="en" %}
-  </div>
-
-  <div class="container">
-    <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Wash the rice and soak for at least 30 minutes (soaking time is excluded from the cooking time). Drain in a sieve.</li>
-      <li>Cut the octopus into 1.5cm pieces. Julienne the ginger.</li>
-      <li>Put the drained rice, soy sauce, sake, Hondashi, and salt into the rice cooker. Add water to the {% include quantity.html id="japanese-short-grain-rice" field="quantity" %}-gō line. Top with the octopus and edamame, then cook.</li>
-      <li>Once cooked, add the ginger and mix gently.</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="en" %}
 </div>
 
 <div class="lang" data-lang="ja">
@@ -95,19 +99,5 @@ yield:
     <p><strong>分量：</strong>{% include quantity.html value=page.yield.count %}人分</p>
   </div>
 
-  <div class="container">
-    <h2 class="title-ingredient">材料</h2>
-
-    {% include ingredients.html lang="ja" %}
-  </div>
-
-  <div class="container">
-    <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>米は洗って30分以上浸水し（浸水時間は調理時間外）、ざるに上げて水気を切る。</li>
-      <li>たこは1.5cm幅に切る。しょうがは千切りにする。</li>
-      <li>炊飯器に①の米、しょうゆ、酒、ほんだし、塩を入れ、{% include quantity.html id="japanese-short-grain-rice" field="quantity" %}合の目盛りまで水を注ぐ。②のたこと枝豆をのせて炊く。</li>
-      <li>炊き上がったら、②のしょうがを加えて軽く混ぜる。</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="ja" %}
 </div>

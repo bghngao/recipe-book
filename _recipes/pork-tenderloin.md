@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-01-15"
 title: Baked Pork Tenderloin
 title_en: Baked Pork Tenderloin
 title_ja: オーブン焼き豚ヒレ
@@ -71,6 +72,41 @@ ingredients:
     quantity: 1/2
     amount_en: '{qty} tsp'
     amount_ja: 小さじ{qty}
+steps:
+  - step_id: marinate
+    ingredients: [pork-tenderloin, sea-salt, black-pepper]
+    en: "Marinate pork with salt and pepper for 12-24 hours."
+    ja: "豚肉に塩とこしょうをまぶし、12〜24時間マリネする。"
+  - step_id: preheat-oven
+    en: "Preheat oven to 200°C."
+    ja: "オーブンを200°Cに予熱する。"
+  - step_id: line-sheet
+    en: "Line baking sheet with aluminium foil."
+    ja: "天板にアルミホイルを敷く。"
+  - step_id: mix-herbs
+    ingredients: [garlic-powder, dried-basil, dried-oregano, dried-thyme, dried-parsley, dried-sage]
+    en: "In a bowl, combine garlic, basil, oregano, thyme, parsley, and sage. Set aside."
+    ja: "ボウルにガーリック、バジル、オレガノ、タイム、パセリ、セージを合わせておく。"
+  - step_id: sear
+    ingredients: [olive-oil]
+    en: "In a large frying pan, quickly sear all sides of pork."
+    ja: "大きめのフライパンで豚肉の全面を強火で素早く焼き付ける。"
+  - step_id: transfer
+    en: "Transfer to aluminium foil."
+    ja: "アルミホイルの上に移す。"
+  - step_id: coat-herbs
+    ingredients: [butter]
+    en: "Coat with herb mix. Add butter on top."
+    ja: "ハーブミックスをまぶし、上にバターをのせる。"
+  - step_id: bake
+    en: "Wrap in foil and bake for 20 minutes."
+    ja: "アルミホイルで包み、20分焼く。"
+  - step_id: rest
+    en: "Remove from oven and rest for 5 minutes."
+    ja: "オーブンから取り出し、5分休ませる。"
+  - step_id: slice
+    en: "Slice against grain and serve."
+    ja: "繊維に逆らって切り分け、盛り付ける。"
 ---
 
 <!-- ===================== -->
@@ -80,28 +116,7 @@ ingredients:
   <h1 class="title-recipe">🐖 Baked Pork Tenderloin</h1>
   {% include recipe-photos.html lang="en" %}
 
-  <!-- Ingredients -->
-  <div class="container">
-    <h2 class="title-ingredient">Ingredients</h2>
-    {% include ingredients.html lang="en" %}
-  </div>
-
-  <!-- Instructions -->
-  <div class="container">
-    <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Marinate pork with salt and pepper for 12-24 hours.</li>
-      <li>Preheat oven to 200°C.</li>
-      <li>Line baking sheet with aluminium foil.</li>
-      <li>In a bowl, combine garlic, basil, oregano, thyme, parsley, and sage. Set aside.</li>
-      <li>In a large frying pan, quickly sear all sides of pork.</li>
-      <li>Transfer to aluminium foil.</li>
-      <li>Coat with herb mix. Add butter on top.</li>
-      <li>Wrap in foil and bake for 20 minutes.</li>
-      <li>Remove from oven and rest for 5 minutes.</li>
-      <li>Slice against grain and serve.</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="en" %}
 </div>
 <!-- ===================== -->
 <!-- Japanese -->
@@ -109,25 +124,5 @@ ingredients:
 <div class="lang" data-lang="ja">
   <h1 class="title-recipe">🐖 豚ヒレ肉のオーブン焼き</h1>
   {% include recipe-photos.html lang="ja" %}
-  <!-- Ingredients -->
-  <div class="container">
-    <h2 class="title-ingredient">材料</h2>
-    {% include ingredients.html lang="ja" %}
-  </div>
-  <!-- Instructions -->
-  <div class="container">
-    <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>豚肉に塩とこしょうをまぶし、12〜24時間マリネする。</li>
-      <li>オーブンを200°Cに予熱する。</li>
-      <li>天板にアルミホイルを敷く。</li>
-      <li>ボウルにガーリック、バジル、オレガノ、タイム、パセリ、セージを合わせておく。</li>
-      <li>大きめのフライパンで豚肉の全面を強火で素早く焼き付ける。</li>
-      <li>アルミホイルの上に移す。</li>
-      <li>ハーブミックスをまぶし、上にバターをのせる。</li>
-      <li>アルミホイルで包み、20分焼く。</li>
-      <li>オーブンから取り出し、5分休ませる。</li>
-      <li>繊維に逆らって切り分け、盛り付ける。</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="ja" %}
 </div>

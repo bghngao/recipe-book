@@ -21,3 +21,12 @@
     </div>
   {% endif %}
 {% endfor %}
+{% assign swap_key = "swap_" | append: include.lang %}
+{% for item in page.ingredients %}
+  {% if item.group == include.group and item[swap_key] %}
+    <details class="swap" data-for="{{ item.id | escape }}">
+      <summary>{% if include.lang == "ja" %}{{ item[name_key] | escape }}の代用品{% else %}Substitute for {{ item[name_key] | escape | downcase }}{% endif %}</summary>
+      <p>{{ item[swap_key] | escape }}</p>
+    </details>
+  {% endif %}
+{% endfor %}

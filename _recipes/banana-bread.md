@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-01-10"
 title: Best Banana Bread
 title_en: Best Banana Bread
 title_ja: バナナブレッド
@@ -47,6 +48,8 @@ ingredients:
     quantity: 2
     unit: ' g'
   - id: walnuts
+    swap_en: "Try chopped pecans to taste for a sweeter, buttery crunch."
+    swap_ja: "ピーカンナッツを刻んで適量加えると、甘みとコクが出ます。"
     name_en: Walnuts
     name_ja: くるみ
     amount_en: To taste
@@ -68,6 +71,25 @@ ingredients:
     amount_ja: 適量
 yield:
   count: 1
+steps:
+  - step_id: preheat-oven
+    en: "Preheat the oven to 180°C."
+    ja: "オーブンを180℃に予熱する。"
+  - step_id: melt-butter
+    ingredients: [unsalted-butter, bananas]
+    en: "Melt the butter in a bowl set over warm water. Mash the [[bananas.quantity]] small–medium bananas and reserve the extra fruit for topping."
+    ja: "バターを湯せんで溶かす。小〜中サイズのバナナ[[bananas.quantity]]本をつぶし、残り[[bananas.extra]]本はトッピング用に取っておく。"
+  - step_id: mix-batter
+    ingredients: [brown-sugar, egg, cake-flour, baking-soda, salt, walnuts, vanilla, cinnamon, chocolate-chips]
+    en: "Mix all ingredients together, adding chocolate chips if desired."
+    ja: "すべての材料を混ぜ合わせる。チョコチップはお好みで加える。"
+  - step_id: fill-pan
+    ingredients: [bananas]
+    en: "Pour into a loaf pan, filling it about 70% full. Bake any extra batter separately. Add the reserved fruit on top."
+    ja: "パウンド型の7分目まで生地を入れ、バナナをトッピングする。余った生地は別の容器で焼く。"
+  - step_id: bake-loaf
+    en: "Bake at 180°C for about 50 minutes. Make a slit along the top partway through baking."
+    ja: "180℃で約50分焼く。焼いている途中で表面に切れ目を入れる。"
 ---
 
 <div class="lang" data-lang="en">
@@ -78,22 +100,7 @@ yield:
     <p><strong>Yield:</strong> {% include quantity.html value=page.yield.count %} <span data-singular="loaf" data-plural="loaves">loaf</span>, plus extra batter</p>
   </div>
 
-  <div class="container">
-    <h2 class="title-ingredient">Ingredients</h2>
-
-    {% include ingredients.html lang="en" %}
-  </div>
-
-  <div class="container">
-    <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Preheat the oven to 180°C.</li>
-      <li>Melt the butter in a bowl set over warm water. Mash the {% include quantity.html id="bananas" field="quantity" %} small–medium bananas and reserve the extra fruit for topping.</li>
-      <li>Mix all ingredients together, adding chocolate chips if desired.</li>
-      <li>Pour into a loaf pan, filling it about 70% full. Bake any extra batter separately. Add the reserved fruit on top.</li>
-      <li>Bake at 180°C for about 50 minutes. Make a slit along the top partway through baking.</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="en" %}
 
 </div>
 
@@ -105,21 +112,6 @@ yield:
     <p><strong>分量：</strong> パウンド型{% include quantity.html value=page.yield.count %}本分＋余り</p>
   </div>
 
-  <div class="container">
-    <h2 class="title-ingredient">材料</h2>
-
-    {% include ingredients.html lang="ja" %}
-  </div>
-
-  <div class="container">
-    <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>オーブンを180℃に予熱する。</li>
-      <li>バターを湯せんで溶かす。小〜中サイズのバナナ{% include quantity.html id="bananas" field="quantity" %}本をつぶし、残り{% include quantity.html id="bananas" field="extra" %}本はトッピング用に取っておく。</li>
-      <li>すべての材料を混ぜ合わせる。チョコチップはお好みで加える。</li>
-      <li>パウンド型の7分目まで生地を入れ、バナナをトッピングする。余った生地は別の容器で焼く。</li>
-      <li>180℃で約50分焼く。焼いている途中で表面に切れ目を入れる。</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="ja" %}
 
 </div>

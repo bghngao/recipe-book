@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-10-18"
 title: Peanut Butter Muffins
 title_en: Peanut Butter Muffins
 title_ja: ピーナッツバターマフィン
@@ -55,6 +56,21 @@ ingredients:
 yield:
   count: 6
   max_count: 8
+steps:
+  - step_id: preheat-oven
+    en: "Preheat the oven to 180°C and prepare [[page.yield.count]]–[[page.yield.max_count]] muffin cups."
+    ja: "オーブンを180℃に予熱し、マフィン型を[[page.yield.count]]〜[[page.yield.max_count]]個用意する。"
+  - step_id: mix-wet
+    ingredients: [peanut-butter, egg, milk, vanilla, sugar]
+    en: "Mix the peanut butter, egg, milk, vanilla, and sugar together."
+    ja: "ピーナッツバター、卵、牛乳、バニラ、砂糖を混ぜ合わせる。"
+  - step_id: mix-dry
+    ingredients: [flour, baking-powder, salt]
+    en: "Combine the flour, baking powder, and salt, then mix into the wet ingredients just until combined."
+    ja: "小麦粉、ベーキングパウダー、塩を合わせ、液体の材料に加えて粉気がなくなるまで混ぜる。"
+  - step_id: bake
+    en: "Divide the batter among the muffin cups. Bake at 180°C for 20–30 minutes."
+    ja: "生地を型に分け入れ、180℃で20〜30分焼く。"
 ---
 
 <div class="lang" data-lang="en">
@@ -65,21 +81,7 @@ yield:
     <p><strong>Yield:</strong> {% include quantity.html value=page.yield.count %}–{% include quantity.html value=page.yield.max_count %} muffins</p>
   </div>
 
-  <div class="container">
-    <h2 class="title-ingredient">Ingredients</h2>
-
-    {% include ingredients.html lang="en" %}
-  </div>
-
-  <div class="container">
-    <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Preheat the oven to 180°C and prepare {% include quantity.html value=page.yield.count %}–{% include quantity.html value=page.yield.max_count %} muffin cups.</li>
-      <li>Mix the peanut butter, egg, milk, vanilla, and sugar together.</li>
-      <li>Combine the flour, baking powder, and salt, then mix into the wet ingredients just until combined.</li>
-      <li>Divide the batter among the muffin cups. Bake at 180°C for 20–30 minutes.</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="en" %}
 
   <div class="container">
     <h2 class="title-instruction">Notes</h2>
@@ -98,21 +100,7 @@ yield:
     <p><strong>分量：</strong> {% include quantity.html value=page.yield.count %}〜{% include quantity.html value=page.yield.max_count %}個</p>
   </div>
 
-  <div class="container">
-    <h2 class="title-ingredient">材料</h2>
-
-    {% include ingredients.html lang="ja" %}
-  </div>
-
-  <div class="container">
-    <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>オーブンを180℃に予熱し、マフィン型を{% include quantity.html value=page.yield.count %}〜{% include quantity.html value=page.yield.max_count %}個用意する。</li>
-      <li>ピーナッツバター、卵、牛乳、バニラ、砂糖を混ぜ合わせる。</li>
-      <li>小麦粉、ベーキングパウダー、塩を合わせ、液体の材料に加えて粉気がなくなるまで混ぜる。</li>
-      <li>生地を型に分け入れ、180℃で20〜30分焼く。</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="ja" %}
 
   <div class="container">
     <h2 class="title-instruction">メモ</h2>

@@ -7,13 +7,34 @@ A bilingual static recipe blog built with Jekyll Markdown collections and ready 
 - Recipes live in the `_recipes` collection.
 - Recipe pages are generated as static pages at `/recipes/<recipe-name>/`.
 - English/Japanese language toggle is stored in `localStorage`.
-- One shared search bar finds recipes by recipe name or by ingredient names and optional search aliases.
+- Search by title, ingredients or aliases. Combine English and Japanese words with spaces or commas. Every term must match. Filters cover category, favorites, photos and known prep times. Choose Unspecified to find recipes without prep times. Sort by relevance, name or date added.
+- On a recipe, tap the magnifier for search. Choose **Cook** to see one step at a time. Swipe horizontally or use Back and Next. Ingredient amounts are scaled recipe totals, even when an ingredient is divided between steps. Mark done updates the recipe checklist. Closing saves the current step on this device for up to 24 hours. Finish clears the position. Recipes without instructions omit this mode.
 - Open **Recipe tools** above the ingredients to adjust quantities, keep the screen awake or reset the checklist. The collapsed row shows the current multiplier and a sun when the wake option is selected.
 - Type a multiplier or use − and + to adjust quantities in 0.5× steps starting at 0.5×. Press Enter or leave the field to apply a typed value. Quick presets offer ½×, 1×, 2× and 3×. The selection is remembered per recipe for 24 hours. Changing it preserves checklist progress after confirmation.
 
+## Phone controls
+
+The bottom bar opens search and favorites on the home page. On a recipe it jumps to ingredients or instructions. **Display** opens the appearance and cooking preferences. Tap **Aa** during cooking to change the same settings without losing your place.
+
+- Appearance follows your system unless you choose light or dark. Four text sizes are available in cooking mode. These choices are stored in this browser.
+- **Mark done** moves forward one step by default. Undo stays on the current step. The last step stays visible until you choose **Finish**. Turn off automatic advancement in **Display** to use manual navigation.
+- **Display** shows offline availability. The bottom bar signals disconnection or a waiting update. A new version waits until all tabs of the book close so an update cannot interrupt cooking.
+- Open a substitution under the ingredient list or in cooking mode for an alternative. It does not change the original recipe or its scaling.
+
+## Your device
+Use the star in the recipe header to add or remove a favorite. The homepage shows collapsible favorites and the last five distinct recipes on this browser. Clear history from Recently viewed. No sign-in or cross-device sync is involved.
+
+After one successful online installation, the service worker stores the book's text, shared index and controls. Viewed photos are cached separately on demand. Unseen photos, external fonts and GitHub submission may need connectivity. Private browsing and storage limits may prevent caching. Use Add to Home Screen or Install in a supporting browser. Close all tabs of the book and reopen online to activate a pending release.
+
+Progress and scale expire after 24 hours of cooking inactivity. Checkmarks from the previous position-based format reset once because row positions cannot identify ingredients safely. Keep ingredient IDs and step IDs stable across edits. For incompatible changes, increment the recipe's optional integer `revision` (default 1) to invalidate saved checkmarks.
+
 ## Submit from a phone
 
-Choose **Add recipe** on the homepage, select a category, and paste the ingredients and steps in English or Japanese. Existing recipes have **Add photos**, **Suggest an edit** and **Report a correction** below the instructions. Choose **Review draft**, then **Open GitHub**. Sign in if prompted, check the issue description, attach photos and submit on GitHub. Photos do not upload through the recipe website.
+Choose **Add recipe** on the homepage and enter the family passphrase. The same prompt protects the website controls for photos, edits and corrections. Closing the dialog locks it again. Reading and cooking require no passphrase.
+
+This prompt discourages casual use. GitHub Pages serves public files, so the browser check can be bypassed and the verifier in `_config.yml` is public. Use a unique passphrase. The site never includes it in the issue or saves it with drafts. Drafts in session storage remain unencrypted. Public GitHub Issues can still be opened directly. Treat all submissions as untrusted, verify the contributor independently and keep publication subject to maintainer approval.
+
+Paste a whole recipe in English or Japanese. The first line supplies the title unless you enter one. Category is optional. Existing recipes have **Add photos**, **Suggest an edit** and **Report a correction** below the instructions. Choose **Review draft** to preview and copy it. To submit publicly, choose **Open GitHub**. Sign in if prompted, check the issue description, attach photos and submit on GitHub. Photos do not upload through the recipe website.
 
 Issues are public immediately upon submission. Anyone with a photo link may be able to access the file as soon as it uploads. Use photos you can share and remove private information and location metadata first. Short drafts travel in a GitHub URL and can appear in browser history. Long drafts use a copy-and-paste step. Replace the issue description with the full copied draft before submitting. If clipboard access is blocked, select and copy the displayed text manually. If the new tab fails to open or the text is missing after sign-in, the review screen retains the full draft and a retry link.
 
@@ -38,6 +59,7 @@ title: Example Recipe
 title_en: Example Recipe
 title_ja: 例のレシピ
 genre: main
+added: "2026-01-10"
 order: 1
 ingredients:
   - id: butter
@@ -56,30 +78,40 @@ ingredients:
     name_ja: 塩
     amount_en: To taste
     amount_ja: 適量
+steps:
+  - step_id: melt-butter
+    ingredients: [butter]
+    en: "Melt [[butter.quantity]]g of butter."
+    ja: "バター[[butter.quantity]]gを溶かす。"
 ---
 ```
 
-Start with an existing bilingual recipe body. Inside each language section, under the ingredients heading, use
-`{% include ingredients.html lang="en" %}` or `{% include ingredients.html lang="ja" %}`.
+Start with an existing bilingual recipe body. Use `{% include recipe-sections.html lang="en" %}` and its Japanese counterpart inside the respective language sections. This renders both headings, ingredients, substitutions and instructions. For custom groups, use the individual `ingredients.html` and `steps.html` includes as in pudding.
 Jekyll generates the rows and search index from the same list. Use optional top-level
 `aliases_en` and `aliases_ja` lists for additional search terms.
 
+- Set `added` to the first publication date as a quoted YYYY-MM-DD string. Keep it unchanged for edits. In each step, list the IDs of ingredients used there under `ingredients`. Omit the list for steps like preheating. The verifier rejects broken references and flags possible translation, scaling, duplication and ingredient coverage issues for review.
+- Optional `swap_en` and `swap_ja` fields on an ingredient provide paired substitution advice. Use relative amounts so the advice still applies when scaled.
 - Give each row a unique, stable ID. For separate groups, add a `group` to each row and pass the matching `group="crust"` etc. to the include in both languages. Keep the groups in source order for the checklist.
 - Use integers, decimals, fractions such as `"1/2"`, or common eighth-fraction glyphs. A shared `unit` is appended verbatim, including any leading space.
 - For English count nouns, set `unit_en` and `plural_en` (for example, `can` and `cans`) with `amount_ja`. For localized amounts, use `{qty}` for `quantity` and `{extra}` for a second value such as a range endpoint or equivalent weight. See banana bread and tiramisu. Leave qualitative amounts as plain text.
-- Reuse a quantity in a step with `{% include quantity.html id="butter" field="quantity" %}g`. For a yield stored in front matter, use `{% include quantity.html value=page.yield.count %}`. Keep temperatures, pan sizes, times and proportions outside these tags.
+- For custom layouts use `{% include steps.html lang="en" group="main" %}` under the instructions heading and the equivalent with `lang="ja"`. Each step has one permanent `step_id`, two plain text translations, and an optional group (see pudding). Use `steps: []` only when the original lacks instructions. Add `ingredients_only: true` once you have confirmed the omission is intentional. Keep notes separate.
+- Reference scalable values in steps using `[[butter.quantity]]`, `[[bananas.extra]]` or `[[page.yield.count]]`. Keep temperature, time, equipment sizes and proportions fixed. Inside HTML outside the steps, use `{% include quantity.html value=page.yield.count %}`.
+- Use numeric `timing.prep_minutes` and `timing.cook_minutes` when the source provides them. Reference fixed values with Liquid, as in the ice cream recipe. Optional equipment can be listed as paired English and Japanese names under `equipment`. Omit unknown durations and difficulty.
 - Run `npm test`, `bundle exec jekyll build`, `bundle exec ruby tests/verify-site.rb` and `bundle exec ruby scripts/verify-site.rb` before publishing.
 
 ## Add recipe photos
 
-The gallery is optional. Put your files in `assets/images/recipes/<recipe-url-name>/`.
+For a trusted photo, run `scripts/prepare-photo.sh /path/to/source.jpg banana-bread finished` with ImageMagick installed. Use a new name to avoid replacing existing variants. The script rotates before stripping metadata and writes WebPs at up to 360, 900 and 1800 pixels with 60, 200 and 500 KiB limits. Keep new originals outside the repository. The gallery is optional.
 For example, use `assets/images/recipes/banana-bread/` for the banana bread recipe.
 Use the last part of the published URL, including hyphens. In the recipe front
 matter, add a top-level list in display order.
 
 ```yaml
 photos:
-  - file: finished.webp
+  - file: finished-full.webp
+    display: finished-display.webp
+    thumb: finished-thumb.webp
     alt_en: Golden banana loaf topped with a sliced banana
     alt_ja: スライスしたバナナをのせて焼いたバナナブレッド
   - file: sliced.webp
@@ -101,15 +133,18 @@ or the close button to return. A single photo needs no navigation. Omit
 
 After installing the Ruby dependencies, run the following in a Python virtual
 environment. The tests create temporary recipe copies and images outside the
-published site. Playwright is only required for this test.
+published site. Build the production site first.
 
 ```sh
-python -m pip install playwright==1.55.0
-python -m playwright install chromium --only-shell
+npm ci --ignore-scripts
+python -m pip install playwright==1.55.0 pillow==11.3.0
+python -m playwright install --with-deps chromium webkit
 python tests/gallery.py
+python tests/browser.py
+python tests/browser.py --webkit
 ```
 
-Set `CHROMIUM_PATH` to use a local Chromium executable instead of downloading one.
+Review differences in `test-results/`. Only regenerate approved visual baselines with `python tests/browser.py --update` on Linux with DejaVu and Noto CJK fonts installed. Set `CHROMIUM_PATH` to use a local Chromium executable instead of downloading one.
 
 ## Run locally
 
@@ -147,11 +182,10 @@ repository Pages settings are separate from this PR.
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs on every pull request targeting `main` and every
-push to `main`, without path filters. Both jobs use GitHub-hosted Ubuntu runners
+push to `main`, without path filters. The jobs use GitHub-hosted Ubuntu runners
 with only `contents: read` permission and no deployment credentials.
 
-- **Tests** uses Node.js 24 and runs `npm test`. The tests use Node built-ins, so
-  no npm install or npm lockfile is needed.
+- **Tests** uses Node.js 24 and runs `npm test`. The unit tests use Node built-ins. The browser job installs axe-core from the npm lockfile.
 - **Jekyll Build** uses Ruby 3.3 and `ruby/setup-ruby` to install and cache the
   GitHub Pages dependencies in `Gemfile.lock` using Bundler 2.6.7 with frozen
   resolution. It reports the selected Pages versions and runs a
@@ -164,8 +198,7 @@ with only `contents: read` permission and no deployment credentials.
   JavaScript, image and robots assets. The build job runs `tests/verify-site.rb`
   to prove that missing/empty language content, missing/corrupted/mismatched
   search fields, malformed indexes, duplicate entries, and commented-out markup
-  fail validation. This does not deploy the site or test browser behavior or
-  external fonts.
+  fail validation. The separate browser matrix covers mobile Chromium and WebKit, gallery gestures, offline access, WCAG checks and bilingual screenshot comparisons. External fonts are blocked during screenshots.
 
 To reproduce locally after `bundle install`:
 

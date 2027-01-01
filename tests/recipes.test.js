@@ -32,7 +32,10 @@ test("every recipe has complete bilingual content", () => {
     for (const lang of ["en", "ja"]) {
       const section = content.split(`data-lang="${lang}"`)[1].split('data-lang="')[0];
       assert.equal(section.split(`include recipe-photos.html lang="${lang}"`).length, 2, file);
-      assert.ok(section.includes(`include ingredients.html lang="${lang}"`), file);
+      const shared = section.includes(`include recipe-sections.html lang="${lang}"`);
+      const custom = section.includes(`include ingredients.html lang="${lang}"`);
+      assert.notEqual(shared, custom, file);
+      if (custom) assert.ok(section.includes(`include steps.html lang="${lang}"`), file);
       rows.forEach(row => assert.match(row, new RegExp(`^    name_${lang}: .+`, "m"), file));
     }
   });
@@ -52,5 +55,20 @@ test("recipe order values are positive and unique within each genre", () => {
 
     const orders = recipes.map(recipe => recipe.order);
     assert.equal(new Set(orders).size, orders.length, `${genre} recipe order values must be unique`);
+  });
+});
+
+test("recipes use known categories and stable paired step IDs", () => {
+  const genres = require("../_data/genres.json");
+  recipeFiles.map(readRecipe).forEach(({ content, file, genre }) => {
+    assert.ok(Object.hasOwn(genres, genre), file);
+    const steps = content.split(/^  - step_id: /m).slice(1);
+    assert.ok(steps.length || /^steps: \[\]$/m.test(content), file);
+    const ids = steps.map(step => step.split(/\r?\n/)[0]);
+    assert.equal(new Set(ids).size, ids.length, file);
+    for (const step of steps) {
+      assert.match(step, /^    en: .+$/m, file);
+      assert.match(step, /^    ja: .+$/m, file);
+    }
   });
 });

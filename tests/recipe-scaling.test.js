@@ -1,3 +1,4 @@
+const core = require("node:fs").readFileSync(require.resolve("../assets/js/recipe-core"), "utf8") + "\n";
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const fs = require("node:fs");
@@ -59,7 +60,7 @@ function page({ saved, blocked, checked, confirm = false } = {}) {
       saved = JSON.parse(value);
     }
   };
-  vm.runInNewContext(fs.readFileSync(require.resolve("../assets/js/recipe-scaling"), "utf8"), {
+  vm.runInNewContext(core + fs.readFileSync(require.resolve("../assets/js/recipe-scaling"), "utf8"), {
     document, localStorage, window: { location: { pathname: "/recipes/test/" }, confirm: () => confirm }
   });
   listeners.DOMContentLoaded();

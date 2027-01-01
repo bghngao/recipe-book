@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-10-10"
 title: Avocado, Mixed Bean and Tuna Salad
 title_en: Avocado, Mixed Bean and Tuna Salad
 title_ja: アボカドとミックスビーンズのツナ和えサラダ
@@ -38,12 +39,16 @@ ingredients:
     amount_en: '{qty} tbsp'
     amount_ja: 大さじ{qty}
   - id: white-pepper
+    swap_en: "Finely ground black pepper works too. Start with a pinch and adjust to taste."
+    swap_ja: "細びきの黒こしょうでも代用できます。少量からお好みで調整してください。"
     name_en: White pepper
     name_ja: ホワイトペッパー
     amount_en: A little
     amount_ja: 少々
 yield:
   count: 2
+ingredients_only: true
+steps: []
 ---
 
 <div class="lang" data-lang="en">
@@ -53,16 +58,7 @@ yield:
     <p><strong>Yield:</strong> Serves {% include quantity.html value=page.yield.count %}</p>
   </div>
 
-  <div class="container">
-    <h2 class="title-ingredient">Ingredients</h2>
-
-    {% include ingredients.html lang="en" %}
-  </div>
-
-  <div class="container">
-    <h2 class="title-instruction">Instructions</h2>
-    <p>Preparation instructions are not included in the source recipe.</p>
-  </div>
+  {% include recipe-sections.html lang="en" %}
 </div>
 
 <div class="lang" data-lang="ja">
@@ -72,14 +68,5 @@ yield:
     <p><strong>分量：</strong>{% include quantity.html value=page.yield.count %}人分</p>
   </div>
 
-  <div class="container">
-    <h2 class="title-ingredient">材料</h2>
-
-    {% include ingredients.html lang="ja" %}
-  </div>
-
-  <div class="container">
-    <h2 class="title-instruction">作り方</h2>
-    <p>元のレシピには作り方の記載がありません。</p>
-  </div>
+  {% include recipe-sections.html lang="ja" %}
 </div>

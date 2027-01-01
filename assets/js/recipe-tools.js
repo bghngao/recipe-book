@@ -36,84 +36,34 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  const PROGRESS_EXPIRY_MS = 24 * 60 * 60 * 1000;
-  const storageKey = `recipeProgress:${window.location.pathname}`;
-  let progress = { ingredient: {}, step: {}, updatedAt: null };
-  let progressNeedsMigration = false;
-  let progressExpiryTimer = null;
+  const session = RecipeBook.session("recipeProgress", () => clearProgress("expired"));
+  const saved = session.load();
+  const revision = document.body?.dataset.revision || "1";
+  const empty = () => ({ ingredient: {}, step: {}, revision });
+  // Legacy positional progress cannot be safely matched after a recipe edit.
+  let progress = saved?.revision === revision && saved.ingredient && saved.step ? saved : empty();
+
   let wakeLock = null;
   let wakeLockWanted = false;
   let wakeLockRequestId = 0;
 
-  try {
-    const savedProgress = JSON.parse(localStorage.getItem(storageKey));
-    if (savedProgress?.ingredient && savedProgress?.step) {
-      const updatedAt = Number(savedProgress.updatedAt);
-      const isExpired = updatedAt && Date.now() - updatedAt >= PROGRESS_EXPIRY_MS;
-
-      if (isExpired) {
-        localStorage.removeItem(storageKey);
-      } else {
-        progress = {
-          ingredient: savedProgress.ingredient,
-          step: savedProgress.step,
-          updatedAt: updatedAt || Date.now()
-        };
-        progressNeedsMigration = !updatedAt;
-      }
-    }
-  } catch (error) {
-    console.warn("recipe-tools: could not restore checklist", error);
-  }
-
-  const currentLanguage = () => document.documentElement.lang === "ja" ? "ja" : "en";
+  const currentLanguage = RecipeBook.lang;
 
   const announce = message => {
     if (status) status.textContent = message;
   };
 
-  const expireProgress = () => {
-    progress = { ingredient: {}, step: {}, updatedAt: null };
-    try {
-      localStorage.removeItem(storageKey);
-    } catch (error) {
-      console.warn("recipe-tools: could not expire checklist", error);
-    }
-
+  const clearProgress = message => {
+    progress = empty();
     document.querySelectorAll(".recipe-progress-checkbox").forEach(input => {
       input.checked = false;
       input.parentElement.classList.remove("recipe-progress-complete");
     });
-    announce(LABELS[currentLanguage()].expired);
+    announce(LABELS[currentLanguage()][message]);
   };
 
-  const scheduleProgressExpiry = () => {
-    if (progressExpiryTimer) window.clearTimeout(progressExpiryTimer);
-    if (!progress.updatedAt) return;
-
-    const remaining = PROGRESS_EXPIRY_MS - (Date.now() - progress.updatedAt);
-    if (remaining <= 0) {
-      expireProgress();
-      return;
-    }
-    progressExpiryTimer = window.setTimeout(expireProgress, remaining);
-  };
-
-  const saveProgress = (updateTimestamp = true) => {
-    if (updateTimestamp) progress.updatedAt = Date.now();
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(progress));
-    } catch (error) {
-      console.warn("recipe-tools: could not save checklist", error);
-    }
-    scheduleProgressExpiry();
-  };
-
-  if (progressNeedsMigration) saveProgress(false);
-  else scheduleProgressExpiry();
-
-  const syncChecklistItem = (type, index, checked) => {
-    document.querySelectorAll(`[data-progress-type="${type}"][data-progress-index="${index}"]`)
+  const syncChecklistItem = (type, id, checked) => {
+    document.querySelectorAll(`[data-progress-type="${type}"][data-progress-id="${id}"]`)
       .forEach(input => {
         input.checked = checked;
         input.parentElement.classList.toggle("recipe-progress-complete", checked);
@@ -132,14 +82,14 @@ document.addEventListener("DOMContentLoaded", () => {
       list.classList.add("step-checklist");
     });
 
-    const addCheckbox = (item, type, index, label, displayNumber = index + 1) => {
+    const addCheckbox = (item, type, id, label, displayNumber) => {
       const checkbox = document.createElement("input");
       checkbox.type = "checkbox";
       checkbox.className = "recipe-progress-checkbox";
       checkbox.dataset.progressType = type;
-      checkbox.dataset.progressIndex = String(index);
+      checkbox.dataset.progressId = id;
       checkbox.setAttribute("aria-label", label);
-      checkbox.checked = Boolean(progress[type][index]);
+      checkbox.checked = progress[type][id] === true;
 
       if (type === "step") {
         checkbox.className += " step-progress-checkbox";
@@ -150,9 +100,9 @@ document.addEventListener("DOMContentLoaded", () => {
       item.classList.toggle("recipe-progress-complete", checkbox.checked);
 
       const updateProgress = () => {
-        progress[type][index] = checkbox.checked;
-        saveProgress();
-        syncChecklistItem(type, index, checkbox.checked);
+        progress[type][id] = checkbox.checked;
+        session.save(progress);
+        syncChecklistItem(type, id, checkbox.checked);
       };
 
       checkbox.addEventListener("change", updateProgress);
@@ -170,13 +120,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     ingredientRows.forEach((row, index) => {
       const name = row.querySelector(".column-left-ingredient")?.textContent.trim() || `${index + 1}`;
-      addCheckbox(row, "ingredient", index, LABELS[lang].ingredient(name));
+      addCheckbox(row, "ingredient", row.dataset.ingredient, LABELS[lang].ingredient(name));
     });
 
     steps.forEach((step, index) => {
       const siblings = step.parentElement ? Array.from(step.parentElement.children) : steps;
       const displayNumber = siblings.indexOf(step) + 1;
-      addCheckbox(step, "step", index, LABELS[lang].step(displayNumber), displayNumber);
+      addCheckbox(step, "step", step.dataset.step, LABELS[lang].step(displayNumber), displayNumber);
     });
   };
 
@@ -254,14 +204,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.addEventListener("visibilitychange", () => {
-    if (
-      document.visibilityState === "visible" &&
-      progress.updatedAt &&
-      Date.now() - progress.updatedAt >= PROGRESS_EXPIRY_MS
-    ) {
-      expireProgress();
-    }
-
     if (wakeLockWanted && document.visibilityState === "visible" && !wakeLock) requestWakeLock();
   });
 
@@ -269,21 +211,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const labels = LABELS[currentLanguage()];
     if (!window.confirm(labels.resetConfirm)) return;
 
-    progress = { ingredient: {}, step: {}, updatedAt: null };
-    if (progressExpiryTimer) {
-      window.clearTimeout(progressExpiryTimer);
-      progressExpiryTimer = null;
-    }
-    try {
-      localStorage.removeItem(storageKey);
-    } catch (error) {
-      console.warn("recipe-tools: could not reset checklist storage", error);
-    }
-    document.querySelectorAll(".recipe-progress-checkbox").forEach(input => {
-      input.checked = false;
-      input.parentElement.classList.remove("recipe-progress-complete");
-    });
-    announce(labels.resetDone);
+    session.reset();
+    clearProgress("resetDone");
   });
 
   document.addEventListener("languageChanged", event => updateLabels(event.detail.lang));

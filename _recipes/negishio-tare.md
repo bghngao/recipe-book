@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-09-23"
 title: Negishio Tare
 title_en: Negishio Tare
 title_ja: ねぎ塩だれ
@@ -46,6 +47,15 @@ ingredients:
     quantity: 1
     amount_en: '{qty} tsp'
     amount_ja: 小さじ{qty}
+steps:
+  - step_id: chop-onion
+    ingredients: [green-onion-or-leek]
+    en: "Finely chop the green onion or leek."
+    ja: "長ねぎまたはリーキを細かく刻む。"
+  - step_id: combine
+    ingredients: [green-onion-or-leek, lemon-juice, grated-garlic, chicken-bouillon-powder, salt, black-pepper, sesame-oil]
+    en: "Combine all ingredients in a bowl and mix well."
+    ja: "すべての材料をボウルに入れ、よく混ぜ合わせる。"
 ---
 
 <!-- ===================== -->
@@ -55,21 +65,7 @@ ingredients:
   <h1 class="title-recipe">🥣 Negishio Tare</h1>
   {% include recipe-photos.html lang="en" %}
 
-  <!-- Ingredients -->
-  <div class="container">
-    <h2 class="title-ingredient">Ingredients</h2>
-
-    {% include ingredients.html lang="en" %}
-  </div>
-
-  <!-- Instructions -->
-  <div class="container">
-    <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>Finely chop the green onion or leek.</li>
-      <li>Combine all ingredients in a bowl and mix well.</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="en" %}
 </div>
 
 <!-- ===================== -->
@@ -79,19 +75,5 @@ ingredients:
   <h1 class="title-recipe">🥣 ねぎ塩だれ</h1>
   {% include recipe-photos.html lang="ja" %}
 
-  <!-- 材料 -->
-  <div class="container">
-    <h2 class="title-ingredient">材料</h2>
-
-    {% include ingredients.html lang="ja" %}
-  </div>
-
-  <!-- 作り方 -->
-  <div class="container">
-    <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>長ねぎまたはリーキを細かく刻む。</li>
-      <li>すべての材料をボウルに入れ、よく混ぜ合わせる。</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="ja" %}
 </div>

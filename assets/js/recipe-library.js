@@ -1,0 +1,70 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const { list, saveList, lang, catalog } = RecipeBook;
+  const current = location.pathname;
+  const star = document.getElementById("favorite");
+  if (star) {
+    saveList("recent", [current, ...list("recent").filter(url => url !== current)].slice(0, 5));
+    const update = () => {
+      const saved = list("favorites").includes(current);
+      star.setAttribute("aria-pressed", String(saved));
+      star.setAttribute("aria-label", lang() === "ja" ? "お気に入り" : "Favorite");
+    };
+    star.addEventListener("click", () => {
+      const urls = list("favorites");
+      const next = urls.includes(current) ? urls.filter(url => url !== current) : [current, ...urls];
+      if (!saveList("favorites", next)) {
+        window.alert(lang() === "ja" ? "保存できませんでした。" : "Unable to save on this device.");
+      }
+      update();
+    });
+
+    star.hidden = false;
+    document.addEventListener("languageChanged", update);
+    window.addEventListener("pageshow", update);
+    window.addEventListener("storage", update);
+    update();
+    return;
+  }
+
+  async function render() {
+    const favorites = list("favorites");
+    const recent = list("recent");
+    let recipes = [];
+    if (recent.length || favorites.length) {
+      try { recipes = await catalog(); } catch { return; }
+    }
+    const byUrl = new Map(recipes.map(recipe => [recipe.url, recipe]));
+    document.querySelectorAll(".library").forEach(box => {
+      const language = box.closest(".lang").dataset.lang;
+      const ja = language === "ja";
+      box.replaceChildren();
+      for (const [name, urls] of Object.entries({ favorites, recent })) {
+        const items = urls.map(url => byUrl.get(url)).filter(Boolean);
+        if (!items.length) continue;
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = name === "recent" ? (ja ? "最近見たレシピ" : "Recently viewed")
+          : (ja ? "お気に入り" : "Favorites");
+        details.append(summary);
+        for (const recipe of items) {
+          const link = document.createElement("a");
+          link.href = recipe.url;
+          link.textContent = recipe["title_" + language];
+          details.append(link);
+        }
+        if (name === "recent") {
+          const clear = document.createElement("button");
+          clear.type = "button";
+          clear.textContent = ja ? "履歴を消去" : "Clear history";
+          clear.onclick = () => { saveList("recent", []); render(); };
+          details.append(clear);
+        }
+        box.append(details);
+      }
+      box.hidden = !box.childElementCount;
+    });
+  }
+  window.addEventListener("pageshow", event => { if (event.persisted) render(); });
+  window.addEventListener("storage", render);
+  render();
+});

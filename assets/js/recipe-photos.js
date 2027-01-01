@@ -11,6 +11,19 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!galleries.length) return;
   let current = 0;
 
+  function setSize(link, enlarged) {
+    const image = link.firstElementChild;
+    if (!image) return;
+    if (!link.dataset.candidates) {
+      if (!image.hasAttribute("src")) image.src = link.href;
+      return;
+    }
+    if (link.dataset.fallback) return;
+    image.sizes = "(max-width: 544px) 94vw, 512px";
+    image.srcset = enlarged ? "" : link.dataset.candidates;
+    image.src = enlarged ? link.href : link.dataset.preview;
+  }
+
   function show(index) {
     const count = galleries[0].links.length;
     if (count) current = (index + count) % count;
@@ -29,8 +42,8 @@ document.addEventListener("DOMContentLoaded", () => {
         image.alt = link.dataset.alt;
         image.draggable = false;
         link.append(image);
-        image.src = link.href;
       }
+      setSize(link, dialog.open);
       if (nav) {
         nav.hidden = count < 2;
         nav.querySelector("output").textContent = (current + 1) + " / " + count;
@@ -49,8 +62,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   for (const { root, stage, links, dialog } of galleries) {
     const canEnlarge = typeof dialog.showModal === "function";
+    const coverImage = stage.querySelector("img");
+    if (coverImage?.naturalWidth) coverImage.parentElement.dataset.lastLoaded = coverImage.currentSrc;
+    stage.addEventListener("load", event => {
+      const image = event.target;
+      if (image instanceof HTMLImageElement && image.parentElement) {
+        image.parentElement.dataset.lastLoaded = image.currentSrc;
+      }
+    }, true);
     stage.addEventListener("error", event => {
-      if (event.target instanceof HTMLImageElement) unavailable(event.target.parentElement);
+      const image = event.target;
+      if (!(image instanceof HTMLImageElement)) return;
+      const link = image.parentElement;
+      if (link?.dataset.candidates && !link.dataset.fallback) {
+        // Full resolution may not be cached when the cook goes offline.
+        link.dataset.fallback = "true";
+        image.srcset = "";
+        image.src = link.dataset.lastLoaded || link.dataset.preview;
+        return;
+      }
+      unavailable(link);
     }, true);
     root.addEventListener("keydown", event => {
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
@@ -88,11 +119,13 @@ document.addEventListener("DOMContentLoaded", () => {
       if (dialog.open) return dialog.close();
       dialog.append(stage);
       dialog.showModal();
+      setSize(links[current], true);
     });
     if (canEnlarge) {
       links.forEach(link => link.setAttribute("aria-haspopup", "dialog"));
       dialog.querySelector("button").addEventListener("click", () => dialog.close());
       dialog.addEventListener("close", () => {
+        links.forEach(link => setSize(link, false));
         root.prepend(stage);
         links[current]?.focus({ preventScroll: true });
       });

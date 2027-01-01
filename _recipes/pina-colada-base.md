@@ -1,5 +1,6 @@
 ---
 layout: default
+added: "2026-05-12"
 title: Pina Colada Base
 title_en: Pina Colada Base
 title_ja: ピニャコラーダベース
@@ -28,6 +29,14 @@ ingredients:
     extra: 480
     amount_en: '{qty}–{extra}mL'
     amount_ja: '{qty}〜{extra}mL'
+steps:
+  - step_id: blend
+    ingredients: [pineapple-juice, coconut-cream, light-rum, crushed-ice]
+    en: "In a blender, blend until smooth."
+    ja: "ブレンダーに入れ、なめらかになるまでブレンドする。"
+  - step_id: garnish
+    en: "Garnish with pineapple slice and cherry."
+    ja: "パイナップルスライスとチェリーを飾る。"
 ---
 
 <!-- ===================== -->
@@ -37,20 +46,7 @@ ingredients:
   <h1 class="title-recipe">🍍 Pina Colada Base</h1>
   {% include recipe-photos.html lang="en" %}
 
-  <!-- Ingredients -->
-  <div class="container">
-    <h2 class="title-ingredient">Ingredients</h2>
-    {% include ingredients.html lang="en" %}
-  </div>
-
-  <!-- Instructions -->
-  <div class="container">
-    <h2 class="title-instruction">Instructions</h2>
-    <ol>
-      <li>In a blender, blend until smooth.</li>
-      <li>Garnish with pineapple slice and cherry.</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="en" %}
 </div>
 
 <!-- ===================== -->
@@ -60,18 +56,5 @@ ingredients:
   <h1 class="title-recipe">🍍 ピニャコラーダベース</h1>
   {% include recipe-photos.html lang="ja" %}
 
-  <!-- 材料 -->
-  <div class="container">
-    <h2 class="title-ingredient">材料</h2>
-    {% include ingredients.html lang="ja" %}
-  </div>
-
-  <!-- 作り方 -->
-  <div class="container">
-    <h2 class="title-instruction">作り方</h2>
-    <ol>
-      <li>ブレンダーに入れ、なめらかになるまでブレンドする。</li>
-      <li>パイナップルスライスとチェリーを飾る。</li>
-    </ol>
-  </div>
+  {% include recipe-sections.html lang="ja" %}
 </div>
