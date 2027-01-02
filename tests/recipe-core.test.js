@@ -40,7 +40,7 @@ test("changing either cooking control renews both 24-hour timers", () => {
   assert.equal(data.size, 0);
 });
 
-test("search and library share one request and can retry a failed request", async () => {
+test("searches share one request and can retry a failed request", async () => {
   let calls = 0;
   const book = vm.runInNewContext(source + "\nRecipeBook", {
     document: { body: { dataset: { index: "/assets/recipes.json" } } },
@@ -50,26 +50,6 @@ test("search and library share one request and can retry a failed request", asyn
   assert.equal(book.catalog(), book.catalog());
   assert.deepEqual(await book.catalog(), ["cake"]);
   assert.equal(calls, 2);
-});
-
-test("library lists keep existing keys and ignore malformed storage", () => {
-  const data = new Map();
-  const key = "recipeBook:/book/recipes.json:favorites";
-  const book = vm.runInNewContext(source + "\nRecipeBook", {
-    document: { body: { dataset: { index: "/book/recipes.json" } } },
-    localStorage: {
-      getItem: name => data.get(name),
-      setItem: (name, value) => data.set(name, value)
-    }
-  });
-  for (const value of ["broken", "{}", "null"]) {
-    data.set(key, value);
-    assert.equal(book.list("favorites").length, 0);
-  }
-  data.set(key, '["/bread/",null,42]');
-  assert.deepEqual([...book.list("favorites")], ["/bread/"]);
-  book.saveList("favorites", ["/cake/"]);
-  assert.equal(data.get(key), '["/cake/"]');
 });
 
 test("resume and checklist use the same 24-hour boundary", () => {

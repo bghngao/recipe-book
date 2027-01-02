@@ -10,6 +10,7 @@ layout: null
     "added": {{ recipe.added | jsonify }},
     "prep": {{ recipe.timing.prep_minutes | jsonify }},
     "photo": {% if recipe.photos.size > 0 %}true{% else %}false{% endif %},
+    "recommended": {{ recipe.recommended | default: false | jsonify }},
     "genre": {{ recipe.genre | jsonify }},
     {% assign names = recipe.ingredients | map: "name_en" %}
     {% if recipe.aliases_en %}{% assign names = names | concat: recipe.aliases_en %}{% endif %}

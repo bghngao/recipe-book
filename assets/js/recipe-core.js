@@ -14,12 +14,6 @@ const RecipeBook = (() => {
     } catch { return false; }
   }
 
-  const listKey = name => "recipeBook:" + document.body.dataset.index + ":" + name;
-  function list(name) {
-    const stored = read(listKey(name));
-    return Array.isArray(stored) ? stored.filter(url => typeof url === "string") : [];
-  }
-  const saveList = (name, urls) => write(listKey(name), urls);
   const fresh = time => {
     const age = Date.now() - time;
     return Number.isFinite(time) && age >= 0 && age < day;
@@ -80,5 +74,5 @@ const RecipeBook = (() => {
     });
     return request;
   }
-  return { read, write, list, saveList, fresh, session, lang, catalog };
+  return { read, write, fresh, session, lang, catalog };
 })();

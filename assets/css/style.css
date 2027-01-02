@@ -886,26 +886,6 @@ body:has(#submission[open]) {
 }
 
 
-#favorite, .library button {
-  min-height: 44px;
-  font: inherit;
-  color: var(--text-primary);
-  border: none;
-  background: transparent;
-  cursor: pointer;
-}
-#favorite[aria-pressed=true] { color: #99365b; }
-.library { max-width: 512px; margin: 1rem auto; }
-.library details { border-bottom: 1px solid var(--accent-border); }
-.library summary, .library a {
-  padding: .75rem .5rem;
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-.library a { display: block; padding-left: 1.5rem; }
-.library button { text-decoration: underline; }
-
 /* Compact personal navigation */
 .icon { width: 21px; height: 21px; flex: none; vertical-align: middle; }
 .site-header [hidden], #cook [hidden], #search-row[hidden] { display: none; }
@@ -921,7 +901,7 @@ body:has(#submission[open]) {
   cursor: pointer;
   border-radius: 16px;
 }
-.nav-action, #favorite, #cook-start, .book-title, #cook button {
+.nav-action, #cook-start, .book-title, #cook button {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -929,7 +909,6 @@ body:has(#submission[open]) {
   min-width: 44px;
   box-sizing: border-box;
 }
-#favorite[aria-pressed=true] svg { fill: currentColor; }
 #toggle-btn .lang-badge { opacity: .8; }
 #toggle-btn .active { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
 .book-title { font-size: 1.17rem; font-weight: 700; }
@@ -1042,7 +1021,6 @@ body:has(#cook[open]) { overflow: hidden; }
 [data-theme="dark"] :is(.search-result-genre, .recipe-title-match-chip) { background: #30465a; }
 [data-theme="dark"] .header-search-results a:is(:hover, :focus) { background: #2d425b; }
 body:has(#display[open]) { overflow: hidden; }
-[data-theme="dark"] #favorite[aria-pressed=true] { color: var(--accent-pink); }
 [data-theme="dark"] :is(#filters-toggle, #search-toggle[aria-expanded=true], #cook button[aria-pressed=true]) {
   background: #345071;
 }
@@ -1169,6 +1147,8 @@ details[data-genre][open] summary > .icon { transform: rotate(90deg); }
   color: var(--ink);
 }
 .category-icon .icon { width: 26px; height: 26px; margin: 0; }
+[data-genre="picks"] { --badge: #ffedbd; --ink: #8d5000; }
+[data-genre="picks"] .category-icon .icon { fill: currentColor; }
 [data-genre="starters"] { --badge: #d6efd5; --ink: #206135; }
 [data-genre="soup"] { --badge: #ffe1c5; --ink: #ad4418; }
 [data-genre="main"] { --badge: #dce6ff; --ink: #244ca4; }

@@ -36,6 +36,9 @@ def build(site):
     for slug, count in [("banana-bread", 3), ("pudding", 1), ("butter-mochi", 0)]:
         path = Path("_recipes") / (slug + ".md")
         source = (ROOT / path).read_text()
+        source = re.sub(r"^recommended:.*\n", "", source, flags=re.M)
+        if slug == "pudding":
+            source = source.replace("---\n", "---\nrecommended: true\n", 1)
         source = re.sub(r"^photos:.*\n(?:[ \t].*\n)*", "", source, flags=re.M)
         if count:
             folder = site / "assets/images/recipes" / slug
@@ -234,6 +237,19 @@ def exercise(site, browser):
     })""")
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(8000)
+    # Test a nonempty curated list using only the temporary fixture.
+    page.goto(BASE + "?lang=en")
+    picks = page.locator(".lang.active [data-genre=picks]")
+    expect(picks.locator("summary")).to_contain_text("My picks")
+    picks.locator("summary").tap()
+    expect(picks.locator("a")).to_have_text("Pudding")
+    page.locator("#toggle-btn").tap()
+    expect(picks.locator("summary")).to_contain_text("おすすめ")
+    page.locator("#filters-toggle").tap()
+    page.locator("#filters [name=recommended]").check()
+    page.locator("#filters [type=submit]").tap()
+    expect(page.locator("#header-search-results a")).to_have_count(1)
+    expect(page.locator("#header-search-results a")).to_contain_text("プリン")
     exercise_submissions(page)
     page.goto(BASE + "recipes/butter-mochi/")
     expect(page.locator(".recipe-photos, script[src$='recipe-photos.js']")).to_have_count(0)

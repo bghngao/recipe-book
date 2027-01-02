@@ -1,0 +1,18 @@
+<details class="container" data-genre="{{ include.genre }}">
+  <summary class="title-ingredient">
+    <span class="category-icon">{% include icon.html name=include.icon %}</span>
+    <span>{{ include.label | escape }}</span>
+    <span class="category-count">{{ include.recipes.size }}</span>
+    {% include icon.html name="next" %}
+  </summary>
+
+  <ul>
+    {% for recipe in include.recipes %}
+      <li>
+        <a href="{{ recipe.url | relative_url }}">
+          {{ recipe[include.title_key] | default: recipe.title }}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</details>
