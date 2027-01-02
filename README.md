@@ -30,11 +30,11 @@ Progress and scale expire after 24 hours of cooking inactivity. Checkmarks from 
 
 ## Submit from a phone
 
-Choose **Add recipe** on the homepage and enter the family passphrase. The same prompt protects the website controls for photos, edits and corrections. Closing the dialog locks it again. Reading and cooking require no passphrase.
+Choose **+ Add recipe** in the sticky homepage header and enter the family passphrase. The same prompt protects the website control for adding photos. Closing the dialog locks it again. Reading and cooking require no passphrase.
 
 This prompt discourages casual use. GitHub Pages serves public files, so the browser check can be bypassed and the verifier in `_config.yml` is public. Use a unique passphrase. The site never includes it in the issue or saves it with drafts. Drafts in session storage remain unencrypted. Public GitHub Issues can still be opened directly. Treat all submissions as untrusted, verify the contributor independently and keep publication subject to maintainer approval.
 
-Paste a whole recipe in English or Japanese. The first line supplies the title unless you enter one. Category is optional. Existing recipes have **Add photos**, **Suggest an edit** and **Report a correction** below the instructions. Choose **Review draft** to preview and copy it. To submit publicly, choose **Open GitHub**. Sign in if prompted, check the issue description, attach photos and submit on GitHub. Photos do not upload through the recipe website.
+Paste a whole recipe in English or Japanese. The first line supplies the title unless you enter one. Category is optional. Existing recipes have **Add photos** below the instructions. Choose **Review draft** to preview and copy it. To submit publicly, choose **Open GitHub**. Sign in if prompted, check the issue description, attach photos and submit on GitHub. Photos do not upload through the recipe website.
 
 Issues are public immediately upon submission. Anyone with a photo link may be able to access the file as soon as it uploads. Use photos you can share and remove private information and location metadata first. Short drafts travel in a GitHub URL and can appear in browser history. Long drafts use a copy-and-paste step. Replace the issue description with the full copied draft before submitting. If clipboard access is blocked, select and copy the displayed text manually. If the new tab fails to open or the text is missing after sign-in, the review screen retains the full draft and a retry link.
 

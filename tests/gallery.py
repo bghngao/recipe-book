@@ -96,7 +96,7 @@ def exercise_submissions(page):
         return parse_qs(url.query)
 
     page.goto(BASE + "?lang=en")
-    add = page.locator(".lang.active [data-submit-recipe=new-recipe]")
+    add = page.locator("[data-submit-recipe=new-recipe]")
     expect(page.locator("[data-submit-recipe][href]")).to_have_count(0)
     add.tap()
     expect(password).to_be_focused()
@@ -187,35 +187,28 @@ def exercise_submissions(page):
     page.locator("#submission-close").tap()
     page.locator("#toggle-btn").tap()
     expect(photos).to_have_text("Add photos")
-    for action in ["edit-recipe", "correction"]:
-        page.locator(f"[data-submit-recipe={action}]").tap()
-        unlock()
-        expect(notes).to_have_value("")
-        notes.fill("   ")
-        page.locator("#submission-editor button[type=submit]").tap()
-        assert not notes.evaluate("t => t.validity.valid")
-        notes.fill("Use two bananas")
-        assert open_issue()["template"] == [action + ".md"]
-        page.locator("#submission-close").tap()
-
+    expect(page.locator("[data-submit-recipe]")).to_have_count(1)
+    photos.tap()
+    unlock()
+    notes.fill("Banana bread photo")
+    page.locator("#submission-close").tap()
     page.goto(BASE + "recipes/pudding/?lang=en")
-    edit = page.locator("[data-submit-recipe=edit-recipe]")
     page.evaluate("""Object.defineProperty(window, 'sessionStorage', {
         get() { throw new Error('Storage disabled') }
     })""")
-    edit.tap()
+    photos.tap()
     unlock()
     expect(notes).to_have_value("")
-    notes.fill("Try less sugar")
+    notes.fill("Pudding photo")
     expect(page.locator("#submission-storage")).to_contain_text("Keep this page open")
     page.locator("#submission-close").tap()
-    edit.tap()
+    photos.tap()
     unlock()
-    expect(notes).to_have_value("Try less sugar")
+    expect(notes).to_have_value("Pudding photo")
     page.goto(BASE + "recipes/banana-bread/?lang=en")
-    edit.tap()
+    photos.tap()
     unlock()
-    expect(notes).to_have_value("Use two bananas")
+    expect(notes).to_have_value("Banana bread photo")
 
 
 def exercise(site, browser):

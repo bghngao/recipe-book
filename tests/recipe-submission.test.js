@@ -35,7 +35,7 @@ test("switches to copy mode based on encoded length without losing any text", ()
 });
 
 test("every action targets its own checked-in issue template", () => {
-  for (const action of ["new-recipe", "add-photos", "edit-recipe", "correction"]) {
+  for (const action of ["new-recipe", "add-photos"]) {
     const draft = issueDraft({
       ...recipe, action, recipe: action === "new-recipe" ? null : "/recipes/jam/",
       text: action === "add-photos" ? "" : recipe.text

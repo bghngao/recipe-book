@@ -1,9 +1,7 @@
 (() => {
   const actions = {
     "new-recipe": ["Add recipe", "レシピを追加", "Paste or type the whole recipe", "レシピ全文を入力・貼り付け"],
-    "add-photos": ["Add photos", "写真を追加", "Photo notes (optional)", "写真の説明（任意）"],
-    "edit-recipe": ["Suggest an edit", "変更を提案", "What would you change?", "変更したい内容"],
-    correction: ["Report a correction", "誤りを報告", "What is incorrect and how should it read?", "誤りと修正内容"]
+    "add-photos": ["Add photos", "写真を追加", "Photo notes (optional)", "写真の説明（任意）"]
   };
   const labels = {
     passphrase: ["Passphrase", "パスワード"],
@@ -59,7 +57,16 @@
   if (typeof document === "undefined") return;
 
   const dialog = document.getElementById("submission");
-  if (!dialog?.showModal) return;
+  const help = document.getElementById("add-help");
+  if (!dialog?.showModal) {
+    if (help) document.addEventListener("languageChanged", () => {
+      document.querySelector("#add-recipe span").textContent = actions["new-recipe"][document.documentElement.lang === "ja" ? 1 : 0];
+      help.textContent = document.documentElement.lang === "ja"
+        ? "レシピの追加には、JavaScriptを有効にした最新のブラウザをご利用ください。"
+        : "To add recipes, open in an up-to-date browser with JavaScript enabled.";
+    });
+    return;
+  }
   const access = dialog.querySelector("#submission-access");
   const editor = dialog.querySelector("#submission-editor");
   const form = editor.querySelector("form");
@@ -171,11 +178,12 @@
 
   document.querySelectorAll("[data-submit-recipe]").forEach(button => {
     const kind = button.dataset.submitRecipe;
-    if (!name) {
-      const translate = () => { button.textContent = actions[kind][language()]; };
-      translate();
-      document.addEventListener("languageChanged", translate);
-    }
+    const caption = button.querySelector("span") || button;
+    const translate = () => { caption.textContent = actions[kind][language()]; };
+    translate();
+    document.addEventListener("languageChanged", translate);
+    if (help) help.hidden = true;
+    button.disabled = false;
     button.hidden = false;
     button.addEventListener("click", () => {
       action = kind;
