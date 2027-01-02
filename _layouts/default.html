@@ -24,7 +24,6 @@
       {% if page.collection == "recipes" %}
         <a href="{{ '/' | relative_url }}" class="nav-action" id="go-home" aria-label="Home">{% include icon.html name="back" %}</a>
         <button id="search-toggle" class="nav-action" aria-expanded="false" aria-controls="search-row" aria-label="Search">{% include icon.html name="search" %}</button>
-        <button id="favorite" type="button" class="nav-action" hidden aria-label="Favorite" aria-pressed="false">{% include icon.html name="star" %}</button>
         {% if page.steps.size > 0 %}
           <button id="cook-start" hidden>{% include icon.html name="cook" %}<span>Cook</span></button>
         {% endif %}
@@ -138,7 +137,6 @@
   {% include phone.html %}
 
   <script src="{{ '/assets/js/recipe-core.js' | relative_url }}"></script>
-  <script src="{{ '/assets/js/recipe-library.js' | relative_url }}"></script>
   <!-- ================= SCRIPTS ================= -->
   <script src="{{ '/assets/js/recipe-submission.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/lang-toggle.js' | relative_url }}"></script>

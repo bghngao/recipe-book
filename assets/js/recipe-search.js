@@ -55,12 +55,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const normalized = normalise(query);
     const terms = unique(normalized.split(/[\s,、]+/));
     if (query.trim() && !terms.length) return [];
-    const favorites = options.favorite && new Set(RecipeBook.list("favorites"));
     return recipes
       .filter(({ recipe }) => {
         if (options.genre && recipe.genre !== options.genre) return false;
         if (options.photo && !recipe.photo) return false;
-        if (favorites && !favorites.has(recipe.url)) return false;
         if (options.prep === "unknown") return recipe.prep == null;
         return !options.prep || (Number.isFinite(recipe.prep) && recipe.prep <= Number(options.prep));
       })
@@ -124,6 +122,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const name = document.createElement("span");
         name.className = "search-result-title";
         name.textContent = titleFor(recipe, language);
+        if (recipe.recommended) {
+          const star = document.createElement("span");
+          star.className = "recipe-star";
+          star.setAttribute("role", "img");
+          star.setAttribute("aria-label", language === "ja" ? "おすすめ" : "Recommended");
+          star.textContent = "★";
+          name.appendChild(star);
+        }
         left.appendChild(name);
 
         if (ingredientHits.length > 0) {
@@ -216,12 +222,6 @@ document.addEventListener("DOMContentLoaded", () => {
       else { hideResults(); setPanel(false); }
     });
     document.getElementById("jump-search")?.addEventListener("click", () => searchInput.focus());
-    document.getElementById("jump-favorites")?.addEventListener("click", () => {
-      searchInput.value = "";
-      filters.reset();
-      filters.elements.favorite.checked = true;
-      filters.requestSubmit();
-    });
     button.addEventListener("click", () => setPanel(filters.hidden));
     filters.addEventListener("submit", event => {
       event.preventDefault();

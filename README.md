@@ -7,14 +7,14 @@ A bilingual static recipe blog built with Jekyll Markdown collections and ready 
 - Recipes live in the `_recipes` collection.
 - Recipe pages are generated as static pages at `/recipes/<recipe-name>/`.
 - English/Japanese language toggle is stored in `localStorage`.
-- Search by title, ingredients or aliases. Combine English and Japanese words with spaces or commas. Every term must match. Filters cover category, favorites, photos and known prep times. Choose Unspecified to find recipes without prep times. Sort by relevance, name or date added.
+- Search by title, ingredients or aliases. Combine English and Japanese words with spaces or commas. Every term must match. Filters cover category, photos and known prep times. Choose Unspecified to find recipes without prep times. Sort by relevance, name or date added.
 - On a recipe, tap the magnifier for search. Choose **Cook** to see one step at a time. Swipe horizontally or use Back and Next. Ingredient amounts are scaled recipe totals, even when an ingredient is divided between steps. Mark done updates the recipe checklist. Closing saves the current step on this device for up to 24 hours. Finish clears the position. Recipes without instructions omit this mode.
 - Open **Recipe tools** above the ingredients to adjust quantities, keep the screen awake or reset the checklist. The collapsed row shows the current multiplier and a sun when the wake option is selected.
 - Type a multiplier or use − and + to adjust quantities in 0.5× steps starting at 0.5×. Press Enter or leave the field to apply a typed value. Quick presets offer ½×, 1×, 2× and 3×. The selection is remembered per recipe for 24 hours. Changing it preserves checklist progress after confirmation.
 
 ## Phone controls
 
-The bottom bar opens search and favorites on the home page. On a recipe it jumps to ingredients or instructions. **Display** opens the appearance and cooking preferences. Tap **Aa** during cooking to change the same settings without losing your place.
+The bottom bar opens search and display settings on the home page. On a recipe it jumps to ingredients or instructions. **Display** opens the appearance and cooking preferences. Tap **Aa** during cooking to change the same settings without losing your place.
 
 - Appearance follows your system unless you choose light or dark. Four text sizes are available in cooking mode. These choices are stored in this browser.
 - **Mark done** moves forward one step by default. Undo stays on the current step. The last step stays visible until you choose **Finish**. Turn off automatic advancement in **Display** to use manual navigation.
@@ -22,7 +22,7 @@ The bottom bar opens search and favorites on the home page. On a recipe it jumps
 - Open a substitution under the ingredient list or in cooking mode for an alternative. It does not change the original recipe or its scaling.
 
 ## Your device
-Use the star in the recipe header to add or remove a favorite. The homepage shows collapsible favorites and the last five distinct recipes on this browser. Clear history from Recently viewed. No sign-in or cross-device sync is involved.
+To recommend a recipe across the site, set `recommended: true` in its YAML front matter and publish. Remove the field to withdraw it. A gold ★ appears beside the recipe name in its usual category and in search results. Recommendations are shared across devices. The book no longer tracks recently viewed recipes or uses per-browser favorites.
 
 After one successful online installation, the service worker stores the book's text, shared index and controls. Viewed photos are cached separately on demand. Unseen photos, external fonts and GitHub submission may need connectivity. Private browsing and storage limits may prevent caching. Use Add to Home Screen or Install in a supporting browser. Close all tabs of the book and reopen online to activate a pending release.
 

@@ -66,6 +66,8 @@ expected_index = recipes.map do |recipe|
   entry.each do |field, value|
     abort "Invalid source #{field}: #{recipe.path}" unless valid_field.call(field, value)
   end
+  entry["recommended"] = recipe.data.fetch("recommended", false)
+  abort "Invalid recommendation: #{recipe.path}" unless [true, false].include?(entry["recommended"])
   entry["prep"] = recipe.data.dig("timing", "prep_minutes")
   entry["added"] = recipe.data["added"]
   entry["photo"] = !recipe.data.fetch("photos", []).empty?
@@ -107,9 +109,14 @@ pages.each do |path|
   if path == pages.first
     %w[en ja].each do |language|
       section = nodes.find { |node| node.attr["data-lang"] == language && node.attr["class"] == "lang" }
-      links = descendants.call(section).filter_map { |node| node.attr["href"] }
-      expected_by_url.each_key do |url|
-        abort "Missing or duplicate homepage link: #{language} #{url}" unless links.count(url) == 1
+      groups = descendants.call(section).select { |node| node.attr["data-genre"] }
+      expected = expected_index.group_by { |item| item.fetch("genre") }
+      abort "Incorrect homepage groups: #{language}" unless groups.map { |g| g.attr["data-genre"] }.sort == expected.keys.sort
+      groups.each do |group|
+        genre = group.attr["data-genre"]
+        links = descendants.call(group).filter_map { |node| node.attr["href"] }
+        urls = expected.fetch(genre).map { |item| item.fetch("url") }
+        abort "Incorrect homepage links: #{language} #{genre}" unless links.sort == urls.sort
       end
     end
   end
@@ -262,7 +269,7 @@ recipes.each do |recipe|
   end
 end
 
-assets = %w[assets/css/style.css assets/js/recipe-core.js assets/js/cook.js assets/js/appearance.js assets/js/recipe-library.js assets/js/lang-toggle.js assets/js/recipe-search.js assets/js/recipe-tools.js assets/js/recipe-scaling.js assets/js/recipe-photos.js assets/js/recipe-submission.js assets/images/temp.png robots.txt]
+assets = %w[assets/css/style.css assets/js/recipe-core.js assets/js/cook.js assets/js/appearance.js assets/js/lang-toggle.js assets/js/recipe-search.js assets/js/recipe-tools.js assets/js/recipe-scaling.js assets/js/recipe-photos.js assets/js/recipe-submission.js assets/images/temp.png robots.txt]
 assets.each do |asset|
   output = File.join(site.dest, asset)
   read_output.call(output)

@@ -36,6 +36,9 @@ def build(site):
     for slug, count in [("banana-bread", 3), ("pudding", 1), ("butter-mochi", 0)]:
         path = Path("_recipes") / (slug + ".md")
         source = (ROOT / path).read_text()
+        source = re.sub(r"^recommended:.*\n", "", source, flags=re.M)
+        if slug == "pudding":
+            source = source.replace("---\n", "---\nrecommended: true\n", 1)
         source = re.sub(r"^photos:.*\n(?:[ \t].*\n)*", "", source, flags=re.M)
         if count:
             folder = site / "assets/images/recipes" / slug
@@ -234,6 +237,20 @@ def exercise(site, browser):
     })""")
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(8000)
+    # Only the temporary pudding fixture is recommended.
+    for lang, title, label in [("en", "Pudding", "Recommended"), ("ja", "プリン", "おすすめ")]:
+        page.goto(BASE + "?lang=" + lang)
+        expect(page.locator("[data-genre=picks], [name=recommended]")).to_have_count(0)
+        page.locator(".lang.active [data-genre=dessert] summary").tap()
+        star = page.locator(".lang.active .recipe-star")
+        expect(star).to_be_visible()
+        expect(star).to_have_accessible_name(label)
+        expect(page.locator(".lang.active a:has(.recipe-star)")).to_contain_text(title)
+        page.fill("#header-search", title)
+        expect(page.locator("#header-search-results .recipe-star")).to_have_accessible_name(label)
+        page.fill("#header-search", "banana")
+        expect(page.locator("#header-search-results a").first).to_be_visible()
+        expect(page.locator("#header-search-results .recipe-star")).to_have_count(0)
     exercise_submissions(page)
     page.goto(BASE + "recipes/butter-mochi/")
     expect(page.locator(".recipe-photos, script[src$='recipe-photos.js']")).to_have_count(0)
