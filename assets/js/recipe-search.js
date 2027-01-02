@@ -59,7 +59,6 @@ document.addEventListener("DOMContentLoaded", () => {
       .filter(({ recipe }) => {
         if (options.genre && recipe.genre !== options.genre) return false;
         if (options.photo && !recipe.photo) return false;
-        if (options.recommended && !recipe.recommended) return false;
         if (options.prep === "unknown") return recipe.prep == null;
         return !options.prep || (Number.isFinite(recipe.prep) && recipe.prep <= Number(options.prep));
       })
@@ -123,6 +122,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const name = document.createElement("span");
         name.className = "search-result-title";
         name.textContent = titleFor(recipe, language);
+        if (recipe.recommended) {
+          const star = document.createElement("span");
+          star.className = "recipe-star";
+          star.setAttribute("role", "img");
+          star.setAttribute("aria-label", language === "ja" ? "おすすめ" : "Recommended");
+          star.textContent = "★";
+          name.appendChild(star);
+        }
         left.appendChild(name);
 
         if (ingredientHits.length > 0) {

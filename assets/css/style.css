@@ -1147,8 +1147,8 @@ details[data-genre][open] summary > .icon { transform: rotate(90deg); }
   color: var(--ink);
 }
 .category-icon .icon { width: 26px; height: 26px; margin: 0; }
-[data-genre="picks"] { --badge: #ffedbd; --ink: #8d5000; }
-[data-genre="picks"] .category-icon .icon { fill: currentColor; }
+.recipe-star { display: inline-block; margin-inline-start: .35em; color: #996000; font-size: 1.1em; }
+[data-theme="dark"] .recipe-star { color: #ffd470; }
 [data-genre="starters"] { --badge: #d6efd5; --ink: #206135; }
 [data-genre="soup"] { --badge: #ffe1c5; --ink: #ad4418; }
 [data-genre="main"] { --badge: #dce6ff; --ink: #244ca4; }

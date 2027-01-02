@@ -263,8 +263,8 @@ def mobile(browser, width):
     visit(page, "", "ja")
     expect(page.locator(".library, #jump-favorites")).to_have_count(0)
     picks = [r for r in json.loads((ROOT / "_site/assets/recipes.json").read_text()) if r["recommended"]]
-    expect(page.locator(".lang.active [data-genre=picks] a")).to_have_count(len(picks))
-    expect(page.locator("#filters [name=recommended]")).to_have_count(int(bool(picks)))
+    expect(page.locator("[data-genre=picks], #filters [name=recommended]")).to_have_count(0)
+    expect(page.locator(".lang.active a .recipe-star")).to_have_count(len(picks))
     visit(page, "recipes/black-sesame-panna-cotta/")
     page.locator(".lang.active .photo-link img").tap()
     expect(page.locator(".recipe-photos dialog[open]")).to_be_visible()

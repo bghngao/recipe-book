@@ -111,8 +111,6 @@ pages.each do |path|
       section = nodes.find { |node| node.attr["data-lang"] == language && node.attr["class"] == "lang" }
       groups = descendants.call(section).select { |node| node.attr["data-genre"] }
       expected = expected_index.group_by { |item| item.fetch("genre") }
-      picks = expected_index.select { |item| item["recommended"] }
-      expected["picks"] = picks unless picks.empty?
       abort "Incorrect homepage groups: #{language}" unless groups.map { |g| g.attr["data-genre"] }.sort == expected.keys.sort
       groups.each do |group|
         genre = group.attr["data-genre"]

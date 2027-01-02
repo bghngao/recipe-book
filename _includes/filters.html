@@ -26,10 +26,6 @@
     </select>
   </label>
   <div>
-    {% assign picks = site.recipes | where: "recommended", true %}
-    {% if picks.size > 0 %}
-      <label><input type="checkbox" name="recommended"><span data-en="My picks" data-ja="おすすめ"></span></label>
-    {% endif %}
     <label><input type="checkbox" name="photo"><span data-en="With photos" data-ja="写真あり"></span></label>
   </div>
   <button type="reset" data-en="Reset" data-ja="リセット"></button>
