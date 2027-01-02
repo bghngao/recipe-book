@@ -8,10 +8,6 @@ title: Home
 {% assign title_key = "title_" | append: lang %}
 <div class="lang" data-lang="{{ lang }}">
   <h1 class="title-recipe visually-hidden">{% if lang == "ja" %}料理本{% else %}Recipe Book{% endif %}</h1>
-  <div class="submission-actions">
-    <button type="button" data-submit-recipe="new-recipe" aria-haspopup="dialog" hidden>{% include icon.html name="add" %} {% if lang == "ja" %}レシピを追加{% else %}Add recipe{% endif %}</button>
-  </div>
-
   <div class="library" hidden></div>
 
   {% for entry in site.data.genres %}
@@ -20,7 +16,10 @@ title: Home
     {% if recipes.size > 0 %}
       <details class="container" data-genre="{{ genre }}">
         <summary class="title-ingredient">
-          {% include icon.html name=genre %} {{ entry[1][lang] | escape }}
+          <span class="category-icon">{% include icon.html name=genre %}</span>
+          <span>{{ entry[1][lang] | escape }}</span>
+          <span class="category-count">{{ recipes.size }}</span>
+          {% include icon.html name="next" %}
         </summary>
 
         <ul>

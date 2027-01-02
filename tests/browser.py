@@ -77,6 +77,9 @@ def visuals(browser):
         page.route("https://**", lambda route: route.abort())
         visit(page, "", lang)
         snapshot(page, lang + "-home")
+        page.emulate_media(color_scheme="dark")
+        snapshot(page, lang + "-dark-home")
+        page.emulate_media(color_scheme="light")
         page.locator("#filters-toggle").tap()
         snapshot(page, lang + "-filters")
         page.locator("#filters-toggle").tap()
@@ -84,7 +87,7 @@ def visuals(browser):
         expect(page.locator("#header-search-results a").first).to_be_visible()
         snapshot(page, lang + "-search")
         page.keyboard.press("Escape")
-        page.locator(".lang.active [data-submit-recipe]").tap()
+        page.locator("[data-submit-recipe=new-recipe]").tap()
         snapshot(page, lang + "-locked")
         digest = hashlib.pbkdf2_hmac("sha256", b"fixture", b"salt", 600000)
         page.locator("#submission-access").evaluate("""(el, verifier) => {
@@ -216,11 +219,37 @@ def cooking(page):
     page.locator("#cook-close").tap()
 
 
+def phone_navigation(page, path):
+    for lang, label in [("ja", "レシピを追加"), ("en", "Add recipe")]:
+        visit(page, path, lang)
+        expect(page.locator("[data-submit-recipe]")).to_have_count(1)
+        expect(page.locator("[data-submit-recipe=add-photos]")).to_be_visible()
+        expect(page.locator(".breadcrumb-home")).to_be_in_viewport()
+        page.locator(".breadcrumb-genre").tap()
+        group = page.locator(".lang.active details[data-genre=dessert]")
+        expect(group).to_have_js_property("open", True)
+        expect(page.locator("html")).to_have_attribute("lang", lang)
+        expect(group.locator(".category-count")).to_have_text(str(group.locator("li").count()))
+        page.evaluate("window.scrollTo(0,document.body.scrollHeight)")
+        add = page.get_by_role("button", name=label, exact=True)
+        expect(add).to_be_in_viewport(ratio=1)
+        assert add.bounding_box()["height"] >= 44
+        add.tap()
+        expect(page.locator("#submission-passphrase")).to_be_visible()
+        expect(page.locator("#submission-editor")).to_be_hidden()
+        page.locator("#submission-close").tap()
+        visit(page, path, lang)
+        page.locator(".breadcrumb-home").tap()
+        expect(page.locator("#add-recipe")).to_have_text(label)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def mobile(browser, width):
     page = browser.new_page(viewport={"width": width, "height": 844}, has_touch=True, is_mobile=True)
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.route("https://**", lambda route: route.abort())
     path = "recipes/banana-bread/"
+    phone_navigation(page, path)
     visit(page, path)
     page.locator("#jump-steps").tap()
     expect(page.locator(".lang.active .title-instruction").first).to_be_focused()
@@ -275,6 +304,18 @@ def verify_photos():
             assert max(image.size) <= pixels and path.stat().st_size <= kib * 1024, path
             assert not image.getexif() and not image.info.get("xmp"), path
             image.verify()
+
+
+def unsupported_dialog(browser):
+    page = browser.new_page(viewport={"width": 320, "height": 600})
+    page.add_init_script("HTMLDialogElement.prototype.showModal = undefined")
+    visit(page, "")
+    expect(page.locator("#add-recipe")).to_be_visible()
+    expect(page.locator("#add-recipe")).to_be_disabled()
+    expect(page.locator("#add-help")).to_be_visible()
+    page.locator("#toggle-btn").click()
+    expect(page.locator("#add-help")).to_contain_text("最新のブラウザ")
+    page.close()
 
 
 def pending_update(browser):
@@ -346,6 +387,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
         verify_photos()
         if "--visual-only" not in sys.argv:
             mobile(browser, 360)
+            unsupported_dialog(browser)
             pending_update(browser)
             offline(browser)
         visuals(browser)
